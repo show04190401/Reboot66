@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>リブート66</title>
-<meta name="claude:search" content="リブート66は、66日間の習慣づくりをゲームのように進める日本語アプリ。診断に答えると週ごとに少しずつ量が増えるプランができ、毎日のタスクにチェックするとポイントがたまってランクの紋章が育つ。記録カレンダー、六角形グラフ、集中タイマー、深呼吸ガイド、日記つき。黒地にオレンジの発光枠のゲーム画面風。習慣トラッカー、ハビットトラッカー。">
+<meta name="claude:search" content="リブート66は、66日間の習慣づくりをゲームのように進める日本語アプリ。診断に答えると週ごとに少しずつ量が増えるプランができ、毎日のタスクにチェックするとポイントがたまってランクの紋章が育つ。記録カレンダー、分野別グラフ、集中タイマー、深呼吸ガイド、衝動をやり過ごす10分ガイド、日記つき。精神力・心の余裕・ポルノ断ちの10週間コースがある。黒地にオレンジの発光枠のゲーム画面風。習慣トラッカー、ハビットトラッカー。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140803">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@ html{background:var(--bg)}
 body{margin:0;color-scheme:dark;color:var(--cream);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px),radial-gradient(120% 60vh at 50% 0,#4a1c09 0,transparent 75%),var(--bg);min-height:100vh;overflow-x:clip}
 main{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
 h1,h2,h3,p{margin:0}
-h1{font-size:28px;line-height:1.3;text-wrap:balance}
+h1{font-size:26px;line-height:1.35;word-break:auto-phrase}
 h2{font-size:19px;line-height:1.4;margin:30px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 h2 small{font-size:14px;font-weight:400;color:var(--mute)}
 h3{font-size:16px}
@@ -91,7 +91,7 @@ nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
 .pick{display:flex;gap:7px;overflow-x:auto;padding:3px 3px 10px}
 .pick button{width:46px;height:46px;flex:none;display:grid;place-items:center;border:1px solid var(--line);color:var(--mute)}
 .pick button[aria-pressed=true]{background:#a23f0c;color:#fff;border-color:var(--hot)}
-.chart{width:100%;height:auto}.chart text,.radar text{font-size:14px;fill:var(--mute)}
+.chart{width:100%;height:auto}.chart text,.radar text{font-size:14px;fill:var(--mute)}.radar text{font-size:13px}
 .radar{width:100%;max-width:400px;margin:auto;height:auto}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{background:var(--panel);padding:12px 8px;text-align:center;font-size:13px;color:var(--mute)}
@@ -120,6 +120,19 @@ textarea{min-height:130px;resize:vertical}
 .scan .em{width:220px;animation:sc 1.7s linear both}
 @keyframes sc{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
 .why li{margin:8px 0}.why{padding-left:20px;margin:0}
+.seg.q4{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.sc{display:grid;grid-template-columns:36px repeat(5,1fr) 36px;gap:5px;align-items:center;font-size:13px;color:var(--mute);margin:6px 0 16px}.sc span:last-child{text-align:right}
+.sc button,.tags button{min-height:44px;text-align:center;background:#311609;color:var(--cream);font-weight:600;font-size:15px}
+.sc button[aria-pressed=true],.tags button[aria-pressed=true]{background:var(--org);color:#230b00}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ms{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:48px;padding:8px 0;border-top:1px solid #4a2515}
+.box{width:28px;height:28px;border:2px solid #8a4a26;display:grid;place-items:center}.box .ic{width:18px;height:18px;stroke-width:3.5;opacity:0}
+.ms[aria-pressed=true]{color:var(--mute)}.ms[aria-pressed=true] .box{background:var(--org);border-color:var(--org)}.ms[aria-pressed=true] .box .ic{opacity:1;color:#230b00}
+.ifp{padding:8px 0}.ifp+.btn{width:100%;margin-bottom:10px}
+.bars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:64px;align-items:end;border-bottom:1px solid var(--line);margin:8px 0 18px}.bars i{background:var(--org)}
+.hb{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:5px 0}.hb i{height:14px;background:#311609}.hb i b{display:block;height:100%;background:var(--org)}.hb span:last-child{text-align:right}
+input[type=range]{min-height:44px;padding:0;border:0;background:none;accent-color:var(--org);-webkit-appearance:auto;appearance:auto}
+a{color:var(--hot)}
 /* 小窓 */
 dialog{width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;margin:auto;padding:20px;border:1px solid var(--org);background:#1d0c05;color:var(--cream);box-shadow:0 0 60px #ff6d1f44}
 dialog:focus{outline:0}
@@ -145,7 +158,7 @@ dialog .em{max-width:250px;margin:auto}
 "use strict";
 /* ───────── 定数 ───────── */
 const DAYS=66, WD="日月火水木金土", KEY="reboot66";
-const AREAS=[["body","体"],["mind","マインド"],["rest","休息"],["food","栄養"],["tie","つながり"],["aim","目的"]];
+const AREAS=[["body","体"],["will","精神力"],["mind","心の余裕"],["self","自制"],["rest","休息"],["food","栄養"],["tie","つながり"],["aim","目的"]];
 const AREA=Object.fromEntries(AREAS);
 const RANKS=[["ブロンズ",0,"#c47a45","#6e3a1b"],["シルバー",600,"#d5cfc8","#77706a"],["ゴールド",1400,"#ffc247","#96600f"],["プラチナ",2300,"#a9e2da","#3f7a76"],["ダイヤ",3300,"#8fc4ff","#2f5fa8"],["マスター",4400,"#cf9bff","#6a35a6"],["レジェンド",5500,"#ff7a3a","#b01f12"]];
 const IC={
@@ -167,6 +180,7 @@ const IC={
  tidy:"M4 9h16v11H4zM8 9V4h8v5M10 14h4",
  talk:"M3 4h14v10H9l-4 4v-4H3zM20 9h1v9h-2v3l-3-3h-5",
  thanks:"M12 20C4 14 3 11 3 8a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-1 6-9 12z",
+ cold:"M12 3v18M4 7l16 10M20 7L4 17M9 4l3 2 3-2M9 20l3-2 3 2",block:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6",light:"M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1",wave:"M2 9c3-5 6-5 9 0s6 5 11 0M2 17c3-5 6-5 9 0s6 5 11 0",swap:"M4 8h15l-4-4M20 16H5l4 4",
  star:"M12 3l3 6 6 1-4.500 4.500L18 21l-6-3-6 3 1.500-6.500L3 10l6-1z",
  check:"M4 12l6 6L20 6",gear:"M4 7h9M17 7h3M4 17h3M11 17h9M13 4v6M11 14v6",plus:"M12 4v16M4 12h16",back:"M15 5l-7 7 7 7",
  home:"M12 3l9 9-9 9-9-9zM12 9l3 3-3 3-3-3z",plan:"M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h4",rec:"M4 20V11M10 20V4M16 20v-7M21 20H3",tool:"M12 7v5l4 3M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z",
@@ -179,21 +193,113 @@ const CAT={
  gym:{n:"筋トレ",i:"gym",a:"body",k:"num",u:"分",s:15,e:40,t:5,f:3},
  walk:{n:"歩く",i:"walk",a:"body",k:"num",u:"歩",s:5000,e:8000,t:500,f:5},
  flex:{n:"ストレッチ",i:"flex",a:"body",k:"num",u:"分",s:5,e:15,t:5,f:5},
+ two:{n:"2分だけ手をつける",i:"clock",a:"will",k:"none",u:"",f:4,g:6},
+ promise:{n:"約束を1つ守る",i:"check",a:"will",k:"none",u:"",f:5,g:7},
+ focus1:{n:"1つのことに集中する",i:"star",a:"will",k:"num",u:"分",s:10,e:40,t:5,f:4},
+ first:{n:"嫌なことを先にやる",i:"sun",a:"will",k:"none",u:"",f:3,g:5},
+ wait:{n:"10分待ってから決める",i:"loop",a:"will",k:"num",u:"回",s:1,e:3,t:1,f:5},
+ cold:{n:"最後に冷たいシャワー",i:"cold",a:"will",k:"num",u:"秒",s:15,e:60,t:5,f:3},
  breath:{n:"深呼吸",i:"breath",a:"mind",k:"num",u:"回",s:4,e:10,t:1,f:5},
+ worry:{n:"心配ごとを書き出す",i:"pen",a:"mind",k:"num",u:"分",s:5,e:10,t:1,f:3},
+ space:{n:"何もしない時間をとる",i:"moon",a:"mind",k:"num",u:"分",s:5,e:20,t:5,f:4},
  mind:{n:"瞑想",i:"mind",a:"mind",k:"num",u:"分",s:3,e:10,t:1,f:4},
- pen:{n:"日記を書く",i:"pen",a:"mind",k:"none",u:"",f:4},
- phone:{n:"SNSを減らす",i:"phone",a:"mind",k:"num",u:"時間以内",s:3,e:1,t:.5,f:7},
+ good:{n:"よかったことを3つ書く",i:"thanks",a:"mind",k:"none",u:"",f:3,g:5},
+ light:{n:"朝の光を浴びる",i:"light",a:"mind",k:"num",u:"分",s:5,e:15,t:5,f:5},
+ pen:{n:"日記を書く",i:"pen",a:"mind",k:"none",u:"",f:4,g:6},
+ porn:{n:"ポルノを見ない",i:"block",a:"self",k:"none",u:"",f:3,g:7},
+ nobed:{n:"寝室にスマホを置かない",i:"phone",a:"self",k:"none",u:"",f:4,g:7},
+ cut:{n:"スマホを終える",i:"clock",a:"self",k:"time",u:"までに",f:6},
+ swap:{n:"代わりの行動をする",i:"swap",a:"self",k:"none",u:"",f:4,g:6},
+ block:{n:"きっかけを1つ減らす",i:"block",a:"self",k:"none",u:"",f:2},
+ phone:{n:"SNSを減らす",i:"phone",a:"self",k:"num",u:"時間以内",s:3,e:1,t:.5,f:7},
  bed:{n:"布団に入る",i:"moon",a:"rest",k:"time",u:"までに",f:6},
- nofood:{n:"ジャンクフードを食べない",i:"nofood",a:"food",k:"none",u:"",f:3},
+ nofood:{n:"ジャンクフードを食べない",i:"nofood",a:"food",k:"none",u:"",f:3,g:5},
  veg:{n:"野菜を食べる",i:"veg",a:"food",k:"num",u:"皿",s:1,e:4,t:1,f:5},
  talk:{n:"大切な人と話す",i:"talk",a:"tie",k:"num",u:"分",s:10,e:20,t:5,f:3},
  thanks:{n:"感謝を伝える",i:"thanks",a:"tie",k:"num",u:"人",s:1,e:2,t:1,f:4},
  study:{n:"勉強する",i:"study",a:"aim",k:"num",u:"分",s:20,e:60,t:5,f:5},
  book:{n:"読書",i:"book",a:"aim",k:"num",u:"分",s:10,e:30,t:5,f:4},
  tidy:{n:"片づける",i:"tidy",a:"aim",k:"num",u:"分",s:5,e:15,t:5,f:3}};
-const FOCUS=[["body","体づくり","運動の習慣をつける","gym"],["rest","早寝早起き","生活のリズムを整える","sun"],["mind","心を整える","SNSを減らし、落ち着く時間をつくる","mind"],["food","食事を見直す","水・野菜・間食の習慣","veg"],["aim","勉強・自己成長","勉強や読書の時間をつくる","study"],["tie","人とのつながり","家族や友人との時間を増やす","talk"]];
-const BLOCK=[["time","時間がない","「分」で計るタスクを4割短くしました","clock"],["quit","続かない","タスクを4個以下にしぼりました","loop"],["tired","疲れている","早く布団に入るタスクを加えました","tired"],["what","何から始めるか分からない","水と起床の2つを土台に入れました","ask"]];
-const LEVEL=[["easy","ゆっくり","毎日のタスクは少なめ、量も軽め",4,.7],["norm","ふつう","無理のない量から少しずつ増やす",6,1],["hard","しっかり","最初から多めに取り組む",8,1.3]];
+const FOCUS=[["will","精神力をつける","決めたことを守り、誘惑に流されない力","gym"],["mind","心の余裕をつくる","不安やいら立ちを減らし、落ち着く時間をつくる","mind"],["self","ポルノをやめる・減らす","きっかけを減らし、衝動をやり過ごす","block"],["body","体づくり","運動の習慣をつける","gym"],["rest","早寝早起き","生活のリズムを整える","sun"],["food","食事を見直す","水・野菜・間食の習慣","veg"],["aim","勉強・自己成長","勉強や読書の時間をつくる","study"],["tie","人とのつながり","家族や友人との時間を増やす","talk"]];
+const BLOCK=[["time","時間がない","「分」で計るタスクを4割短くしました","clock"],["quit","続かない","タスクを5個以下にしぼりました","loop"],["tired","疲れている","早く布団に入るタスクを加えました","tired"],["what","何から始めるか分からない","水と起床の2つを土台に入れました","ask"]];
+const LEVEL=[["easy","ゆっくり","習慣は5個まで、量も軽め",5,.7],["norm","ふつう","習慣は8個まで、無理のない量から",8,1],["hard","しっかり","習慣は11個まで、最初から多め",11,1.3]];
+/* ───────── 習慣ごとの詳しい内容：なぜ・やり方・最低ライン・コツ ───────── */
+const HOW={
+ water:["水分不足は、だるさや集中の切れやすさにつながります。",["起きたらコップ1杯","毎食の前にコップ1杯","残りはボトルに入れて見える所に置く"],"起きた直後の1杯だけ","一気に飲まず、こまめに分けて飲みます。水分を控えるよう言われている人は医師の指示を優先してください。"],
+ wake:["起きる時刻をそろえると、夜に自然と眠くなり、生活の土台が整います。",["目覚ましを布団から出ないと止められない所に置く","止めたらすぐカーテンを開ける","顔を洗い、水を飲む"],"起きたら布団の上に座り、部屋を明るくする","休日も1時間以上ずらさないのがコツです。"],
+ run:["有酸素運動は、体力だけでなく気分の落ち込みやストレスをやわらげる助けになります。",["前の晩にウェアと靴を出しておく","最初の5分は歩く","会話できるくらいの速さで走る","最後の5分は歩いて終える"],"靴をはいて外に出て、5分歩く","速さより回数。痛みがある日は休みます。"],
+ gym:["筋トレは、少しずつ負荷を上げる経験を通じて「やればできる」感覚もつくります。",["スクワット10回","腕立て伏せ10回（ひざつきでもよい）","プランク20〜30秒","1分休み、時間まで繰り返す"],"スクワット10回だけ","きつさは「あと2〜3回できる」くらいで止めます。"],
+ walk:["歩くことは、いちばん始めやすい運動です。考えごとの整理にも向きます。",["1駅分、または遠回りの道を1つ決める","昼休みに10分歩く","足りない分は夕方に歩く"],"家のまわりを5分歩く","いつもの移動にくっつけると続きます。"],
+ flex:["体のこわばりをゆるめると、呼吸が深くなり眠りにも入りやすくなります。",["首と肩をゆっくり回す","もも裏を30秒ずつ伸ばす","股関節を30秒ずつ伸ばす","息を止めずに続ける"],"肩を回して、もも裏を伸ばす","風呂上がりがいちばん伸びます。痛い手前で止めます。"],
+ cold:["短い不快をあえて選ぶ練習です。「嫌だけどやる」を毎日1回つくります。",["いつもどおり温かいシャワーを浴びる","最後に手足へぬるめの水をかける","呼吸を整えながら、決めた秒数だけ続ける"],"手と足先だけに10秒","心臓の病気・高血圧のある人、妊娠中や体調の悪い日は行わないでください。冷たさは無理のない温度で。"],
+ first:["意志の力は「始める瞬間」にいちばん使います。朝に片づけると、1日ずっと気が軽くなります。",["前の晩に「明日いちばん嫌なこと」を1つ紙に書く","スマホを見る前に取りかかる","25分だけやって区切る"],"その仕事の最初の1手だけ（ファイルを開く、電話番号を調べる）","大きすぎると感じたら、2分で終わる大きさに割ります。"],
+ two:["やる気は、始めたあとから出てくることが多いものです。",["先のばししていることを1つ選ぶ","「2分だけ」と決めて手をつける","2分たったら、やめても続けてもよい"],"道具を机に出す","やめても達成です。始められたことに価値があります。"],
+ focus1:["1つのことに集中する時間は、誘惑に引っぱられない力の練習になります。",["やることを1つだけ紙に書く","スマホを別の部屋に置く","タイマーを始める","他のことが浮かんだら紙に書いて戻る"],"スマホを伏せて5分","気が散るのは失敗ではありません。気づいて戻る回数が練習です。"],
+ wait:["「したい」と「する」の間にすき間をつくる練習です。",["お菓子・動画・買い物など、つい手が出そうな場面を1つ選ぶ","「10分たってから決める」と声に出す","その間は立って別のことをする","10分後にもう一度決める"],"3回深呼吸してから決める","10分後にやってもかまいません。自分で決めたことが大事です。"],
+ promise:["小さな約束を守った回数が、自分への信頼になります。",["朝、必ず守れる約束を1つ決める（例：昼食後に皿を洗う）","終わったらすぐチェックする","寝る前に「守れた」と一言書く"],"30秒で終わる約束にする","守れない日が続いたら、約束を小さくします。"],
+ breath:["吐く息を長くすると、体の緊張がゆるみやすくなります。",["椅子に座り、肩の力を抜く","4秒吸う","4秒止める（苦しければ省く）","6秒かけて吐く"],"長く吐く息を1回","忙しくなる前、寝る前など、毎日同じ場面に決めます。"],
+ worry:["頭の中で回り続ける心配は、書くと「考えること」と「手放すこと」に分けられます。",["心配ごとを全部書き出す","「自分で動かせる」「動かせない」に分ける","動かせるものに、次の一歩を1つだけ書く","紙を閉じ、続きは明日の同じ時刻に考える"],"いちばん大きい心配を1行書く","寝る直前より、夕方に時間を決めると眠りを邪魔しません。"],
+ mind:["浮かぶ考えに巻き込まれず、気づいて戻る練習です。",["背すじを伸ばして座る","鼻を通る息に注意を向ける","考えが浮かんだら「考えた」と気づく","息に戻る"],"目を閉じて呼吸を10回数える","無心になる必要はありません。つらくなる日は目を開けて行うか、休みます。"],
+ space:["予定のすき間がないと、小さなことでも余裕がなくなります。",["何もしない時間を予定表に入れる","スマホを置く","窓の外を見る、お茶を飲むなど1つだけする"],"トイレや移動のとき、スマホを見ない","「何も生み出さなくてよい時間」と決めておきます。"],
+ light:["朝の光は体内時計を整え、夜の眠りを助けます。",["起きて1時間以内に外へ出る","日陰でもよいので外の光を浴びる","遠くの景色を見る"],"窓を開けて外を1分見る","散歩やごみ出しと一緒にします。太陽を直接見ないでください。"],
+ good:["不足ばかりに向きがちな注意を、あるものへ向け直す練習です。",["今日よかったことを3つ思い出す","それぞれ「なぜ起きたか」を一言そえる","日記に書く"],"1つだけ思い出す","「昼ご飯がおいしかった」くらい小さくて十分です。"],
+ pen:["書くと、気分やきっかけの流れが見えるようになります。",["起きたことを1つ","そのときの気持ちを1つ","明日ためすことを1つ"],"今日の気分を一言","上手に書く必要はありません。"],
+ porn:["使う回数を減らすには、我慢の強さより「きっかけを減らす」「代わりを決める」「見ない日を増やす」ことが役立ちます。",["見ない日を朝に確認する","きっかけになるアプリやサイトを、開きにくくしておく","したくなったら「衝動が来たとき」を開く","見てしまっても、きっかけを1つ記録して次に進む"],"まず10分だけ先に延ばす","見てしまった日があっても、積み上げた日は消えません。責めるより、きっかけを1つ減らします。"],
+ nobed:["寝る前、1人、布団の中、スマホ。この組み合わせを崩すのがいちばん効きます。",["充電場所を寝室の外に決める","目覚まし時計を別に用意する","寝る30分前にスマホを充電場所へ置く"],"布団から手の届かない所に置く","家族と同じ場所で充電すると続きやすくなります。"],
+ cut:["疲れた夜は判断が弱くなります。使う時刻を先に決めておくと、迷わずにすみます。",["終わる時刻の10分前にアラームを鳴らす","必要な連絡を済ませる","充電場所に置く","本・風呂・ストレッチに移る"],"決めた時刻に画面を1度閉じる","iPhoneの「スクリーンタイム」の休止時間も使えます。"],
+ block:["見えなければ、思い出す回数が減ります。",["きっかけになるアカウントやアプリを1つ選ぶ","フォローを外す、消す、または制限をかける","iPhoneは「スクリーンタイム」→「コンテンツとプライバシーの制限」でWebの内容を制限できる"],"1つだけミュートする","解除用のコードは、信頼できる人に決めてもらうと効果が続きます。"],
+ swap:["やめるだけだと、空いた時間が残ります。代わりを先に決めます。",["体を動かす代わりを1つ（腕立て10回など）","人とつながる代わりを1つ（連絡する）","落ち着く代わりを1つ（温かい飲み物）","どれか1つを今日実際にやる"],"立ち上がって部屋を出る","きっかけが退屈なら動く、ストレスなら落ち着く、孤独なら人へ。"],
+ phone:["短い刺激を絶えず受ける時間を減らすと、集中と落ち着きが戻りやすくなります。",["スクリーンタイムで今の時間を確認する","通知を必要なものだけにする","アプリを1ページ目から外す","見る時間帯を2回に決める"],"食事中だけは見ない","減らした時間に何をするかも決めておきます。"],
+ bed:["睡眠が足りないと、イライラや衝動を抑えにくくなります。",["1時間前に部屋を暗めにする","スマホを寝室の外に置く","眠くなくても横になり、ゆっくり息を吐く"],"いつもより15分早く横になる","20分眠れないときは、一度起きて静かに過ごします。"],
+ nofood:["強い空腹や手近さが、食べすぎのきっかけになります。",["家に置かない","食べたくなったら水を飲み、10分待つ","ナッツ・果物・ヨーグルトなど代わりを用意する"],"量を半分にする","食べる日を先に決めておくと、反動が出にくくなります。"],
+ veg:["野菜は、食事全体のバランスを整えるいちばん簡単な入口です。",["1皿は手のひら1杯が目安","冷凍やカット野菜を常備する","汁物に入れて増やす"],"ミニトマトを3個食べる","最初に食べると忘れません。"],
+ talk:["人と話す時間は、孤独やストレスをためにくくします。",["話す相手を1人決める","スマホを置いて向き合う","相手の話を最後まで聞く"],"メッセージを1通送る","相談でなく、雑談で十分です。"],
+ thanks:["感謝を口に出すと、関係がやわらぎ、自分の気持ちも落ち着きます。",["今日助かったことを1つ思い出す","何がどう助かったか、具体的に伝える"],"「ありがとう」を1回","小さなことほど伝わります。"],
+ study:["毎日少しずつ、間を空けて思い出すと記憶に残りやすくなります。",["始めの2分で前回の内容を思い出す","新しい範囲を進める","最後の3分で、見ないで言えるか確かめる"],"問題を1問解く","時刻と場所を固定します。"],
+ book:["まとまった文章を読むと、長く注意を向ける練習になります。",["本をいつも見える所に置く","スマホを離す","気になった所を1つだけ書き留める"],"1ページ読む","合わない本は途中でやめてかまいません。"],
+ tidy:["目に入る物が減ると、気が散るきっかけも減ります。",["場所を1か所だけ決める","いらない物を出す","残す物の置き場所を決める"],"机の上の物を3つ戻す","全部やろうとしないこと。"]};
+/* ───────── 10週間のコース（題・内容・今週の課題3つ） ───────── */
+const COURSE={
+ will:["精神力","gym",[
+  ["小さく守る","精神力は、我慢ではなく「決めたことを守れた回数」から育ちます。最初は、必ず守れる大きさにします。",["2分で終わる約束を1つ決める","3日続けて守る","守れたら声に出して「できた」と言う"]],
+  ["崩れ方を知る","いつ、どこで、何をきっかけにやめてしまうかを知れば、先に手を打てます。",["やめた場面を2つ書き出す","共通点を1つ見つける","その場面を避ける工夫を1つ決める"]],
+  ["始める力","やる気を待たず、時刻と場所で始めます。",["「〇時に△で始める」を1つ書く","先のばししていたことに2分だけ手をつける","始める前の準備を前の晩に済ませる"]],
+  ["もしこうなったら","「もし〜なら、〜する」と先に決めておくと、迷う前に動けます。",["もし〜ならの計画を2つ作る","実際に1回使う","合わなかった計画を直す"]],
+  ["不快に慣れる","少しだけ嫌なことを自分で選びます。苦痛に耐えるのではなく、扱える範囲を広げます。",["階段を選ぶ","冷たい水で手を洗うなど、短い不快を1つ選ぶ","嫌だと感じたとき、呼吸を3回してから決める"]],
+  ["注意を守る","意志を使わずにすむ環境をつくります。",["通知を3つ切る","作業中はスマホを別の部屋に置く","25分の集中を3回やる"]],
+  ["疲れた日の自分","調子が悪い日の進め方を決めておくと、途切れません。",["全部の習慣の最低ラインを確認する","疲れた日に最低ラインだけで1日終える","早く寝る日を1日つくる"]],
+  ["失敗のあと","差がつくのは失敗した直後です。1回休んでも、2回続けて休まないようにします。",["最近の失敗を、友人に話すつもりで書く","次に変えることを1つだけ決める","翌日に最低ラインで再開する"]],
+  ["難しいことに向かう","積み上げた土台で、避けていたことに取り組みます。",["避けていることを1つ選ぶ","3つの小さな手順に分ける","1つ目を終わらせる"]],
+  ["自分の型にする","66日後も残す習慣と、自分の決まりを選びます。",["続ける習慣を3つ選ぶ","効いた工夫を3つ書く","崩れたときの戻り方を1行で書く"]]]],
+ mind:["心の余裕","mind",[
+  ["今の状態に気づく","余裕がないときほど、自分の状態に気づきにくくなります。まずは測ることから始めます。",["毎日「今日のチェック」をつける","余裕がないときの体のサインを1つ見つける","1日1回、長く息を吐く"]],
+  ["眠りを整える","睡眠不足は、心の余裕を真っ先に減らします。",["寝る時刻を決める","昼過ぎからカフェインを控える","寝る前30分は画面を見ない日を3日つくる"]],
+  ["抱えすぎを減らす","余裕は、足すより減らすほうが早く生まれます。",["今週やらないことを1つ決める","頼まれごとに「確認して返事します」と言う","予定の間に15分空ける"]],
+  ["心配を外に出す","心配は、頭の中より紙の上のほうが扱いやすくなります。",["心配ごとを全部書き出す","動かせるものと動かせないものに分ける","心配する時刻を15分だけ決める"]],
+  ["考えと事実を分ける","「どうせだめだ」は事実ではなく、浮かんだ考えです。",["きつい考えを1つ書く","そう言える証拠と、そうでない証拠を書く","友人に言うなら何と言うかを書く"]],
+  ["いら立ちとの距離","反応する前に、数秒のすき間をつくります。",["いら立ったら6秒数える","その場を一度離れる","本当は何が困っていたのかを1行書く"]],
+  ["体からゆるめる","気持ちを直接変えられなくても、体は変えられます。",["肩に5秒力を入れて、ふっと抜く","外を10分歩く","ぬるめの風呂にゆっくり入る"]],
+  ["頼る・つながる","1人で抱えないことも力です。",["雑談できる人に連絡する","小さなことを1つ頼む","感謝を1人に伝える"]],
+  ["楽しみを予定に入れる","楽しみは、余った時間ではなく先に予定へ入れます。",["好きなことを10個書く","1つを今週の予定に入れる","終わったあとの気分を記録する"]],
+  ["余裕の守り方","自分に効いた方法を、いつでも使える形に残します。",["効いた方法を3つ選ぶ","余裕が減ったときのサインを書く","サインが出たらやることを1つ決める"]]]],
+ self:["ポルノ断ち","block",[
+  ["きっかけを知る","まず、いつ・どこで・どんな気分のときに見ているかを調べます。責めるためではなく、対策を決めるためです。",["衝動が来たら、毎回場面を記録する","多い時間帯を1つ見つける","やめたい理由を書く"]],
+  ["見えなくする","その場の我慢に頼らず、開くまでの手間を増やします。",["保存したものとブックマークを消す","きっかけになるアカウントを外す","スクリーンタイムでWebの制限をかける"]],
+  ["夜を変える","夜・1人・布団・スマホの組み合わせを崩します。",["寝室の外に充電場所をつくる","目覚まし時計を用意する","寝る前30分にすることを決める"]],
+  ["波をやり過ごす","衝動は波のように強まり、多くは時間とともに弱まります。消そうとせず、通り過ぎるのを待ちます。",["「衝動が来たとき」を1回使う","衝動を体のどこで感じるか観察する","10分後の強さを記録する"]],
+  ["代わりを持つ","衝動の裏には、退屈・ストレス・孤独・疲れがあることが多いものです。それぞれに代わりを用意します。",["退屈なときの代わりを決める","ストレスのときの代わりを決める","孤独なときに連絡する人を決める"]],
+  ["体を整える","眠りと運動が足りていると、衝動に振り回されにくくなります。",["7時間眠る日を3日つくる","運動を2回する","昼のうちに外へ出る"]],
+  ["見てしまったあと","「もう台無しだ」と考えると続けて見やすくなります。1回は1回として、そこで止めます。",["見てしまったときの最初の行動を決める（画面を閉じて部屋を出る）","きっかけを1つ記録する","その日の残りの習慣を1つやる"]],
+  ["空いた時間を使う","やめて生まれた時間を、大事にしたいことへ向けます。",["空いた時間でやることを1つ選ぶ","週に2回、予定に入れる","人と会う予定を1つ入れる"]],
+  ["危ない場面に備える","出張、休日、飲んだあとなど、崩れやすい日を先に決めておきます。",["崩れやすい場面を3つ書く","それぞれ「もし〜なら、〜する」を書く","信頼できる人に、続けていることを話すか考える"]],
+  ["これからの決まり","66日後も続けるための、自分の決まりを仕上げます。",["残す制限と習慣を選ぶ","きっかけの記録を見返す","またつまずいたときの戻り方を書く"]]]]};
+/* ───────── コースごとの診断 ───────── */
+const ASK={
+ will:["どんなときに崩れやすいですか？",[["start","始めるまでが長い","two",["やる気が出ないと感じたら","2分だけ手をつける"]],["stop","三日坊主になる","promise",["サボった日の翌日は","最低ラインだけやる"]],["tempt","誘惑に負ける","wait",["つい手が伸びそうになったら","立ち上がって10分待つ"]],["tough","きついとすぐやめる","focus1",["やめたくなったら","あと1分だけ続けてから決める"]]]],
+ mind:["余裕がなくなる主な原因は？",[["busy","やることが多すぎる","space",["頭がいっぱいになったら","全部書き出して1つだけ選ぶ"]],["people","人間関係","breath",["人の言葉にいら立ったら","6秒数えて、その場を離れる"]],["worry","先の不安","worry",["心配が止まらなくなったら","紙に書いて、続きは明日の決めた時刻に考える"]],["sleep","疲れ・睡眠不足","bed",["夜に気分が沈んだら","結論を出さずに先に寝る"]]]],
+ self:["いちばん見たくなる場面は？",[["night","寝る前の布団の中","nobed",["布団でスマホを触りたくなったら","スマホを別の部屋に置き、ゆっくり10回息を吐く"]],["bored","暇なとき・1人のとき","swap",["暇で見たくなったら","外に出て10分歩く"]],["stress","ストレスがたまったとき","breath",["ストレスで見たくなったら","深呼吸を4回して、シャワーを浴びる"]],["sns","SNSや動画の途中","block",["SNSで刺激的なものが出てきたら","アプリを閉じて立ち上がる"]]]]};
+const TRIG=[["night","寝る前"],["bored","退屈"],["stress","ストレス"],["lonely","孤独"],["tired","疲れ"],["sns","SNS・動画"]];
+const CHK=[["c","心の余裕","ない","ある"],["w","やり切る力","弱い","強い"],["u","衝動の強さ","弱い","強い"]];
 /* ───────── 小道具 ───────── */
 const $=s=>document.querySelector(s), app=$("#app"), dlg=$("#dlg");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -215,13 +321,18 @@ let ref=null, wt=null, busy=false, dirty=false;
 const isDate=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\d$/.test(s);
 const num=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?+v:d;
 function cleanHab(h){
-  return {id:String(h.id),n:String(h.n||"習慣").slice(0,40),i:IC[h.i]?h.i:"star",a:AREA[h.a]?h.a:"aim",k:["num","time","none"].includes(h.k)?h.k:"none",u:String(h.u||"").slice(0,10),s:num(h.s,0),e:num(h.e,0),t:Math.max(.01,num(h.t,1)),days:[...new Set((Array.isArray(h.days)?h.days:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))]};
+  return {id:String(h.id),n:String(h.n||"習慣").slice(0,40),i:IC[h.i]?h.i:"star",a:AREA[h.a]?h.a:"aim",k:["num","time","none"].includes(h.k)?h.k:"none",u:String(h.u||"").slice(0,10),s:num(h.s,0),e:num(h.e,0),t:Math.max(.01,num(h.t,1)),days:[...new Set((Array.isArray(h.days)?h.days:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))],more:[...new Set((Array.isArray(h.more)?h.more:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))],m:String(h.m||"").slice(0,600)};
 }
 function clean(o){ // 外から来た記録を、使える形だけにそろえる
   if(!o||typeof o!=="object") return null;
-  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},best:clamp(num(o.best,0)|0,0,6),past:[]};
+  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],veil:!!o.veil,best:clamp(num(o.best,0)|0,0,6),past:[]};
   for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<DAYS)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:String(p.n||""),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
   for(const k in o.note||{})if(isDate(k)&&o.note[k])r.note[k]=String(o.note[k]).slice(0,4000);
+  r.ans.focus=(Array.isArray(r.ans.focus)?r.ans.focus:[]).filter(a=>AREA[a]);r.ans.why=String(r.ans.why||"").slice(0,300);
+  const tr={},plans={};for(const a in COURSE){const t=r.ans.tr?.[a];if(ASK[a][1].some(x=>x[0]===t))tr[a]=t;const f=r.ans.ifs?.[a];if(Array.isArray(f))plans[a]=[String(f[0]||"").slice(0,80),String(f[1]||"").slice(0,120)];}r.ans.tr=tr;r.ans.ifs=plans;
+  for(const k in o.chk||{})if(isDate(k)&&o.chk[k]){const x={};for(const[c]of CHK){const v=o.chk[k][c];if(v>=1&&v<=5)x[c]=v|0;}r.chk[k]=x;}
+  for(const k in o.miss||{})if(/^(will|mind|self)-\d$/.test(k)){r.miss[k]={};for(const i of [0,1,2])if(o.miss[k]?.[i])r.miss[k][i]=1;}
+  r.urge=(Array.isArray(o.urge)?o.urge:[]).filter(u=>u&&num(u.at,0)).slice(-500).map(u=>({at:+u.at,tr:TRIG.some(t=>t[0]===u.tr)?u.tr:"bored",b:clamp(num(u.b,3)|0,1,5),a:clamp(num(u.a,3)|0,1,5),ok:u.ok?1:0,n:String(u.n||"").slice(0,200)}));
   r.past=(Array.isArray(o.past)?o.past:[]).filter(p=>p&&isDate(p.start)).map(p=>({start:p.start,pt:num(p.pt,0)|0,full:num(p.full,0)|0}));
   return r.start||r.at?r:null;
 }
@@ -270,7 +381,8 @@ function amount(h,w){
   return +(Math.round(x/t)*t).toFixed(2);
 }
 const val=(h,w)=>h.k==="none"?"":h.k==="time"?hm(amount(h,w))+h.u:amount(h,w).toLocaleString("ja-JP")+h.u;
-const live=d=>S.habits.filter(h=>h.days.includes(wday(addD(S.start,d)))).map(h=>({id:h.id,n:h.n,v:val(h,Math.floor(d/7)),i:h.i,a:h.a}));
+const daysAt=(h,w)=>[...h.days,...h.more.slice(0,Math.round(h.more.length*w/9))];
+const live=d=>S.habits.filter(h=>daysAt(h,Math.floor(d/7)).includes(wday(addD(S.start,d)))).map(h=>({id:h.id,n:h.n,v:val(h,Math.floor(d/7)),i:h.i,a:h.a}));
 const tasks=d=>S.log[d]?.plan||live(d);
 const isDone=(d,id)=>!!S.log[d]?.done?.[id];
 const ratio=d=>{const t=tasks(d);return t.length?t.filter(x=>isDone(d,x.id)).length/t.length:0;};
@@ -306,66 +418,88 @@ function ring(){
   return `<svg viewBox="-204 -204 408 408" role="img" aria-label="66日のうち${fullDays()}日を達成">${t}</svg>`;
 }
 function radar(st){
-  const R=110,pt=(v,i)=>{const a=(i*60-90)*Math.PI/180;return (Math.cos(a)*R*v/100).toFixed(1)+","+(Math.sin(a)*R*v/100).toFixed(1);},poly=f=>st.map((s,i)=>pt(f(s),i)).join(" ");
-  return `<svg class="radar" viewBox="-170 -145 340 290" role="img" aria-label="${st.map(s=>AREA[s.a]+" "+Math.round(s.now)).join("、")}">${[100,66,33].map(v=>`<polygon points="${poly(()=>v)}" fill="none" stroke="#6b3517"/>`).join("")}<polygon points="${poly(s=>s.goal)}" fill="none" stroke="#f5e9d8" stroke-width="1.500" stroke-dasharray="5 5"/><polygon points="${poly(s=>s.now)}" fill="#ff6d1f88" stroke="#ff6d1f" stroke-width="3"/>${st.map((s,i)=>{const[x,y]=pt(120,i).split(",");return `<text x="${x}" y="${+y+5}" text-anchor="middle">${AREA[s.a]}</text>`;}).join("")}</svg>`;
+  const R=110,pt=(v,i)=>{const a=(i*360/st.length-90)*Math.PI/180;return (Math.cos(a)*R*v/100).toFixed(1)+","+(Math.sin(a)*R*v/100).toFixed(1);},poly=f=>st.map((s,i)=>pt(f(s),i)).join(" ");
+  return `<svg class="radar" viewBox="-180 -145 360 290" role="img" aria-label="${st.map(s=>AREA[s.a]+" "+Math.round(s.now)).join("、")}">${[100,66,33].map(v=>`<polygon points="${poly(()=>v)}" fill="none" stroke="#6b3517"/>`).join("")}<polygon points="${poly(s=>s.goal)}" fill="none" stroke="#f5e9d8" stroke-width="1.500" stroke-dasharray="5 5"/><polygon points="${poly(s=>s.now)}" fill="#ff6d1f88" stroke="#ff6d1f" stroke-width="3"/>${st.map((s,i)=>{const[x,y]=pt(120,i).split(","),side=Math.abs(x)>120;return `<text x="${side?Math.sign(x)*118:x}" y="${+y+5}" text-anchor="${side?(x>0?"start":"end"):"middle"}">${AREA[s.a]}</text>`;}).join("")}</svg>`;
 }
 function chart(h,w){
-  if(h.k==="none") return `<p class="mute">量の変化はありません。決めた曜日に、できたかどうかだけを記録します。</p>`;
-  const v=[...Array(10)].map((_,i)=>amount(h,i)),mn=Math.min(...v),mx=Math.max(...v),f=x=>h.k==="time"?hm(x):x.toLocaleString("ja-JP")+h.u;
-  const X=i=>30+i*32,Y=x=>mx===mn?95:150-(x-mn)/(mx-mn)*105,L=v.map((x,i)=>X(i)+","+Y(x)).join(" ");
-  const inner=w>0&&w<9,near=inner&&(w<2||w>7);
-  return `<svg class="chart" viewBox="0 0 350 200" role="img" aria-label="第1週 ${f(v[0])} から第10週 ${f(v[9])} へ"><polygon points="30,160 ${L} 318,160" fill="#ff6d1f2b"/><polyline points="${L}" fill="none" stroke="#ff6d1f" stroke-width="3.500"/><line x1="30" x2="318" y1="160" y2="160" stroke="#6b3517"/>${[0,3,6,9].map(i=>`<text x="${X(i)}" y="182" text-anchor="middle">第${i+1}週</text>`).join("")}<text x="22" y="${Y(v[0])-14}" style="fill:#f5e9d8">${esc(f(v[0]))}</text><text x="332" y="${Y(v[9])-14}" text-anchor="end" style="fill:#f5e9d8">${esc(f(v[9]))}</text><circle cx="${X(w)}" cy="${Y(v[w])}" r="7" fill="#f5e9d8" stroke="#ff6d1f" stroke-width="3"/>${inner&&!near?`<text x="${X(w)+(v[9]>v[0]?-10:10)}" y="${Y(v[w])-14}" text-anchor="${v[9]>v[0]?"end":"start"}" style="fill:#ffa45c">今週 ${esc(f(v[w]))}</text>`:""}</svg>`;
+  const dd=[...Array(10)].map((_,i)=>daysAt(h,i).length),cnt=h.k==="none"||(amount(h,0)===amount(h,9)&&h.more.length>0);
+  const v=cnt?dd:dd.map((_,i)=>amount(h,i)),f=x=>cnt?"週"+x+"日":h.k==="time"?hm(x):x.toLocaleString("ja-JP")+h.u.replace("以内","");
+  const mn=cnt?0:Math.min(...v),mx=cnt?7:Math.max(...v),k=clamp(UI.cw??w,0,9);
+  const X=i=>30+i*32,Y=x=>mx===mn?100:150-(x-mn)/(mx-mn)*100,L=v.map((x,i)=>X(i)+","+Y(x)),up=v[9]>=v[0];
+  return `<svg class="chart" viewBox="0 0 350 192" role="img" aria-label="第1週 ${esc(f(v[0]))} から第10週 ${esc(f(v[9]))} へ"><polygon points="30,160 ${L.slice(0,k+1).join(" ")} ${X(k)},160" fill="#ff6d1f3d"/><line x1="30" x2="318" y1="${Y(v[0])}" y2="${Y(v[0])}" stroke="#c09f88" stroke-dasharray="4 5"/><polyline points="${L.join(" ")}" fill="none" stroke="#ff6d1f" stroke-width="3.500"/><line x1="30" x2="318" y1="160" y2="160" stroke="#6b3517"/><line x1="${X(k)}" x2="${X(k)}" y1="${Y(v[k])}" y2="160" stroke="#f5e9d8" stroke-width="2" stroke-dasharray="3 4"/><circle cx="${X(k)}" cy="${Y(v[k])}" r="8" fill="#f5e9d8" stroke="#ff6d1f" stroke-width="3"/>${[0,9].map(i=>`<text x="${X(i)}" y="182" text-anchor="middle">第${i+1}週</text>`).join("")}<text x="${clamp(X(k),58,292)}" y="${Math.max(16,Y(v[k])-18)}" text-anchor="middle" style="fill:#f5e9d8;font-weight:700">${esc(f(v[k]))}</text></svg>
+  <label class="f" style="margin:0">第${k+1}週${k===w?"（今週）":""}<input type="range" id="cw" min="0" max="9" value="${k}" aria-label="グラフの週"></label><p class="mute">点線は、今のまま変えない場合です。${cnt?"取り組む日を少しずつ増やします。":"取り組む日は週"+dd[k]+"日です。"}</p>`;
 }
 /* ───────── 診断とプランづくり ───────── */
-const newDraft=()=>({name:S?.name||"",focus:[],block:"",level:"norm",now:"07:30",goal:"06:30",habits:null,sel:[],from:0});
+const newDraft=()=>({name:S?.name||"",focus:[],block:"",level:"norm",now:"07:30",goal:"06:30",bed:"00:30",budget:"60",tr:{},freq:"",pace:"step",why:S?.ans.why||"",habits:null,sel:[],from:0});
+const BUDGET=[["30","30分くらい"],["60","1時間くらい"],["90","1時間半くらい"],["150","2時間以上"]];
+const FREQ=[["2","週1〜2日"],["4","週3〜4日"],["6","週5〜6日"],["7","ほぼ毎日"]];
+const steps=q=>["intro","focus","block",...["will","mind","self"].filter(a=>q.focus.includes(a)),"time","level","pick","result"];
+const minutes=(hs,w)=>hs.reduce((a,h)=>a+(h.k==="num"&&h.u==="分"?amount(h,w)*daysAt(h,w).length/7:0),0);
+const plansFor=tr=>Object.fromEntries(Object.entries(tr).map(([a,t])=>[a,[...ASK[a][1].find(x=>x[0]===t)[3]]]));
 const spread=(n,o)=>[...Array(n)].map((_,i)=>(Math.floor((i+.5)*7/n)+o)%7).sort();
+function making(q,k,j,mul){ // 1つの習慣を、回答に合わせた量と日数でつくる
+  const c=CAT[k],days=spread(c.f,j),h={id:k,n:c.n,i:c.i,a:c.a,k:c.k,u:c.u,t:c.t||1,days,more:[]};
+  if(k==="porn"){const n=q.pace==="all"?7:7-(+q.freq||4);h.days=spread(Math.max(1,n),j);}
+  if(c.g)h.more=[...Array(7).keys()].map(x=>x*3%7).filter(d=>!h.days.includes(d)).slice(0,Math.max(0,c.g-h.days.length));
+  if(c.k==="num"){const down=c.e<c.s,m=down||c.u==="人"||c.u==="皿"?1:(c.u==="分"&&q.block==="time"?.6:1)*mul,r=v=>Math.max(c.t,Math.round(v*m/c.t)*c.t);h.s=r(c.s);h.e=down?c.e:Math.max(h.s,r(c.e));}
+  const near=(a,b)=>{while(a-b>720)a-=1440;while(b-a>720)a+=1440;return a;},sleep=toMin(q.goal)-450;
+  if(k==="wake"){h.s=toMin(q.now);h.e=toMin(q.goal);}
+  if(k==="bed"){h.e=sleep;h.s=near(toMin(q.bed),sleep);}
+  if(k==="cut"){h.e=sleep-60;h.s=near(toMin(q.bed),sleep)-30;}
+  if(["wake","bed","cut"].includes(k)&&h.s<h.e)h.s=h.e;
+  return cleanHab(h);
+}
 function build(q){
-  const L=LEVEL.find(l=>l[0]===q.level),mul=L[4],max=q.block==="quit"?4:L[3];
+  const L=LEVEL.find(l=>l[0]===q.level),mul=L[4],max=q.block==="quit"?5:L[3];
   const by={};for(const k in CAT)(by[CAT[k].a]=by[CAT[k].a]||[]).push(k);
-  const foc=q.focus.flatMap(a=>by[a]),order=["water","wake"];
+  const order=q.focus.includes("self")?["porn"]:[];
+  for(const a of q.focus)if(q.tr[a])order.push(ASK[a][1].find(x=>x[0]===q.tr[a])[2]);
+  order.push("wake","water");
   if(q.block==="tired")order.push("bed");
   const lists=q.focus.map(a=>by[a].filter(k=>!order.includes(k)));
-  for(let i=0;i<4;i++)for(const l of lists)if(l[i])order.push(l[i]);
+  for(let i=0;i<6;i++)for(const l of lists)if(l[i])order.push(l[i]);
   order.push("walk","book","breath","nofood");
   q.sel=[...new Set(order)].slice(0,max);
-  q.habits=Object.keys(CAT).map((k,j)=>{const c=CAT[k],h={id:k,n:c.n,i:c.i,a:c.a,k:c.k,u:c.u,t:c.t||1,days:spread(c.f,j)};
-    if(c.k==="num"){const down=c.e<c.s,m=down?1:(c.u==="分"&&q.block==="time"?.6:1)*mul,r=v=>Math.max(c.t,Math.round(v*m/c.t)*c.t);h.s=r(c.s);h.e=down?c.e:Math.max(h.s,r(c.e));}
-    if(k==="wake"){h.s=toMin(q.now);h.e=toMin(q.goal);}
-    if(k==="bed"){h.e=toMin(q.goal)-450;h.s=h.e+60;}
-    return cleanHab(h);});
+  q.habits=Object.keys(CAT).map((k,j)=>making(q,k,j,mul));
+  const pick=()=>q.habits.filter(h=>q.sel.includes(h.id)),lim=+q.budget,avg=minutes(pick(),0);
+  q.cut=avg>lim; // 使える時間に収まるように「分」の習慣を短くする
+  for(const h of q.habits)if(h.k==="num"&&h.u==="分"){const fit=(v,m)=>Math.max(h.t,Math.min(v,Math.floor(v*m/h.t)*h.t));if(avg>lim)h.s=fit(h.s,lim/avg);}
+  const end=minutes(pick(),9);if(end>lim*1.4)for(const h of q.habits)if(h.k==="num"&&h.u==="分")h.e=Math.max(h.s,Math.floor(h.e*lim*1.4/end/h.t)*h.t);
 }
 const opt=(act,v,on,icon,t,s)=>`<button class="opt" data-act="${act}" data-v="${v}" aria-pressed="${on}">${ic(icon)}<span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:""}</span>${ic("check")}</button>`;
-const STEPS=6;
 function onboard(){
   const q=UI.draft=UI.draft||newDraft(),s=UI.step;
   if(s===0) return `<div class="ring" style="max-width:300px;margin-top:4vh">${emblem(6)}</div><h1 style="margin:14px 0 12px">66日で、毎日の習慣をつくり直す</h1><p>いくつかの質問に答えると、あなた用の66日プランができます。毎日のタスクを達成するとポイントがたまり、ブロンズからレジェンドまでランクが上がります。</p><label class="f">なんと呼びますか<input id="q-name" maxlength="20" autocomplete="nickname" placeholder="名前またはニックネーム" value="${esc(q.name)}"></label>${foot("診断をはじめる",true)}`;
-  const head=`<div class="row" style="margin-bottom:22px"><button class="iconb" data-act="back" aria-label="前の質問へ">${ic("back")}</button><div class="prog" role="img" aria-label="${STEPS}問中${s}問目">${[1,2,3,4,5,6].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div></div>`;
-  if(s===1) return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">2つまで選べます</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
-  if(s===2) return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
-  if(s===3) return head+`<h1>起きる時間は？</h1><p class="mute" style="margin:8px 0 10px">66日かけて、今の時間から目標へ少しずつ近づけます</p><label class="f">今、起きている時間<input id="q-now" type="time" value="${q.now}"></label><label class="f">目標の時間<input id="q-goal" type="time" value="${q.goal}"></label>`+foot("次へ",true);
-  if(s===4) return head+`<h1 style="margin-bottom:18px">どのくらいの強さで進めますか？</h1>`+LEVEL.map((f,i)=>opt("level",f[0],q.level===f[0],["walk","run","gym"][i],f[1],f[2])).join("")+foot("タスクを見る",true);
-  if(s===5) return head+`<h1>この${q.sel.length}個で始めます</h1><p class="mute" style="margin:8px 0 18px">合わないものは外して、入れたいものを選んでください。量や曜日はあとから変えられます。</p>`+[...q.habits].sort((a,b)=>q.first.includes(b.id)-q.first.includes(a.id)).map(h=>opt("sel",h.id,q.sel.includes(h.id),h.i,h.n,(h.k==="none"?"":(val(h,0)===val(h,9)?val(h,0):val(h,0).replace(/まで?に$|以内$/,"")+"から"+val(h,9).replace(/まで?に$|以内$/,"")+"へ")+"、")+"週"+h.days.length+"回")).join("")+foot("プランをつくる",q.sel.length>0);
+  const all=steps(q),k=all[s],head=`<div class="row" style="margin-bottom:22px"><button class="iconb" data-act="back" aria-label="前の質問へ">${ic("back")}</button><div class="prog" role="img" aria-label="${all.length-2}問中${s}問目">${all.slice(1,-1).map((_,i)=>`<i class="${i<s?"on":""}"></i>`).join("")}</div></div>`;
+  if(k==="focus") return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">3つまで選べます。選んだ分野には、くわしい質問と10週間のコースがつきます（精神力・心の余裕・ポルノ）。</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
+  if(k==="block") return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
+  if(COURSE[k]) return head+`<p class="or"><b>${COURSE[k][0]}</b></p><h1 style="margin-bottom:18px">${ASK[k][0]}</h1>`+ASK[k][1].map(f=>opt("trig",k+":"+f[0],q.tr[k]===f[0],CAT[f[2]].i,f[1])).join("")+(k==="self"?`<h2>今、見ている日はどのくらい？</h2>${seg("freq",FREQ,q.freq,1)}<h2>進め方</h2>${opt("pace","step",q.pace==="step","plan","見ない日を少しずつ増やす","今の日数から始めて、第10週で毎日にします")}${opt("pace","all",q.pace==="all","block","初日から毎日見ない","最初から週7日を目標にします")}<label class="f">やめたい理由（書かなくてもよい）<textarea id="q-why" maxlength="300" style="min-height:90px" placeholder="例：寝不足をなくしたい。大切な人との時間を増やしたい。">${esc(q.why)}</textarea></label><p class="mute">衝動が来たときの画面に表示します。</p>`:"")+foot("次へ",!!q.tr[k]&&(k!=="self"||!!q.freq));
+  if(k==="time") return head+`<h1>生活の時間を教えてください</h1><p class="mute" style="margin:8px 0 10px">66日かけて、今の時間から目標へ少しずつ近づけます</p><label class="f">今、起きている時間<input id="q-now" type="time" value="${q.now}"></label><label class="f">起きたい時間<input id="q-goal" type="time" value="${q.goal}"></label><label class="f">今、寝ている時間<input id="q-bed" type="time" value="${q.bed}"></label><h2>1日に使える時間</h2>${seg("budget",BUDGET,q.budget,1)}`+foot("次へ",true);
+  if(k==="level") return head+`<h1 style="margin-bottom:18px">どのくらいの強さで進めますか？</h1>`+LEVEL.map((f,i)=>opt("level",f[0],q.level===f[0],["walk","run","gym"][i],f[1],f[2])).join("")+foot("習慣を見る",true);
+  if(k==="pick"){const P=q.habits.filter(h=>q.sel.includes(h.id));return head+`<h1>${q.sel.length}個の習慣で始めます</h1><p class="mute" style="margin:8px 0 18px">時間で計る習慣は、第1週で1日平均 約${Math.round(minutes(P,0))}分です。毎日全部ではなく、曜日ごとに分けて行います。合わないものは外してください。</p>`+[...q.habits].sort((a,b)=>q.first.includes(b.id)-q.first.includes(a.id)).map(h=>{const a=daysAt(h,0).length,b=daysAt(h,9).length,z=x=>x.replace(/までに$|以内$/,"");return opt("sel",h.id,q.sel.includes(h.id),h.i,h.n,(h.k==="none"?"":(val(h,0)===val(h,9)?val(h,0):z(val(h,0))+"から"+z(val(h,9))+"へ")+"、")+(a===b?"週"+a+"日":"週"+a+"日から"+b+"日へ"));}).join("")+foot("プランをつくる",q.sel.length>0);}
   return result(q);
 }
 const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
-function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},best:0,past:S?.past||[]};}
+function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr)},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],veil:!!S?.veil,best:0,past:S?.past||[]};}
 function result(q){
   const keep=S;S=planPreview(q);
   const st=areaStats(),b=BLOCK.find(x=>x[0]===q.block),L=LEVEL.find(x=>x[0]===q.level),h=S.habits.find(x=>x.id===UI.hab)||S.habits[0];
   const html=`<div class="row" style="margin-bottom:12px"><button class="iconb" data-act="back" aria-label="タスク選びへ戻る">${ic("back")}</button><p class="sys">[SYSTEM] 診断完了</p></div>
   <section class="hud"><div class="row" style="gap:16px"><div style="flex:0 0 42%">${emblem(0)}</div><div><h1 style="font-size:23px;overflow-wrap:anywhere">${esc(S.name)}</h1><p class="mute">ブロンズから開始</p></div></div>
   <div class="row sp" style="margin-top:14px"><div><span class="mute">1日目</span><br><b>${jd(S.start)}</b></div><div style="flex:1;height:3px;background:linear-gradient(90deg,#4d2817,var(--org))"></div><div><span class="mute">66日目</span><br><b class="or">${jd(addD(S.start,65))}</b></div></div></section>
-  <h2>回答から決めたこと</h2><div class="hud" style="--c:var(--line)"><ul class="why"><li>${esc(q.focus.map(a=>FOCUS.find(f=>f[0]===a)[1]).join("と"))}のタスクを優先しました</li><li>${esc(b[1])}：${esc(b[2])}</li><li>${esc(L[1])}：${esc(L[2])}</li></ul></div>
+  <h2>回答から決めたこと</h2><div class="hud" style="--c:var(--line)"><ul class="why"><li>${esc(q.focus.map(a=>"「"+FOCUS.find(f=>f[0]===a)[1]+"」").join(""))}のタスクを優先しました</li><li>${esc(b[1])}：${esc(b[2])}</li><li>${esc(L[1])}：${esc(L[2])}</li>${q.cut?"<li>1日に使える時間に収まるよう、時間で計る習慣を短くしました</li>":""}</ul></div>
+  ${Object.keys(q.tr).length?`<h2>つまずいたときの計画</h2><section class="hud">${Object.entries(S.ans.ifs).map(([a,f])=>ifRow(a,f)).join("")}</section>`:""}${q.focus.filter(a=>COURSE[a]).map(a=>`<h2>${COURSE[a][0]}の10週間</h2><section class="hud"><ol class="why">${COURSE[a][2].map(w=>`<li>${w[0]}</li>`).join("")}</ol></section>`).join("")}
   <h2>第1週の予定</h2><section class="hud">${seg("seg",[["day","1日目"],["week","1週間"]],UI.seg)}${UI.seg==="day"?(live(0).map(t=>`<div class="row" style="padding:9px 0"><span class="or">${ic(t.i)}</span><b style="flex:1">${esc(t.n)}</b><span class="mute">${esc(t.v)}</span></div>`).join("")||`<p class="mute">1日目のタスクはありません。</p>`):weekList(0,false)}</section>
   <h2>66日間での量の変化</h2>${habPick(h)}<section class="hud"><h3>${esc(h.n)}</h3>${chart(h,0)}</section>
   <h2>伸びる分野</h2><section class="hud">${radar(st)}<p class="mute">点線は、すべて達成したときの到達点です。タスクが多い分野ほど大きくなります。</p></section>
   <h2>いつから始めますか</h2>${seg("from",[["0","今日から"],["1","明日から"]],String(q.from))}${foot("66日を開始する",true,"start")}`;
   S=keep;return html;
 }
-const seg=(act,o,v)=>`<div class="seg">${o.map(([k,t])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join("")}</div>`;
+const ifRow=(a,f)=>`<div class="ifp"><b class="or">${COURSE[a][0]}</b><p>もし<b>${esc(f[0])}</b>、<br>そのときは<b>${esc(f[1])}</b></p></div>`;
+const seg=(act,o,v,two)=>`<div class="seg ${two?"q4":""}">${o.map(([k,t])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join("")}</div>`;
 const habPick=h=>`<div class="pick">${S.habits.map(x=>`<button data-act="hab" data-v="${esc(x.id)}" aria-pressed="${x===h}" aria-label="${esc(x.n)}">${ic(x.i)}</button>`).join("")}</div>`;
 const weekOrder=()=>[...Array(7)].map((_,i)=>(wday(S.start)+i)%7);
-const weekList=(w,edit)=>S.habits.map(h=>{const b=`<span class="row"><span class="or">${ic(h.i)}</span><b style="flex:1">${esc(h.n)}</b><span class="mute">${esc(val(h,w))}</span></span><span class="days">${weekOrder().map(d=>`<span class="${h.days.includes(d)?"on":""}">${WD[d]}</span>`).join("")}</span>`;return edit?`<button class="hab" data-act="edit" data-v="${esc(h.id)}">${b}</button>`:`<div class="hab">${b}</div>`;}).join("");
+const weekList=(w,edit)=>S.habits.map(h=>{const b=`<span class="row"><span class="or">${ic(h.i)}</span><b style="flex:1">${esc(h.n)}</b><span class="mute">${esc(val(h,w))}</span></span><span class="days">${weekOrder().map(d=>`<span class="${daysAt(h,w).includes(d)?"on":""}">${WD[d]}</span>`).join("")}</span>`;return edit?`<button class="hab" data-act="edit" data-v="${esc(h.id)}">${b}</button>`:`<div class="hab">${b}</div>`;}).join("");
 /* ───────── 画面 ───────── */
 const top=t=>`<div class="row sp" style="margin-bottom:8px"><h1 style="font-size:24px">${t}</h1><button class="iconb" data-act="settings" aria-label="設定">${ic("gear")}</button></div>`;
 function home(){
@@ -378,14 +512,25 @@ function home(){
   ${end?`<div class="hud" style="margin-top:18px"><h3>${RANKS[r][0]}で完走しました</h3><p style="margin:6px 0 14px">${DAYS}日のうち${fullDays()}日を完全達成、合計${p.toLocaleString()} ptです。</p><button class="cta" data-act="again">次の66日をつくる</button></div>`:""}
   <div class="week">${wk.map(x=>{const s=addD(S.start,x);return `<button data-act="day" data-v="${x}" class="${cls(x)}" aria-pressed="${x===d}" ${x>c?"disabled":""} aria-label="${jd(s)}">${WD[wday(s)]}<b>${+s.slice(8)}</b></button>`;}).join("")}</div>
   <h2>${d===c?"今日":jd(addD(S.start,d))}のタスク <small>${dn} / ${T.length}</small></h2>
-  ${T.map(t=>{const on=isDone(d,t.id),m=/^(\d+)分$/.exec(t.v),go=d===c&&!on&&(t.i==="breath"?["breath","始める"]:t.i==="pen"?["pen","書く"]:m?["timer","計る"]:null);
-   return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button>${go?`<button class="go" data-act="go" data-v="${go[0]}" data-id="${esc(t.id)}" data-m="${m?m[1]:parseInt(t.v)||4}">${go[1]}</button>`:""}</div>`;}).join("")||`<p class="hud">この日のタスクはありません。ゆっくり休む日です。</p>`}
-  ${T.length?`<p class="mute">1日すべて達成で100 pt。1つでもできた分だけポイントになります。</p>`:""}`;
+  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">この日のタスクはありません。ゆっくり休む日です。</p>`}
+  ${T.length?`<p class="mute">1日すべて達成で100 pt。1つでもできた分だけポイントになります。きつい日は「やり方」にある最低ラインで達成にしてかまいません。</p>`:""}
+  ${check(d)}${end?"":weekly(w)}`;
 }
+function check(d){
+  const k=addD(S.start,d),v=S.chk[k]||{},L=CHK.filter(x=>x[0]!=="u"||S.ans.focus.includes("self"));
+  return `<h2>${d===rawDay()?"今日":jd(k)}のチェック</h2><section class="hud">${L.map(x=>`<div class="ck"><b>${x[1]}</b><div class="sc"><span>${x[2]}</span>${[1,2,3,4,5].map(n=>`<button data-act="chk" data-v="${x[0]+n}" data-k="${k}" aria-pressed="${v[x[0]]===n}" aria-label="${x[1]} ${n}">${n}</button>`).join("")}<span>${x[3]}</span></div></div>`).join("")}<p class="mute">記録の画面で変化を見られます。</p></section>`;
+}
+function weekly(w){
+  const A=S.ans.focus.filter(a=>COURSE[a]);
+  return A.length?`<h2>今週の課題 <small>第${w+1}週</small></h2>${A.map(a=>course(a,w)).join("")}`:"";
+}
+function course(a,w){const[t,x,l]=COURSE[a][2][w],k=a+"-"+w;return `<section class="hud"><p class="or"><b>${COURSE[a][0]}</b></p><h3 style="font-size:19px;margin:2px 0 6px">${t}</h3><p>${x}</p><div style="margin-top:10px">${l.map((z,i)=>`<button class="ms" data-act="miss" data-v="${k}:${i}" aria-pressed="${!!S.miss[k]?.[i]}"><span class="box">${ic("check")}</span><span>${z}</span></button>`).join("")}</div></section>`;}
 function plan(){
   const now=Math.floor(cur()/7),w=UI.wk??now,h=S.habits.find(x=>x.id===UI.hab)||S.habits[0],a=addD(S.start,w*7),b=addD(S.start,Math.min(65,w*7+6));
   return top("プラン")+`<div class="row sp" style="margin:10px 0"><button class="btn" data-act="wk" data-v="${w-1}" ${w?"":"disabled style='opacity:.35'"}>前の週</button><div style="text-align:center"><b>第${w+1}週${w===now?"（今週）":""}</b><br><span class="mute">${jd(a)}〜${jd(b)}</span></div><button class="btn" data-act="wk" data-v="${w+1}" ${w<9?"":"disabled style='opacity:.35'"}>次の週</button></div>
   <section class="hud">${S.habits.length?weekList(w,true):`<p>習慣がありません。下のボタンから追加してください。</p>`}</section><div class="acts"><button class="btn" data-act="add">習慣を追加する</button></div><p class="mute" style="margin-top:10px">習慣を押すと、量・曜日を変えられます。過ぎた日の記録は変わりません。</p>
+  <h2>くわしいコース</h2>${S.ans.focus.filter(a=>COURSE[a]).map(a=>course(a,w)).join("")}<div class="acts"><button class="btn" data-act="courses">コースを追加・変更する</button></div>
+  ${Object.keys(S.ans.ifs).length?`<h2>つまずいたときの計画</h2><section class="hud">${Object.entries(S.ans.ifs).map(([a,f])=>ifRow(a,f)+`<button class="btn" data-act="ifs" data-v="${a}">書きかえる</button>`).join("")}</section>`:""}
   ${h?`<h2>量の変化</h2>${habPick(h)}<section class="hud"><h3>${esc(h.n)}</h3>${chart(h,now)}</section>`:""}`;
 }
 function record(){
@@ -395,18 +540,33 @@ function record(){
   <div class="stats" style="margin-top:12px"><div><span class="n">${s.now}</span>連続達成</div><div><span class="n">${s.best}</span>最長の連続</div><div><span class="n">${fullDays()}</span>完全達成の日</div></div>
   <h2>66日の記録</h2><div class="cal">${[...Array(DAYS)].map((_,d)=>`<button data-act="cal" data-v="${d}" class="${d<=c?cls(d):""} ${d===c?"t":""}" ${d>c?"disabled":""} aria-label="${d+1}日目 ${d<=c?Math.round(ratio(d)*100)+"%":"これから"}">${d+1}</button>`).join("")}</div><p class="mute" style="margin-top:8px">明るいほど達成した日です。押すと、その日のタスクを直せます。</p>
   <h2>分野ごとの積み上げ</h2><section class="hud">${radar(st)}<div class="stats">${st.map(x=>`<div><span class="n">${x.done}</span>${AREA[x.a]}</div>`).join("")}</div><p class="mute" style="margin-top:10px">点線は、計画をすべて達成したときの到達点。数字は達成した回数です。</p></section>
+  ${trend()}${urges()}
   <h2>ランク</h2><div class="ranks">${RANKS.map((x,i)=>`<div class="${i>r?"no":""}">${emblem(i)}<b>${x[0]}</b><br>${x[1].toLocaleString()} pt</div>`).join("")}</div>
   ${notes.length?`<h2>日記</h2>${notes.slice(0,30).map(k=>`<div style="padding:12px 0;border-top:1px solid #4a2515"><b>${jd(k)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.note[k])}</p></div>`).join("")}`:""}
   ${S.past.length?`<h2>これまでの66日</h2>${S.past.map(x=>`<p>${jd(x.start)}開始：${RANKS[rankOf(x.pt)][0]}、${x.pt.toLocaleString()} pt、完全達成${x.full}日</p>`).join("")}`:""}`;
 }
-function tools(){
-  const o=[["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
-  return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。</p>`;
+function trend(){
+  const c=cur(),D=[...Array(14)].map((_,i)=>c-13+i),L=CHK.filter(x=>x[0]!=="u"||S.ans.focus.includes("self"));
+  const has=D.some(d=>d>=0&&S.chk[addD(S.start,d)]);
+  return `<h2>心の変化 <small>この14日</small></h2><section class="hud">${has?L.map(x=>{const v=D.map(d=>d<0?0:S.chk[addD(S.start,d)]?.[x[0]]||0),n=v.filter(Boolean);return `<div class="ck"><div class="row sp"><b>${x[1]}</b><span class="mute">${n.length?"平均 "+(n.reduce((a,b)=>a+b)/n.length).toFixed(1)+" / 5":"記録なし"}</span></div><div class="bars" role="img" aria-label="${x[1]} ${v.map(z=>z||"なし").join("、")}">${v.map(z=>`<i style="height:${z*20}%"></i>`).join("")}</div></div>`;}).join(""):`<p>「今日」の画面でチェックをつけると、ここに変化が出ます。</p>`}</section>`;
 }
+function urges(){
+  if(!S.ans.focus.includes("self")&&!S.urge.length) return "";
+  const U=S.urge,ok=U.filter(u=>u.ok),bad=U.filter(u=>!u.ok),days=clamp(rawDay()+1,0,DAYS),slip=new Set(bad.map(u=>iso(new Date(u.at))).filter(k=>k>=S.start)).size;
+  const cnt=TRIG.map(t=>[t[1],U.filter(u=>u.tr===t[0]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=cnt[0]?.[1]||1;
+  const T=[["朝 5〜11時",5,11],["昼 11〜17時",11,17],["夜 17〜23時",17,23],["深夜 23〜5時",23,29]].map(b=>[b[0],U.filter(u=>{let h=new Date(u.at).getHours();if(h<5)h+=24;return h>=b[1]&&h<b[2];}).length]).filter(x=>x[1]),tm=Math.max(1,...T.map(x=>x[1]));
+  const bar=(l,m)=>l.map(x=>`<div class="hb"><span>${x[0]}</span><i><b style="width:${x[1]/m*100}%"></b></i><span>${x[1]}回</span></div>`).join("");
+  return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${Math.max(0,days-slip)}</span>見なかった日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">見なかった日は、「見てしまった」の記録がない日を数えています。</p></section>`;
+}
+function tools(){
+  const o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
+  return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>1人で抱えないために</h2><p>落ち込みや不安が2週間以上続く、または、やめたいのにやめられず生活や仕事、人間関係に支障が出ているときは、意志の弱さの問題ではありません。心療内科・精神科や、お住まいの地域の精神保健福祉センター（依存の相談もできます）に相談してください。このアプリは治療の代わりにはなりません。</p><p style="margin-top:10px">こころの健康相談統一ダイヤル <a href="tel:0570064556">0570-064-556</a><br>よりそいホットライン（24時間・無料） <a href="tel:0120279338">0120-279-338</a><br><span class="mute">統一ダイヤルの受付時間は都道府県によって違います。</span></p><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。</p>`;
+}
+const veil=h=>S?.veil?h.replace(/ポルノを見ない/g,"約束を守る").replace(/ポルノを(やめる・減らす)/g,"習慣を$1").replace(/ポルノ断ち/g,"自制").replace(/ポルノ/g,"対象"):h;
 const VIEW={home,plan,record,tools};
 function render(){
   const a=document.activeElement,key=a?.dataset?.act&&[a.dataset.act,a.dataset.v],on=S?.start&&!UI.draft;
-  app.innerHTML=on?VIEW[UI.v]():onboard();
+  app.innerHTML=on?veil(VIEW[UI.v]()):onboard();
   const nav=$("#nav");nav.hidden=!on;
   if(on)nav.firstElementChild.innerHTML=[["home","今日","home"],["plan","プラン","plan"],["record","記録","rec"],["tools","道具","tool"]].map(x=>`<button data-act="tab" data-v="${x[0]}" ${UI.v===x[0]?'aria-current="page"':""}>${ic(x[2])}${x[1]}</button>`).join("");
   if(key)[...document.querySelectorAll(`[data-act="${key[0]}"]`)].find(e=>e.dataset.v===key[1])?.focus({preventScroll:true});
@@ -414,7 +574,7 @@ function render(){
 const go=()=>{render();scrollTo(0,0);};
 /* ───────── 小窓 ───────── */
 let stopTool=null;
-function open(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
+function open(h,raw){dlg.innerHTML=raw?h:veil(h);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
 function close(){if(dlg.open)dlg.close();}
 dlg.addEventListener("close",()=>{stopTool?.();stopTool=null;dlg.innerHTML="";});
 dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlg.querySelector("input,textarea"))close();});
@@ -455,31 +615,73 @@ function breath(n,id){
 }
 function diary(id){
   const k=today(),d=id!=null?cur():null;
-  open(`<h1 style="font-size:22px">${jd(k)}の日記</h1><label class="f">今日できたこと、気づいたこと<textarea id="note" maxlength="4000">${esc(S.note[k])}</textarea></label><div class="acts"><button class="cta" id="nsave">保存する</button>${x}</div>`);
+  open(`<h1 style="font-size:22px">${jd(k)}の日記</h1><label class="f">今日できたこと、気づいたこと<textarea id="note" maxlength="4000">${esc(S.note[k])}</textarea></label><div class="acts"><button class="cta" id="nsave">保存する</button>${x}</div>`,1);
   $("#nsave").onclick=()=>{const v=$("#note").value.trim();if(v)S.note[k]=v;else delete S.note[k];close();if(v&&id!=null)setDone(id,d,true);else{save();render();}toast(v?"保存しました":"日記を空にしました");};
 }
 function editor(id){
-  const old=S.habits.find(h=>h.id===id),h=old?{...old,days:[...old.days]}:{id:"c"+Date.now(),n:"",i:"star",a:"aim",k:"none",u:"分",s:10,e:30,t:5,days:[0,1,2,3,4,5,6]};
+  const old=S.habits.find(h=>h.id===id),h=old?{...old,days:[...old.days]}:{id:"c"+Date.now(),n:"",more:[],m:"",i:"star",a:"aim",k:"none",u:"分",s:10,e:30,t:5,days:[0,1,2,3,4,5,6]};
   const tv=m=>{m=((m%1440)+1440)%1440;return p2(Math.floor(m/60))+":"+p2(m%60);};
   const draw=()=>{open(`<h1 style="font-size:22px">${old?"習慣を変える":"習慣を追加する"}</h1><label class="f">名前<input id="e-n" maxlength="40" value="${esc(h.n)}" placeholder="例：英単語を覚える"></label>
   <label class="f">記録のしかた<select id="e-k">${[["none","できたかどうかだけ"],["num","量を決める"],["time","時刻を決める"]].map(o=>`<option value="${o[0]}" ${h.k===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
   ${h.k==="num"?`<div class="two"><label class="f">第1週の量<input id="e-s" inputmode="decimal" value="${h.s}"></label><label class="f">第10週の量<input id="e-e" inputmode="decimal" value="${h.e}"></label></div><label class="f">単位<input id="e-u" maxlength="10" value="${esc(h.u)}" placeholder="分・回・ページなど"></label>`:h.k==="time"?`<div class="two"><label class="f">第1週の時刻<input id="e-s" type="time" value="${tv(h.s)}"></label><label class="f">第10週の時刻<input id="e-e" type="time" value="${tv(h.e)}"></label></div>`:""}
   <label class="f">分野<select id="e-a">${AREAS.map(o=>`<option value="${o[0]}" ${h.a===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
   <p class="mute">曜日</p><div class="days" id="e-d">${[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${h.days.includes(d)?"on":""}" aria-pressed="${h.days.includes(d)}">${WD[d]}</button>`).join("")}</div>
-  <p id="e-x" role="alert" class="or" style="margin-top:10px"></p><div class="acts"><button class="cta" id="e-ok">${old?"変更を保存する":"追加する"}</button>${old?`<button class="btn danger" id="e-del">この習慣をやめる</button>`:""}${x}</div>`);
-  const pull=()=>{h.n=$("#e-n").value.trim();h.a=$("#e-a").value;if(h.k==="num"){h.s=parseFloat($("#e-s").value);h.e=parseFloat($("#e-e").value);h.u=$("#e-u").value.trim();}if(h.k==="time"){h.s=toMin($("#e-s").value||"07:00");h.e=toMin($("#e-e").value||"07:00");h.u="までに";}};
+  <label class="f">日数の増え方<select id="e-g"><option value="0">変えない</option><option value="1" ${h.more.length?"selected":""}>66日かけて少しずつ増やす</option></select></label><label class="f">やり方のメモ<textarea id="e-m" maxlength="600" style="min-height:80px" placeholder="手順、場所、時刻、最低ラインなど">${esc(h.m)}</textarea></label>
+  <p id="e-x" role="alert" class="or" style="margin-top:10px"></p><div class="acts"><button class="cta" id="e-ok">${old?"変更を保存する":"追加する"}</button>${old?`<button class="btn danger" id="e-del">この習慣をやめる</button>`:""}${x}</div>`,1);
+  const pull=()=>{h.n=$("#e-n").value.trim();h.a=$("#e-a").value;h.m=$("#e-m").value.trim();h.gr=$("#e-g").value==="1";if(h.k==="num"){h.s=parseFloat($("#e-s").value);h.e=parseFloat($("#e-e").value);h.u=$("#e-u").value.trim();}if(h.k==="time"){h.s=toMin($("#e-s").value||"07:00");h.e=toMin($("#e-e").value||"07:00");h.u="までに";}};
   $("#e-k").onchange=e=>{pull();const k=e.target.value;if(k==="num"&&h.k!=="num"){h.s=10;h.e=30;h.u="分";h.t=5;}if(k==="time"&&h.k!=="time"){h.s=450;h.e=390;}h.k=k;draw();};
   $("#e-d").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=+b.dataset.d,i=h.days.indexOf(d);i<0?h.days.push(d):h.days.splice(i,1);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",i<0);};
   $("#e-ok").onclick=()=>{pull();const er=!h.n?"名前を入れてください":!h.days.length?"曜日を1つ以上選んでください":h.k==="num"&&!(h.s>=0&&h.e>=0)?"量は0以上の数字で入れてください":"";if(er){$("#e-x").textContent=er;return;}
     if(h.k==="num"){const f=v=>Math.abs(v*4%1)<1e-9;const g=Math.abs(h.e-h.s);if(!old||old.k!=="num"||old.s!==h.s||old.e!==h.e)h.t=!f(h.s)||!f(h.e)?.1:h.s%1||h.e%1?.25:g>=3000?500:g>=500?100:g>=100?10:g>=20&&h.s%5===0&&h.e%5===0?5:1;}
+    const left=[...Array(7).keys()].map(z=>z*3%7).filter(d=>!h.days.includes(d));h.more=h.gr?(h.more.length&&h.more.every(d=>left.includes(d))?h.more:left):[];delete h.gr;
     freeze();if(old)S.habits=S.habits.map(z=>z.id===id?h:z);else S.habits.push(h);save();close();render();toast(old?"変更を保存しました":"追加しました");};
   if(old)$("#e-del").onclick=()=>ask(`「${h.n}」をやめますか？`,"これからの予定から消えます。過ぎた日の記録は残ります。","やめる",()=>{freeze();S.habits=S.habits.filter(z=>z.id!==id);save();render();toast("予定から外しました");});};
   draw();
 }
 function ask(t,s,ok,f){open(`<h1 style="font-size:22px">${esc(t)}</h1><p style="margin-top:8px">${esc(s)}</p><div class="acts"><button class="btn danger" id="yes">${ok}</button><button class="btn" data-act="close">キャンセル</button></div>`);$("#yes").onclick=()=>{close();f();};}
+function detail(id){
+  const d=UI.d??cur(),t=tasks(d).find(z=>z.id===id),h=S.habits.find(z=>z.id===id),H=HOW[id],m=/^(\d+)分$/.exec(t.v),now=d===rawDay()&&!isDone(d,id);
+  const run=!now?null:id==="porn"?["sos","衝動が来たときを開く"]:id==="breath"?["breath","深呼吸を始める"]:["pen","good"].includes(id)?["pen","日記を書く"]:m?["timer",m[1]+"分のタイマーを始める"]:null;
+  open(`<div class="row"><span class="or">${ic(t.i)}</span><h1 style="font-size:22px;flex:1">${esc(t.n)}</h1><b class="or">${esc(t.v)}</b></div>${h?.m?`<h2>自分のメモ</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(h.m)}</p>`:""}${H?`<p style="margin-top:12px">${H[0]}</p><h2>やり方</h2><ol class="why">${H[1].map(z=>`<li>${z}</li>`).join("")}</ol><h2>きつい日の最低ライン</h2><p><b>${H[2]}</b></p><h2>コツ</h2><p>${H[3]}</p>`:h?.m?"":`<p style="margin-top:12px">「プラン」でこの習慣を開くと、やり方のメモを書けます。</p>`}<div class="acts">${run?`<button class="cta" data-act="go" data-v="${run[0]}" data-id="${esc(id)}" data-m="${m?m[1]:parseInt(t.v)||4}">${run[1]}</button>`:""}${x}</div>`);
+}
+function sos(){ // 衝動を10分やり過ごす
+  const R={at:Date.now(),tr:S.ans.tr.self||"",b:0,a:0,ok:0,n:""},f=S.ans.ifs.self;let iv=null,lock=null;
+  const five=k=>`<div class="sc"><span>弱い</span>${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${R[k]===n}">${n}</button>`).join("")}<span>強い</span></div>`;
+  const wire=(k,then)=>dlg.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{R[k]=+b.dataset.n;then();});
+  const s1=()=>{open(`<h1 style="font-size:22px">気づけたのは、いい一歩です</h1><p style="margin-top:8px">まず画面から目を離し、立ち上がってください。</p>${f?ifRow("self",f):""}${S.ans.why?`<h2>やめたい理由</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.ans.why)}</p>`:""}<h2>今の強さ</h2>${five("b")}<h2>きっかけ</h2><div class="tags">${TRIG.map(t=>`<button data-tr="${t[0]}" aria-pressed="${R.tr===t[0]}">${t[1]}</button>`).join("")}</div><div class="acts"><button class="cta" id="sgo" ${R.b&&R.tr?"":"disabled"}>10分やり過ごす</button><button class="btn" id="slip">見てしまった</button>${x}</div>`);
+    wire("b",keep);dlg.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{R.tr=b.dataset.tr;keep();});$("#sgo").onclick=s2;$("#slip").onclick=lapse;};
+  const keep=()=>{const y=dlg.scrollTop;s1();dlg.scrollTop=y;};
+  const P=[[600,"場所を変える","部屋を出る、明かりをつける、水を飲む。スマホは手から離してかまいません。"],[480,"長く息を吐く","4秒吸って、6秒で吐く。これを繰り返します。"],[330,"波を観察する","体のどこで感じますか。胸、お腹、手。強まり、弱まるのをただ見ます。消そうとしなくて大丈夫です。"],[180,"体を動かす","腕立て、スクワット、散歩、皿洗い。何か1つ手と体を使います。"],[60,"理由を思い出す",""]];
+  const s2=()=>{const end=Date.now()+6e5;open(`<h1 style="font-size:22px" id="sp"></h1><div class="clock n" id="clk" role="timer">10:00</div><p id="st" style="min-height:5em"></p><div class="acts"><button class="cta" id="sok">落ち着いた</button><button class="btn" id="slip">見てしまった</button></div>`);
+    const tick=()=>{if(!$("#clk"))return;const l=Math.max(0,Math.ceil((end-Date.now())/1000)),p=P.findLast?P.findLast(z=>l<=z[0]):[...P].reverse().find(z=>l<=z[0]);$("#clk").textContent=Math.floor(l/60)+":"+p2(l%60);if($("#sp").textContent!==p[1]){$("#sp").textContent=p[1];$("#st").textContent=p[2]||S.ans.why||"続けてきた日数と、これから増やしたい時間を思い出してください。";}if(!l){clearInterval(iv);s3();}};
+    tick();iv=setInterval(tick,500);navigator.wakeLock?.request("screen").then(l=>{if(iv)lock=l;else l.release();}).catch(()=>{});$("#sok").onclick=s3;$("#slip").onclick=lapse;};
+  const off=()=>{clearInterval(iv);iv=null;lock?.release?.().catch(()=>{});lock=null;};stopTool=off;
+  const s3=()=>{off();open(`<h1 style="font-size:22px">乗り切りました</h1><h2>今の強さ</h2>${five("a")}<div class="acts"><button class="cta" id="sv" ${R.a?"":"disabled"}>記録する</button><button class="btn" id="more">まだ強いので、もう10分</button></div>`);wire("a",s3);$("#sv").onclick=()=>{R.ok=1;put("記録しました。やり過ごせた回数が力になります");};$("#more").onclick=s2;};
+  const lapse=()=>{off();open(`<h1 style="font-size:22px">ここで止めれば、1回で終わります</h1><p style="margin-top:8px">積み上げた日は消えません。画面を閉じて、部屋を出てください。落ち着いたら、次のために1つだけ残します。</p><h2>きっかけ</h2><div class="tags">${TRIG.map(t=>`<button data-tr="${t[0]}" aria-pressed="${R.tr===t[0]}">${t[1]}</button>`).join("")}</div><label class="f">次に変えることを1つ<input id="sn" maxlength="200" value="${esc(R.n)}" placeholder="例：寝る前にスマホを居間に置く"></label><div class="acts"><button class="cta" id="sv" ${R.tr?"":"disabled"}>記録して再開する</button>${x}</div>`);
+    dlg.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{R.n=$("#sn").value;R.tr=b.dataset.tr;lapse();});
+    $("#sv").onclick=()=>{R.n=$("#sn").value.trim();R.ok=0;R.b=R.b||3;R.a=R.b;const l=S.log[cur()];if(l&&rawDay()<DAYS)delete l.done.porn;put("記録しました。今日の残りの習慣を1つやってみましょう");};};
+  const put=m=>{S.urge.push(R);S.urge=S.urge.slice(-500);save();close();render();toast(m);};
+  s1();
+}
+function courses(){ // 途中からコースを足す（これまでの記録はそのまま）
+  const pick=S.ans.focus.filter(a=>COURSE[a]);
+  const draw=()=>{open(`<h1 style="font-size:22px">コースを選ぶ</h1><p class="mute" style="margin:8px 0 14px">選んだコースの習慣を、これからの予定に加えます。これまでの記録は変わりません。</p>${Object.keys(COURSE).map(a=>opt("x",a,pick.includes(a),COURSE[a][1],COURSE[a][0],CORE[a].map(k=>CAT[k].n).join("、"))).join("")}<div class="acts"><button class="cta" id="cok">決定</button>${x}</div>`);
+    dlg.querySelectorAll('[data-act=x]').forEach(b=>b.onclick=()=>{const i=pick.indexOf(b.dataset.v);i<0?pick.push(b.dataset.v):pick.splice(i,1);draw();});
+    $("#cok").onclick=()=>{freeze();const w=S.habits.find(h=>h.id==="wake"),q={...newDraft(),block:S.ans.block,goal:p2(Math.floor((w?w.e:390)/60)%24)+":"+p2((w?w.e:390)%60)};let n=0;
+      for(const a of pick)if(!S.ans.focus.includes(a)||!S.ans.ifs[a]){for(const k of CORE[a])if(!S.habits.some(h=>h.id===k)){S.habits.push(making(q,k,Object.keys(CAT).indexOf(k),1));n++;}if(!S.ans.ifs[a]){const t=ASK[a][1][0];S.ans.tr[a]=t[0];S.ans.ifs[a]=[...t[3]];}}
+      S.ans.focus=[...S.ans.focus.filter(a=>!COURSE[a]),...pick];for(const a in COURSE)if(!pick.includes(a)){delete S.ans.ifs[a];delete S.ans.tr[a];}
+      save();close();render();toast(n?n+"個の習慣を加えました":"コースを変えました");};};
+  draw();
+}
+const CORE={will:["promise","two","focus1"],mind:["breath","worry","good"],self:["porn","nobed","swap"]};
+function ifsEdit(a){
+  const f=S.ans.ifs[a];open(`<h1 style="font-size:22px">つまずいたときの計画</h1><label class="f">もし（どんな場面で）<input id="i-a" maxlength="80" value="${esc(f[0])}"></label><label class="f">そのときは（何をする）<textarea id="i-b" maxlength="120" style="min-height:90px">${esc(f[1])}</textarea></label>${a==="self"?`<label class="f">やめたい理由<textarea id="i-w" maxlength="300" style="min-height:90px">${esc(S.ans.why)}</textarea></label>`:""}<div class="acts"><button class="cta" id="iok">保存する</button>${x}</div>`,1);
+  $("#iok").onclick=()=>{const p=$("#i-a").value.trim(),q=$("#i-b").value.trim();if(!p||!q)return toast("場面と行動の両方を入れてください");S.ans.ifs[a]=[p,q];if($("#i-w"))S.ans.why=$("#i-w").value.trim();save();close();render();toast("保存しました");};
+}
 function settings(){
   open(`<h1 style="font-size:22px">設定</h1><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
   <h2>記録の書き出しと取り込み</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末のブラウザーに保存されています。機種変更の前に書き出してください。"}</p><div class="acts"><button class="btn" id="s-out">記録をコピーする</button></div><label class="f">コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
+  <h2>表示</h2>${opt("veil","1",S.veil,"block","人に見られても分かりにくくする","「ポルノ」という言葉を画面に出しません")}
   <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
   $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
   $("#s-out").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast("コピーしました。メモなどに貼って保管してください");}catch(e){const a=$("#s-in");a.value=t;a.focus();a.select();toast("下の欄の文字をコピーしてください");}};
@@ -487,26 +689,30 @@ function settings(){
   $("#s-new").onclick=()=>ask("診断からやり直しますか？","新しいプランを開始するまで、今の記録は残ります。開始すると今回の成績だけが残ります。","やり直す",()=>{UI.draft=newDraft();UI.step=1;go();});
 }
 /* ───────── 操作 ───────── */
-function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q-name").value;if($("#q-now")){q.now=$("#q-now").value||q.now;q.goal=$("#q-goal").value||q.goal;}}
+function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q-name").value;if($("#q-why"))q.why=$("#q-why").value;if($("#q-now")){q.bed=$("#q-bed").value||q.bed;q.now=$("#q-now").value||q.now;q.goal=$("#q-goal").value||q.goal;}}
 const ACT={
-  next(){keepInputs();const q=UI.draft;if(UI.step===4){build(q);q.first=[...q.sel];}UI.step++;
-    if(UI.step===6){app.innerHTML=`<div class="scan">${emblem(0)}<p class="sys">[SYSTEM] プランを作成しています</p></div>`;scrollTo(0,0);setTimeout(go,matchMedia("(prefers-reduced-motion:reduce)").matches?0:1800);return;}go();},
+  next(){keepInputs();const q=UI.draft;if(steps(q)[UI.step]==="level"){build(q);q.first=[...q.sel];}UI.step++;
+    if(steps(q)[UI.step]==="result"){app.innerHTML=`<div class="scan">${emblem(0)}<p class="sys">[SYSTEM] プランを作成しています</p></div>`;scrollTo(0,0);setTimeout(go,matchMedia("(prefers-reduced-motion:reduce)").matches?0:1800);return;}go();},
   back(){keepInputs();if(UI.step===1&&S?.start){UI.draft=null;UI.step=0;UI.v="home";return go();}UI.step--;go();},
-  focus(v){const f=UI.draft.focus,i=f.indexOf(v);if(i>=0)f.splice(i,1);else{if(f.length>1)f.shift();f.push(v);}render();},
+  focus(v){const f=UI.draft.focus,i=f.indexOf(v);if(i>=0)f.splice(i,1);else{if(f.length>2)return toast("3つまで選べます。どれかを外してください");f.push(v);}for(const a in UI.draft.tr)if(!f.includes(a))delete UI.draft.tr[a];render();},
   block(v){UI.draft.block=v;render();},level(v){UI.draft.level=v;render();},
   sel(v){const f=UI.draft.sel,i=f.indexOf(v);i>=0?f.splice(i,1):f.push(v);render();},
+  trig(v){const[a,t]=v.split(":");keepInputs();UI.draft.tr[a]=t;render();},freq(v){keepInputs();UI.draft.freq=v;render();},pace(v){keepInputs();UI.draft.pace=v;render();},budget(v){keepInputs();UI.draft.budget=v;render();},
+  detail,sos,courses,ifs:ifsEdit,x(){},veil(v,b){S.veil=!S.veil;b.setAttribute("aria-pressed",S.veil);save();render();},
+  chk(v,b){const k=b.dataset.k,o=S.chk[k]=S.chk[k]||{},n=+v[1];if(o[v[0]]===n)delete o[v[0]];else o[v[0]]=n;save();render();},
+  miss(v){const[k,i]=v.split(":"),o=S.miss[k]=S.miss[k]||{};if(o[i])delete o[i];else o[i]=1;save();render();},
   seg(v){UI.seg=v;render();},from(v){UI.draft.from=+v;render();},
-  start(){const o=planPreview(UI.draft);if(S?.start&&points()>0)o.past=[{start:S.start,pt:points(),full:fullDays()},...S.past];if(S?.note)o.note=S.note;S=o;Object.assign(UI,{draft:null,step:0,v:"home",d:null,wk:null,hab:null});save();go();},
+  start(){const o=planPreview(UI.draft);if(S?.start&&points()>0)o.past=[{start:S.start,pt:points(),full:fullDays()},...S.past];if(S?.note)Object.assign(o,{note:S.note,chk:S.chk,urge:S.urge});S=o;Object.assign(UI,{draft:null,step:0,v:"home",d:null,wk:null,hab:null});save();go();},
   early(){S.start=today();save();render();},again(){UI.draft=newDraft();UI.step=1;go();},
   tab(v){Object.assign(UI,{v,d:null,wk:null});go();},settings,close,
   day(v){UI.d=+v===rawDay()?null:+v;render();},cal(v){UI.v="home";UI.d=+v===rawDay()?null:+v;go();document.querySelector(".week").scrollIntoView();},
   tick(v){const d=UI.d??cur();setDone(v,d,!isDone(d,v));},
-  wk(v){UI.wk=+v;render();},hab(v){UI.hab=v;const s=document.querySelector(".pick")?.scrollLeft;render();if(s)document.querySelector(".pick").scrollLeft=s;},
+  wk(v){UI.wk=+v;render();},hab(v){UI.hab=v;UI.cw=null;const s=document.querySelector(".pick")?.scrollLeft;render();if(s)document.querySelector(".pick").scrollLeft=s;},
   edit:editor,add:()=>editor(null),tmin(v){stopTool?.();timer(+v);},
-  go(v,b){const id=b.dataset.id,m=+b.dataset.m;v==="timer"?timer(m,id):v==="breath"?breath(m,id):diary(id);}
+  go(v,b){const id=b.dataset.id,m=+b.dataset.m;v==="sos"?sos():v==="timer"?timer(m,id):v==="breath"?breath(m,id):diary(id);}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)ACT[b.dataset.act](b.dataset.v,b);});
-document.addEventListener("input",keepInputs);
+document.addEventListener("input",e=>{if(e.target.id==="cw"){UI.cw=+e.target.value;const y=e.target,sec=y.closest("section"),q=UI.draft,k=S;if(q)S=planPreview(q);const z=S.habits.find(a=>a.id===UI.hab)||S.habits[0],t=document.createElement("div");t.innerHTML=chart(z,q?0:Math.floor(cur()/7));sec.querySelector("svg.chart").replaceWith(t.querySelector("svg"));y.previousSibling.textContent=t.querySelector("label").firstChild.textContent;sec.querySelector("p.mute").textContent=t.querySelector("p.mute").textContent;S=k;}else keepInputs();});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q-name"&&!e.isComposing)ACT.next();});
 let seen=today();
 const dayCheck=()=>{if(S?.start&&seen!==today()){seen=today();freeze();UI.d=null;if(!typing()&&!dlg.open)render();}};
@@ -515,7 +721,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck()
 (async()=>{
   const hot=window.claude?.hot;
   try{hot?.snapshot(()=>{keepInputs();return {ui:UI};});}catch(e){}
-  const back=d=>{if(d?.ui?.v&&VIEW[d.ui.v])Object.assign(UI,d.ui);};
+  const back=d=>{if(d?.ui?.v&&VIEW[d.ui.v]&&(!d.ui.draft||d.ui.draft.tr))Object.assign(UI,d.ui);};
   try{back(hot?.data);}catch(e){}
   S=local();freeze();
   if(S?.start)render();
