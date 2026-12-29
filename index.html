@@ -152,6 +152,8 @@ textarea{min-height:130px;resize:vertical}
 .ans{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:13px 14px;background:var(--panel);border:1px solid #3f2012;margin-bottom:8px}.ans .ic{color:var(--org)}.ans small{display:block;color:var(--mute);font-size:13px}.ans p{color:var(--mute);font-size:14px}
 .vow{display:block;width:100%;margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);min-height:44px}.vow .meter{display:block;margin:8px 0 2px}
 input.hp{-webkit-appearance:auto;appearance:auto;position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;z-index:2;cursor:pointer;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}button:disabled>.hp{display:none}.hpr{position:relative}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mv>div{background:var(--panel);border:1px solid #3f2012;padding-bottom:10px}.mv i{display:block;aspect-ratio:1;background:url(moves.webp) 0 0/400% 200%;margin-bottom:8px}[data-art=f] .mv i{background-image:url(moves-f.webp)}.mv b,.mv span,.mv p{display:block;padding:0 10px}.mv p{font-size:14px;color:var(--mute);line-height:1.5}
+.task.gym::before,.task.flex::before{width:130px;background-image:url(moves.webp)!important;background-size:400% 200%;background-position:0 0}.task.flex::before{background-position:66.67% 100%}[data-art=f] .task.gym::before,[data-art=f] .task.flex::before{background-image:url(moves-f.webp)!important}
 .why li{margin:8px 0}.why{padding-left:20px;margin:0}
 .seg.q4{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .sc{display:grid;grid-template-columns:36px repeat(5,1fr) 36px;gap:5px;align-items:center;font-size:13px;color:var(--mute);margin:6px 0 16px}.sc span:last-child{text-align:right}
@@ -270,9 +272,9 @@ const HOW={
  water:["水分不足は、だるさや集中の切れやすさにつながります。",["起きたらコップ1杯","毎食の前にコップ1杯","残りはボトルに入れて見える所に置く"],"起きた直後の1杯だけ","一気に飲まず、こまめに分けて飲みます。水分を控えるよう言われている人は医師の指示を優先してください。"],
  wake:["起きる時刻をそろえると、夜に自然と眠くなり、生活の土台が整います。",["目覚ましを布団から出ないと止められない所に置く","止めたらすぐカーテンを開ける","顔を洗い、水を飲む"],"起きたら布団の上に座り、部屋を明るくする","休日も1時間以上ずらさないのがコツです。"],
  run:["有酸素運動は、体力だけでなく気分の落ち込みやストレスをやわらげる助けになります。",["前の晩にウェアと靴を出しておく","最初の5分は歩く","会話できるくらいの速さで走る","最後の5分は歩いて終える"],"靴をはいて外に出て、5分歩く","速さより回数。痛みがある日は休みます。"],
- gym:["筋トレは、少しずつ負荷を上げる経験を通じて「やればできる」感覚もつくります。",["スクワット10回","腕立て伏せ10回（ひざつきでもよい）","プランク20〜30秒","1分休み、時間まで繰り返す"],"スクワット10回だけ","きつさは「あと2〜3回できる」くらいで止めます。"],
+ gym:["筋トレは、少しずつ負荷を上げる経験を通じて「やればできる」感覚もつくります。",["下の5つから、できるものを3つ選ぶ","1つずつ、下の回数を目安に行う","1分休み、時間まで繰り返す","腕と脚など、使う場所の違う種目を交互に選ぶ"],"スクワット10回だけ","きつさは「あと2〜3回できる」くらいで止めます。"],
  walk:["歩くことは、いちばん始めやすい運動です。考えごとの整理にも向きます。",["1駅分、または遠回りの道を1つ決める","昼休みに10分歩く","足りない分は夕方に歩く"],"家のまわりを5分歩く","いつもの移動にくっつけると続きます。"],
- flex:["体のこわばりをゆるめると、呼吸が深くなり眠りにも入りやすくなります。",["首と肩をゆっくり回す","もも裏を30秒ずつ伸ばす","股関節を30秒ずつ伸ばす","息を止めずに続ける"],"肩を回して、もも裏を伸ばす","風呂上がりがいちばん伸びます。痛い手前で止めます。"],
+ flex:["体のこわばりをゆるめると、呼吸が深くなり眠りにも入りやすくなります。",["首と肩をゆっくり回す","下の3つを、左右や前後で30秒ずつ行う","反動をつけずに伸ばす","息を止めずに続ける"],"肩を回して、もも裏を伸ばす","風呂上がりがいちばん伸びます。痛い手前で止めます。"],
  cold:["短い不快をあえて選ぶ練習です。「嫌だけどやる」を毎日1回つくります。",["いつもどおり温かいシャワーを浴びる","最後に手足へぬるめの水をかける","呼吸を整えながら、決めた秒数だけ続ける"],"手と足先だけに10秒","心臓の病気・高血圧のある人、妊娠中や体調の悪い日は行わないでください。冷たさは無理のない温度で。"],
  first:["意志の力は「始める瞬間」にいちばん使います。朝に片づけると、1日ずっと気が軽くなります。",["前の晩に「明日いちばん嫌なこと」を1つ紙に書く","スマホを見る前に取りかかる","25分だけやって区切る"],"その仕事の最初の1手だけ（ファイルを開く、電話番号を調べる）","大きすぎると感じたら、2分で終わる大きさに割ります。"],
  two:["やる気は、始めたあとから出てくることが多いものです。",["先のばししていることを1つ選ぶ","「2分だけ」と決めて手をつける","2分たったら、やめても続けてもよい"],"道具を机に出す","やめても達成です。始められたことに価値があります。"],
@@ -336,6 +338,10 @@ const COURSE={
   ["危ない場面に備える","出張、休日、飲んだあとなど、崩れやすい日を先に決めておきます。",["崩れやすい場面を3つ書く","それぞれ「もし〜なら、〜する」を書く","信頼できる人に、続けていることを話すか考える"]],
   ["これからの決まり","66日後も続けるための、自分の決まりを仕上げます。",["残す制限と習慣を選ぶ","きっかけの記録を見返す","またつまずいたときの戻り方を書く"]]]]};
 /* ───────── コースごとの診断 ───────── */
+const MOVE={ // 絵の番号・名前・目安・形のポイント（絵は moves.webp、moves-f.webp）
+ gym:[[0,"スクワット","10回","ひざをつま先と同じ向きに曲げ、かかとを浮かせない。"],[1,"腕立て伏せ","10回","頭からかかとまで一直線。きつければ、ひざをつく。"],[2,"プランク","20〜30秒","ひじは肩の真下。腰を落とさない。"],[3,"ランジ","左右8回ずつ","前に踏み出し、両ひざを直角くらいまで曲げる。"],[4,"ヒップリフト","12回","あお向けでひざを立て、お尻を持ち上げて2秒止める。"]],
+ flex:[[5,"前屈","30秒","背中を丸めすぎず、もも裏が伸びる所で止める。ひざは曲がってもよい。"],[6,"体側伸ばし","左右30秒ずつ","腕を頭の上から横へ倒し、わき腹を伸ばす。"],[7,"胸ひらき","30秒","背中の後ろで手を組み、胸を開いて肩を下げる。"]]};
+const moves=id=>MOVE[id]?`<h2>種目</h2><div class="mv">${MOVE[id].map(m=>`<div>${pic()?`<i role="img" aria-label="${m[1]}の姿勢" style="background-position:${m[0]%4/3*100}% ${m[0]>3?100:0}%"></i>`:""}<b>${m[1]}</b><span class="or">${m[2]}</span><p>${m[3]}</p></div>`).join("")}</div><p class="mute" style="margin-top:10px">痛みが出たら、すぐに止めてください。</p>`:"";
 const ASK={
  will:["どんなときに崩れやすいですか？",[["start","始めるまでが長い","two",["やる気が出ないと感じたら","2分だけ手をつける"]],["stop","三日坊主になる","promise",["サボった日の翌日は","最低ラインだけやる"]],["tempt","誘惑に負ける","wait",["つい手が伸びそうになったら","立ち上がって10分待つ"]],["tough","きついとすぐやめる","focus1",["やめたくなったら","あと1分だけ続けてから決める"]]]],
  mind:["余裕がなくなる主な原因は？",[["busy","やることが多すぎる","space",["頭がいっぱいになったら","全部書き出して1つだけ選ぶ"]],["people","人間関係","breath",["人の言葉にいら立ったら","6秒数えて、その場を離れる"]],["worry","先の不安","worry",["心配が止まらなくなったら","紙に書いて、続きは明日の決めた時刻に考える"]],["sleep","疲れ・睡眠不足","bed",["夜に気分が沈んだら","結論を出さずに先に寝る"]]]],
@@ -643,7 +649,7 @@ function home(){
   ${needExport()?`<div class="hud" style="margin-top:18px;--c:var(--cream)"><h3>記録を書き出しましょう</h3><p style="margin:4px 0 12px">${S.exp?Math.floor((Date.now()-S.exp)/864e5)+"日間書き出していません。":"まだ一度も書き出していません。"}iPhoneの故障やデータの削除に備えます。</p><div class="two"><button class="btn" data-act="later">明日にする</button><button class="btn" data-act="exportAsk" style="background:var(--cream);color:#230b00">書き出す</button></div></div>`:""}
   <div class="week">${wk.map(x=>{const s=addD(S.start,x);return `<button data-act="day" data-v="${x}" class="${cls(x)}" aria-pressed="${x===d}" ${x>c?"disabled":""} aria-label="${jd(s)}">${WD[wday(s)]}<b>${+s.slice(8)}</b></button>`;}).join("")}</div>
   <h2>${d===c?"今日":jd(addD(S.start,d))}のタスク <small>${dn} / ${T.length}</small></h2>
-  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task art ${on?"done":""}" style="--p:${Math.max(0,AREAS.findIndex(x=>x[0]===(t.id==="wake"?"body":t.a)))/7*100}%" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${t.v?`<i style="font-style:normal">${esc(t.v)}</i>`:""}${(n=>n>1?`<span class="st">${n}日連続</span>`:"")(run(t.id,d))}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">${gap(d)?"続けると決める前の日なので、休みとして数えています。":"この日のタスクはありません。ゆっくり休む日です。"}</p>`}
+  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task art ${MOVE[t.id]?t.id:""} ${on?"done":""}" style="--p:${Math.max(0,AREAS.findIndex(x=>x[0]===(t.id==="wake"?"body":t.a)))/7*100}%" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${t.v?`<i style="font-style:normal">${esc(t.v)}</i>`:""}${(n=>n>1?`<span class="st">${n}日連続</span>`:"")(run(t.id,d))}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">${gap(d)?"続けると決める前の日なので、休みとして数えています。":"この日のタスクはありません。ゆっくり休む日です。"}</p>`}
   ${T.length?`<p class="mute">1日すべて達成で100 pt。1つでもできた分だけポイントになります。きつい日は「やり方」にある最低ラインで達成にしてかまいません。</p>`:""}
   ${check(d)}${end?"":weekly(w)}`;
 }
@@ -788,7 +794,7 @@ function ask(t,s,ok,f){open(`<h1 style="font-size:22px">${esc(t)}</h1><p style="
 function detail(id){
   const d=UI.d??cur(),t=tasks(d).find(z=>z.id===id),h=S.habits.find(z=>z.id===id),H=HOW[id],m=/^(\d+)分$/.exec(t.v),now=d===rawDay()&&!isDone(d,id);
   const run=!now?null:id==="porn"?["sos","衝動が来たときを開く"]:id==="breath"?["breath","深呼吸を始める"]:["pen","good"].includes(id)?["pen","日記を書く"]:m?["timer",m[1]+"分のタイマーを始める"]:null;
-  open(`<div class="row"><span class="or">${ic(t.i)}</span><h1 style="font-size:22px;flex:1">${esc(t.n)}</h1><b class="or">${esc(t.v)}</b></div>${h?.m?`<h2>自分のメモ</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(h.m)}</p>`:""}${H?`<p style="margin-top:12px">${H[0]}</p><h2>やり方</h2><ol class="why">${H[1].map(z=>`<li>${z}</li>`).join("")}</ol><h2>きつい日の最低ライン</h2><p><b>${H[2]}</b></p><h2>コツ</h2><p>${H[3]}</p>`:h?.m?"":`<p style="margin-top:12px">「プラン」でこの習慣を開くと、やり方のメモを書けます。</p>`}<div class="acts">${run?`<button class="cta" data-act="go" data-v="${run[0]}" data-id="${esc(id)}" data-m="${m?m[1]:parseInt(t.v)||4}">${run[1]}</button>`:""}${x}</div>`);
+  open(`<div class="row"><span class="or">${ic(t.i)}</span><h1 style="font-size:22px;flex:1">${esc(t.n)}</h1><b class="or">${esc(t.v)}</b></div>${h?.m?`<h2>自分のメモ</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(h.m)}</p>`:""}${H?`<p style="margin-top:12px">${H[0]}</p><h2>やり方</h2><ol class="why">${H[1].map(z=>`<li>${z}</li>`).join("")}</ol>${moves(id)}<h2>きつい日の最低ライン</h2><p><b>${H[2]}</b></p><h2>コツ</h2><p>${H[3]}</p>`:h?.m?"":`<p style="margin-top:12px">「プラン」でこの習慣を開くと、やり方のメモを書けます。</p>`}<div class="acts">${run?`<button class="cta" data-act="go" data-v="${run[0]}" data-id="${esc(id)}" data-m="${m?m[1]:parseInt(t.v)||4}">${run[1]}</button>`:""}${x}</div>`);
 }
 function sos(){ // 衝動を10分やり過ごす
   const R={at:Date.now(),tr:S.ans.tr.self||"",b:0,a:0,ok:0,n:""},f=S.ans.ifs.self;let iv=null,lock=null;
