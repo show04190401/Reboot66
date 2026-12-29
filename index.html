@@ -56,6 +56,17 @@ nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
 .ring .mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
 .mid .em{width:46%;min-width:150px;margin-bottom:2px}
 .mid .n{font-size:30px;line-height:1.15}
+.hero{position:absolute;inset:9%;isolation:isolate}
+.hero svg,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero svg{inset:-6%;width:112%;height:112%;overflow:visible}
+.hero img{clip-path:ellipse(50% 62% at 50% 38%);-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}
+.ring .low{align-content:end;padding-bottom:9%;text-shadow:0 0 8px #140702,0 0 16px #140702,0 2px 3px #140702}.low .mute{color:var(--cream)}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:16px}
+.lvn{font-weight:700;font-size:15px;color:var(--hot);display:flex;align-items:baseline;gap:6px}.lvn .n{font-size:46px;line-height:1;color:var(--cream)}
+.mini{width:38px;flex:none}.lv .row.sp{flex-wrap:wrap;gap:0 10px}.lv b,.lv .mute{white-space:nowrap}
+.st{color:var(--hot);font-weight:600}.v .st:not(:first-child),.v i+.st{margin-left:10px}
+.rt{display:grid;grid-template-columns:1fr auto 62px 44px;gap:8px;align-items:baseline;padding:9px 0;border-top:1px solid #4a2515}.rt .n{font-size:24px;text-align:right}.up{color:#8fd694;font-weight:700;font-size:14px}
+.bf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.bf div{background:var(--panel);border:1px solid #3f2012;padding:14px;display:grid;gap:4px;align-content:start}.bf .n{font-size:22px}
 .tick{stroke:#4d2817;stroke-width:5}.tick.p{stroke:#a9511f}.tick.f{stroke:var(--org);filter:drop-shadow(0 0 4px #ff6d1f)}.tick.t{stroke:var(--cream)}
 .flash .tick.f{animation:fl .9s ease-out}
 @keyframes fl{0%{stroke:#fff;stroke-width:9}100%{stroke:var(--org);stroke-width:5}}
@@ -73,7 +84,11 @@ nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
 .task .ic{color:var(--org)}
 .task b{display:block;font-size:16px;line-height:1.4}
 .task .v{font-size:14px;color:var(--mute)}
-.task.done{background:linear-gradient(90deg,#6a2a0b,#2b130a);border-color:#a9511f}
+.task.art{position:relative;isolation:isolate;overflow:hidden}
+.task.art::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:260px;height:130px;background:url(scenes.webp) 0 var(--p)/100% 800%;opacity:.85;-webkit-mask:linear-gradient(90deg,transparent,#000 62%);mask:linear-gradient(90deg,transparent,#000 62%)}
+.task.art .chk{min-height:92px}.task.art .go{align-self:end;padding:9px 13px;border:0;background:#1a0b04d9;min-height:44px;color:var(--cream)}
+.task.art b{text-shadow:0 0 6px #1a0b04,0 0 12px #1a0b04}.task.art .v{color:#e3cbb8;text-shadow:0 0 6px #1a0b04,0 0 10px #1a0b04}
+.task.done::before{opacity:.4!important}.task.done{background:linear-gradient(90deg,#6a2a0b,#2b130a);border-color:#a9511f}
 .task.done .box{background:var(--org);border-color:var(--org)}.task.done .box .ic{opacity:1;color:#230b00}
 .task.pop{animation:pop .3s}
 @keyframes pop{40%{transform:scale(1.025)}}
@@ -421,7 +436,20 @@ function areaStats(){ // 計画での到達点と、いままでに積み上げ�
   return AREAS.map(([a])=>{let all=0,done=0;for(let d=0,n=span();d<n;d++)for(const t of tasks(d))if(t.a===a){all++;if(isDone(d,t.id))done++;}
     const goal=all?35+65*Math.min(1,all/DAYS):15;return {a,all,done,goal,now:15+(goal-15)*(all?done/all:0)};});
 }
+const LV=200,level=p=>1+Math.floor(p/LV);
+function run(id,d){ // その習慣だけの連続日数（予定のない日は数えない）
+  let n=0;for(let i=d;i>=0;i--){if(!tasks(i).some(t=>t.id===id))continue;if(isDone(i,id))n++;else if(i<d)break;}
+  return n;
+}
+function changes(){ // 最初の日の量と、最後に達成した日の量
+  return S.habits.filter(h=>h.k!=="none").map(h=>{let a="",b="";for(let d=0;d<=cur();d++){const t=tasks(d).find(x=>x.id===h.id);if(!t)continue;a=a||t.v;if(isDone(d,h.id))b=t.v;}return {h,a,b};}).filter(x=>x.b&&x.a!==x.b);
+}
 /* ───────── 絵 ───────── */
+function hero(r,cap=""){ // 人物。ランクが上がるほど後ろの炎が大きくなる
+  const [nm,,hi,lo]=RANKS[r],n=9+r*2,R=92+r*7;let f="";
+  for(let i=0;i<n;i++){const a=(-200+i*220/(n-1))*Math.PI/180,w=.17,h=R+(i%2?26:6)+r*3,q=(t,k)=>(Math.cos(t)*k).toFixed(1)+" "+(Math.sin(t)*k).toFixed(1);f+=`M${q(a-w,78)}Q${q(a-w*.7,h*.85)} ${q(a+.1,h)}Q${q(a+w*.2,h*.82)} ${q(a+w,78)}z`;}
+  return `<div class="hero"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs><radialGradient id="h${r}"><stop offset=".45" stop-color="${hi}"/><stop offset="1" stop-color="${lo}" stop-opacity=".15"/></radialGradient><radialGradient id="k${r}"><stop offset=".74" stop-color="${lo}"/><stop offset="1" stop-color="${lo}" stop-opacity="0"/></radialGradient></defs><path d="${f}" fill="url(#h${r})"/><circle r="112" fill="url(#k${r})"/></svg><img src="hero.webp" width="720" height="720" alt="${nm}の人物">${cap}</div>`;
+}
 function emblem(r){ // ランクが上がるほど羽と飾りが増える
   const [nm,,hi,lo]=RANKS[r];let w="";
   for(let i=r;i>=0;i--){const L=48+i*8,a=-52+i*17;w+=`<g transform="rotate(${a})"><path d="M14 -7L${L} -11L${L+17} 0L${L-6} 6L14 8z" fill="${lo}"/><path d="M14 -7L${L} -11L${L+17} 0L16 0z" fill="${hi}"/></g>`;}
@@ -487,7 +515,7 @@ function build(q){
 const opt=(act,v,on,icon,t,s)=>`<button class="opt" data-act="${act}" data-v="${v}" aria-pressed="${on}">${ic(icon)}<span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:""}</span>${ic("check")}</button>`;
 function onboard(){
   const q=UI.draft=UI.draft||newDraft(),s=UI.step;
-  if(s===0) return `<div class="ring" style="max-width:300px;margin-top:4vh">${emblem(6)}</div><h1 style="margin:14px 0 12px">66日で、毎日の習慣をつくり直す</h1><p>いくつかの質問に答えると、あなた用の66日プランができます。毎日のタスクを達成するとポイントがたまり、ブロンズからレジェンドまでランクが上がります。</p><label class="f">なんと呼びますか<input id="q-name" maxlength="20" autocomplete="nickname" placeholder="名前またはニックネーム" value="${esc(q.name)}"></label>${!S?.start&&backups().length?`<div class="acts"><button class="btn" data-act="restore">控えから前の記録に戻す</button></div>`:""}${foot("診断をはじめる",true)}`;
+  if(s===0) return `<div class="ring" style="max-width:300px;aspect-ratio:1;margin-top:3vh">${hero(6)}</div><h1 style="margin:14px 0 12px">66日で、毎日の習慣をつくり直す</h1><p>いくつかの質問に答えると、あなた用の66日プランができます。毎日のタスクを達成するとポイントがたまり、ブロンズからレジェンドまでランクが上がります。</p><label class="f">なんと呼びますか<input id="q-name" maxlength="20" autocomplete="nickname" placeholder="名前またはニックネーム" value="${esc(q.name)}"></label>${!S?.start&&backups().length?`<div class="acts"><button class="btn" data-act="restore">控えから前の記録に戻す</button></div>`:""}${foot("診断をはじめる",true)}`;
   const all=steps(q),k=all[s],head=`<div class="row" style="margin-bottom:22px"><button class="iconb" data-act="back" aria-label="前の質問へ">${ic("back")}</button><div class="prog" role="img" aria-label="${all.length-2}問中${s}問目">${all.slice(1,-1).map((_,i)=>`<i class="${i<s?"on":""}"></i>`).join("")}</div></div>`;
   if(k==="focus") return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">3つまで選べます。選んだ分野には、くわしい質問と10週間のコースがつきます（精神力・心の余裕・ポルノ）。</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
   if(k==="block") return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
@@ -525,13 +553,13 @@ function home(){
   if(c<0) return top("明日はじまります")+`<div class="ring">${ring()}<div class="mid">${emblem(0)}<span>${jd(S.start)}から</span></div></div><h2>1日目のタスク</h2>${live(0).map(t=>`<div class="row" style="padding:10px 0"><span class="or">${ic(t.i)}</span><b style="flex:1">${esc(t.n)}</b><span class="mute">${esc(t.v)}</span></div>`).join("")}<div class="acts"><button class="btn" data-act="early">今日から始める</button></div>`;
   const end=c>=span(),d=UI.d??cur(),p=points(),r=rankOf(p),nx=RANKS[r+1],w=Math.floor(d/7),T=tasks(d),dn=T.filter(t=>isDone(d,t.id)).length;
   const wk=[...Array(7)].map((_,i)=>w*7+i).filter(x=>x<DAYS||S.ext);
-  return top(end?span()+"日が終わりました":esc(S.name))+`<div class="ring" id="ring">${ring()}<div class="mid">${emblem(r)}<span class="n">${end?span():c+1}<span style="font-size:16px">${S.ext?"日目":" / 66日"}</span></span><span class="mute">${end?fullDays()+"日を達成":S.ext?"継続して"+(c-S.ext+1)+"日":"残り"+(DAYS-c-1)+"日"}</span></div></div>
-  <div style="margin-top:14px"><div class="row sp"><b>${RANKS[r][0]}</b><span class="mute">${nx?`${nx[0]}まで ${(nx[1]-p).toLocaleString()} pt`:"最高ランク"}</span></div><div class="meter"><i style="width:${nx?(p-RANKS[r][1])/(nx[1]-RANKS[r][1])*100:100}%"></i></div></div>
+  return top(end?span()+"日が終わりました":esc(S.name))+`<div class="ring" id="ring">${ring()}${hero(r)}<div class="mid low"><span class="n">${end?span():c+1}<span style="font-size:16px">${S.ext?"日目":" / 66日"}</span></span><span class="mute">${end?fullDays()+"日を達成":S.ext?"継続して"+(c-S.ext+1)+"日":"残り"+(DAYS-c-1)+"日"}</span></div></div>
+  <div class="lv"><div class="lvn">LV<span class="n">${level(p)}</span></div><div><div class="row sp"><b class="row" style="gap:6px"><span class="mini">${emblem(r)}</span>${RANKS[r][0]}</b><span class="mute">${nx?`${nx[0]}まで ${(nx[1]-p).toLocaleString()} pt`:"最高ランク"}</span></div><div class="meter"><i style="width:${nx?(p-RANKS[r][1])/(nx[1]-RANKS[r][1])*100:100}%"></i></div></div></div>
   ${end?`<div class="hud" style="margin-top:18px"><h3>${RANKS[r][0]}で完走しました</h3><p style="margin:6px 0 14px">${span()}日のうち${fullDays()}日を完全達成、合計${p.toLocaleString()} ptです。</p>${S.ext?"":`<button class="cta" data-act="keep">このまま続ける</button><p class="mute" style="margin:8px 0 16px">日数・ポイント・ランクを引き継ぎ、第10週の量と曜日で続けます。</p>`}<button class="btn" style="width:100%" data-act="again">次の66日をつくる</button><p class="mute" style="margin-top:8px">診断からやり直し、1日目・ブロンズから始めます。</p></div>`:""}
   ${needExport()?`<div class="hud" style="margin-top:18px;--c:var(--cream)"><h3>記録を書き出しましょう</h3><p style="margin:4px 0 12px">${S.exp?Math.floor((Date.now()-S.exp)/864e5)+"日間書き出していません。":"まだ一度も書き出していません。"}iPhoneの故障やデータの削除に備えます。</p><div class="two"><button class="btn" data-act="later">明日にする</button><button class="btn" data-act="exportAsk" style="background:var(--cream);color:#230b00">書き出す</button></div></div>`:""}
   <div class="week">${wk.map(x=>{const s=addD(S.start,x);return `<button data-act="day" data-v="${x}" class="${cls(x)}" aria-pressed="${x===d}" ${x>c?"disabled":""} aria-label="${jd(s)}">${WD[wday(s)]}<b>${+s.slice(8)}</b></button>`;}).join("")}</div>
   <h2>${d===c?"今日":jd(addD(S.start,d))}のタスク <small>${dn} / ${T.length}</small></h2>
-  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">${gap(d)?"続けると決める前の日なので、休みとして数えています。":"この日のタスクはありません。ゆっくり休む日です。"}</p>`}
+  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task art ${on?"done":""}" style="--p:${Math.max(0,AREAS.findIndex(x=>x[0]===(t.id==="wake"?"body":t.a)))/7*100}%" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${t.v?`<i style="font-style:normal">${esc(t.v)}</i>`:""}${(n=>n>1?`<span class="st">${n}日連続</span>`:"")(run(t.id,d))}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">${gap(d)?"続けると決める前の日なので、休みとして数えています。":"この日のタスクはありません。ゆっくり休む日です。"}</p>`}
   ${T.length?`<p class="mute">1日すべて達成で100 pt。1つでもできた分だけポイントになります。きつい日は「やり方」にある最低ラインで達成にしてかまいません。</p>`:""}
   ${check(d)}${end?"":weekly(w)}`;
 }
@@ -558,13 +586,20 @@ function cals(c){ // 66日ごとのます目。新しいものを上に、前の
   for(let k=n-1;k>=0;k--)h+=`<details><summary>${k*DAYS+1}〜${(k+1)*DAYS}日目</summary>${one(k)}</details>`;
   return h;
 }
+function rate(st,p){
+  const m=UI.rate||"now",last=S.ext?"目標":"66日目",all=S.ext?p:DAYS*100,q=m==="now"?p:m==="one"?0:all,v=x=>Math.round(m==="now"?x.now:m==="one"?15:x.goal);
+  return seg("rate",[["one","1日目"],["now","現在"],["goal",last]],m)+`<section class="hud"><div class="row sp" style="align-items:flex-end"><div class="lvn">LV<span class="n">${level(q)}</span></div><span class="mute">${m==="now"?`次のレベルまで ${LV-p%LV} pt`:m==="one"?"はじまりの状態":"すべて達成した場合"}</span></div>${m==="now"?`<div class="meter"><i style="width:${p%LV/LV*100}%"></i></div>`:""}${radar(st.map(x=>({...x,now:v(x)})))}<div>${st.map(x=>{const up=v(x)-15;return `<div class="rt"><span>${AREA[x.a]}</span><span class="mute">${m==="now"?`達成${x.done}回`:""}</span><span class="n">${v(x)}</span><span class="up">${up>0?"+"+up:""}</span></div>`;}).join("")}</div><p class="mute" style="margin-top:10px">15から始まり、タスクを達成すると上がります。＋は1日目からの伸びです。能力を測定したものではなく、積み上げの目安です。</p></section>`;
+}
+function before(){
+  const L=changes();return `<h2>始めたころとの違い</h2>${L.length?`<div class="bf">${L.map(x=>`<div><span class="or">${ic(x.h.i)}</span><b>${esc(x.h.n)}</b><span class="mute">最初 ${esc(x.a)}</span><span class="n">${esc(x.b)}</span></div>`).join("")}</div>`:`<p class="hud">量が増える週に達成すると、最初の日との違いがここに出ます。</p>`}`;
+}
 function record(){
   const p=points(),r=rankOf(p),s=streak(),c=rawDay(),st=areaStats();
   const notes=Object.keys(S.note).sort().reverse();
   return top("記録")+`<section class="hud" style="text-align:center"><div style="max-width:240px;margin:auto">${emblem(r)}</div><h1>${RANKS[r][0]}</h1><p class="mute"><span class="n or" style="font-size:20px">${p.toLocaleString()}</span>${S.ext?" pt":" / 6,600 pt"}</p></section>
   <div class="stats" style="margin-top:12px"><div><span class="n">${s.now}</span>連続達成</div><div><span class="n">${s.best}</span>最長の連続</div><div><span class="n">${fullDays()}</span>完全達成の日</div></div>
   <h2>${S.ext?"毎日の記録":"66日の記録"}</h2>${cals(c)}<p class="mute" style="margin-top:8px">明るいほど達成した日です。押すと、その日のタスクを直せます。</p>
-  <h2>分野ごとの積み上げ</h2><section class="hud">${radar(st)}<div class="stats">${st.map(x=>`<div><span class="n">${x.done}</span>${AREA[x.a]}</div>`).join("")}</div><p class="mute" style="margin-top:10px">点線は、計画をすべて達成したときの到達点。数字は達成した回数です。</p></section>
+  <h2>あなたの評価</h2>${rate(st,p)}${before()}
   ${trend()}${urges()}
   <h2>ランク</h2><div class="ranks">${RANKS.map((x,i)=>`<div class="${i>r?"no":""}">${emblem(i)}<b>${x[0]}</b><br>${x[1].toLocaleString()} pt</div>`).join("")}</div>
   ${notes.length?`<h2>日記</h2>${notes.slice(0,30).map(k=>`<div style="padding:12px 0;border-top:1px solid #4a2515"><b>${jd(k)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.note[k])}</p></div>`).join("")}`:""}
@@ -610,7 +645,7 @@ function setDone(id,d,on){
   if(UI.v!=="home"||UI.draft)return render();
   render();
   if(on){[...document.querySelectorAll(".task")].find(t=>t.dataset.t===id)?.classList.add("pop");
-    if(up){open(`<div style="text-align:center"><p class="sys">[SYSTEM] ランクアップ</p>${emblem(r)}<h1>${RANKS[r][0]}</h1><p style="margin-top:8px">合計 ${points().toLocaleString()} pt に到達しました。</p></div><div class="acts"><button class="cta" data-act="close">続ける</button></div>`);}
+    if(up){open(`<div style="text-align:center"><p class="sys">[SYSTEM] ランクアップ</p><div class="ring" style="max-width:260px;aspect-ratio:1">${hero(r)}</div><h1>${RANKS[r][0]}</h1><p style="margin-top:8px">合計 ${points().toLocaleString()} pt に到達しました。</p></div><div class="acts"><button class="cta" data-act="close">続ける</button></div>`);}
     else if(was<1&&ratio(d)===1){$("#ring")?.classList.add("flash");toast(`${d+1}日目を達成。+100 pt`);}
   }
 }
@@ -757,7 +792,7 @@ const ACT={
   block(v){UI.draft.block=v;render();},level(v){UI.draft.level=v;render();},
   sel(v){const f=UI.draft.sel,i=f.indexOf(v);i>=0?f.splice(i,1):f.push(v);render();},
   trig(v){const[a,t]=v.split(":");keepInputs();UI.draft.tr[a]=t;render();},freq(v){keepInputs();UI.draft.freq=v;render();},pace(v){keepInputs();UI.draft.pace=v;render();},budget(v){keepInputs();UI.draft.budget=v;render();},
-  exportAsk,restore,later(){S.snz=today();save();render();},detail,sos,courses,ifs:ifsEdit,x(){},veil(v,b){S.veil=!S.veil;b.setAttribute("aria-pressed",S.veil);save();render();},
+  rate(v){UI.rate=v;render();},exportAsk,restore,later(){S.snz=today();save();render();},detail,sos,courses,ifs:ifsEdit,x(){},veil(v,b){S.veil=!S.veil;b.setAttribute("aria-pressed",S.veil);save();render();},
   chk(v,b){const k=b.dataset.k,o=S.chk[k]=S.chk[k]||{},n=+v[1];if(o[v[0]]===n)delete o[v[0]];else o[v[0]]=n;save();render();},
   miss(v){const[k,i]=v.split(":"),o=S.miss[k]=S.miss[k]||{};if(o[i])delete o[i];else o[i]=1;save();render();},
   seg(v){UI.seg=v;render();},from(v){UI.draft.from=+v;render();},
