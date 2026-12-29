@@ -964,7 +964,7 @@ const ACT={
   next(){keepInputs();const q=UI.draft;if(steps(q)[UI.step]==="level"){build(q);q.first=[...q.sel];}UI.step++;
     if(steps(q)[UI.step]==="heard"){const n=steps(q).filter(k=>STEP[k]!=null).length;app.innerHTML=`<div class="scan"><div style="width:220px">${emblem(0)}</div><p class="sys">[SYSTEM] プランを作成しています</p><ul class="scl">${[n+"問の回答を読み取りました",q.sel.length+"個の習慣を選びました","10週間分の量と曜日を決めました","タイプを判定しました"].map((t,i)=>`<li style="animation-delay:${i*.45}s">${ic("check")}${t}</li>`).join("")}</ul></div>`;scrollTo(0,0);setTimeout(go,matchMedia("(prefers-reduced-motion:reduce)").matches?0:2600);return;}go();},
   qx(v){keepInputs();const[k,o]=v.split(":"),Q=QX[k],q=UI.draft,st=UI.step;
-    if(!Q.m){q.x[k]=o;render();if(k==="life"&&o==="sos")$("main>.hud:last-of-type a")?.closest(".hud").scrollIntoView({block:"center"});else advance(st);return;}
+    if(!Q.m){q.x[k]=o;if(k==="sex"&&S?.start){S.ans.art=o;save();} /* やり直しの途中で戻っても、選んだ絵は残す */render();if(k==="life"&&o==="sos")$("main>.hud:last-of-type a")?.closest(".hud").scrollIntoView({block:"center"});else advance(st);return;}
     let L=q.x[k]||[];if(o==="-")L=[];else if(L.includes(o))L=L.filter(z=>z!==o);else{if(L.length>=Q.m)return toast(Q.m+"つまで選べます。どれかを外してください");L=[...L,o];}
     if(k==="quit"){const h=L.includes("porn"),i=q.focus.indexOf("self");if(h&&i<0)q.focus.push("self");if(!h&&i>=0){if(q.focus.length>1){q.focus.splice(i,1);delete q.tr.self;}else{L=["porn",...L];toast("力を入れる分野で選んでいるので、外せません");}}}
     q.x[k]=L;render();},
