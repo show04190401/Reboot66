@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>リブート66</title>
+<meta name="claude:search" content="リブート66は、66日間の習慣づくりをゲームのように進める日本語アプリ。診断に答えると週ごとに少しずつ量が増えるプランができ、毎日のタスクにチェックするとポイントがたまってランクの紋章が育つ。記録カレンダー、六角形グラフ、集中タイマー、深呼吸ガイド、日記つき。黒地にオレンジの発光枠のゲーム画面風。習慣トラッカー、ハビットトラッカー。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140803">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="リブート66">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg:#140803;--deep:#0c0401;--panel:#23100a;--line:#6b3517;--org:#ff6d1f;--hot:#ffa45c;--cream:#f5e9d8;--mute:#c09f88;--num:Unbounded,"Hiragino Sans","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color-scheme:dark;color:var(--cream);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px),radial-gradient(120% 60vh at 50% 0,#4a1c09 0,transparent 75%),var(--bg);min-height:100vh;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;line-height:1.3;text-wrap:balance}
+h2{font-size:19px;line-height:1.4;margin:30px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2 small{font-size:14px;font-weight:400;color:var(--mute)}
+h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+svg{display:block}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.n{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mute{color:var(--mute);font-size:14px}
+.or{color:var(--hot)}
+.row{display:flex;align-items:center;gap:12px}
+.sp{justify-content:space-between}
+.sys{font-size:14px;color:var(--hot);font-weight:700}
+/* 発光枠：四隅の太い角 */
+.hud{--c:var(--org);position:relative;padding:18px;border:1px solid var(--line);
+background:linear-gradient(var(--c),var(--c)) 0 0/26px 3px,linear-gradient(var(--c),var(--c)) 0 0/3px 26px,linear-gradient(var(--c),var(--c)) 100% 0/26px 3px,linear-gradient(var(--c),var(--c)) 100% 0/3px 26px,linear-gradient(var(--c),var(--c)) 0 100%/26px 3px,linear-gradient(var(--c),var(--c)) 0 100%/3px 26px,linear-gradient(var(--c),var(--c)) 100% 100%/26px 3px,linear-gradient(var(--c),var(--c)) 100% 100%/3px 26px,linear-gradient(#2c1207,#170802);background-repeat:no-repeat;box-shadow:0 0 26px #ff6d1f2e,inset 0 0 40px #ff6d1f14}
+.hud+.hud{margin-top:16px}
+.cta{display:block;width:100%;min-height:56px;padding:12px 18px;border-radius:14px;text-align:center;font-weight:700;font-size:17px;color:#230b00;background:linear-gradient(#ff9550,#ff6416);box-shadow:0 6px 26px #ff6d1f55}
+.cta:active{transform:translateY(1px)}
+.cta:disabled{background:#4a3026;color:#a58a79;box-shadow:none;cursor:default}
+.btn{min-height:46px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);text-align:center;font-weight:600;border-radius:8px}
+.danger{color:#ff9d8a;border-color:#7d3024}
+.iconb{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);flex:none}
+/* タブ */
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#120602f2;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{min-height:62px;display:grid;place-items:center;align-content:center;gap:2px;font-size:13px;color:var(--mute);border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
+/* 今日 */
+.ring{position:relative;max-width:400px;margin:4px auto 0}
+.ring>svg{width:100%;height:auto;overflow:visible}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
+.mid .em{width:46%;min-width:150px;margin-bottom:2px}
+.mid .n{font-size:30px;line-height:1.15}
+.tick{stroke:#4d2817;stroke-width:5}.tick.p{stroke:#a9511f}.tick.f{stroke:var(--org);filter:drop-shadow(0 0 4px #ff6d1f)}.tick.t{stroke:var(--cream)}
+.flash .tick.f{animation:fl .9s ease-out}
+@keyframes fl{0%{stroke:#fff;stroke-width:9}100%{stroke:var(--org);stroke-width:5}}
+.meter{height:9px;background:#3b1c0e;margin:8px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#c43c0d,var(--hot));transition:width .4s}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:18px}
+.week button{min-height:60px;text-align:center;font-size:13px;color:var(--mute);background:var(--panel);border:1px solid transparent;border-bottom:4px solid #4d2817;line-height:1.35}
+.week button b{display:block;font-size:16px;color:var(--cream)}
+.week button.p{border-bottom-color:#a9511f}.week button.f{border-bottom-color:var(--org)}
+.week button[aria-pressed=true]{background:var(--cream);color:#5a3a28}.week button[aria-pressed=true] b{color:#230b00}
+.week button:disabled{opacity:.42;cursor:default}
+.task{display:grid;grid-template-columns:1fr auto;align-items:stretch;background:var(--panel);border:1px solid #3f2012;margin-bottom:9px}
+.task .chk{display:grid;grid-template-columns:28px 26px minmax(0,1fr);gap:13px;align-items:center;padding:13px 14px;min-height:68px;width:100%}
+.task .box{width:28px;height:28px;border:2px solid #8a4a26;display:grid;place-items:center;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,25% 100%,0 75%)}
+.task .box .ic{width:18px;height:18px;stroke-width:3.5;opacity:0}
+.task .ic{color:var(--org)}
+.task b{display:block;font-size:16px;line-height:1.4}
+.task .v{font-size:14px;color:var(--mute)}
+.task.done{background:linear-gradient(90deg,#6a2a0b,#2b130a);border-color:#a9511f}
+.task.done .box{background:var(--org);border-color:var(--org)}.task.done .box .ic{opacity:1;color:#230b00}
+.task.pop{animation:pop .3s}
+@keyframes pop{40%{transform:scale(1.025)}}
+.task .go{padding:0 16px;border-left:1px solid #3f2012;color:var(--hot);font-weight:600;font-size:14px}
+/* 週の表 */
+.hab{padding:14px 0;border-top:1px solid #4a2515;display:block;width:100%}
+.hab:first-of-type{border-top:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:9px}
+.days span,.days button{font-size:13px;text-align:center;line-height:28px;background:#311609;color:#a07c66}
+.days button{line-height:44px;font-size:15px}
+.days .on{background:var(--org);color:#230b00;font-weight:700}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);margin-bottom:14px;background:var(--deep)}
+.seg button{min-height:44px;text-align:center;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--cream);color:#230b00}
+.pick{display:flex;gap:7px;overflow-x:auto;padding:3px 3px 10px}
+.pick button{width:46px;height:46px;flex:none;display:grid;place-items:center;border:1px solid var(--line);color:var(--mute)}
+.pick button[aria-pressed=true]{background:#a23f0c;color:#fff;border-color:var(--hot)}
+.chart{width:100%;height:auto}.chart text,.radar text{font-size:14px;fill:var(--mute)}
+.radar{width:100%;max-width:400px;margin:auto;height:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--panel);padding:12px 8px;text-align:center;font-size:13px;color:var(--mute)}
+.stats .n{display:block;font-size:24px;color:var(--cream);line-height:1.4}
+.cal{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.cal button{aspect-ratio:1;font-size:13px;text-align:center;background:#311609;color:#a07c66}
+.cal .p{background:#7c360f;color:var(--cream)}.cal .f{background:var(--org);color:#230b00;font-weight:700}.cal .t{outline:2px solid var(--cream)}
+.cal button:disabled{cursor:default;opacity:.55}
+.ranks{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+.ranks div{flex:0 0 96px;text-align:center;font-size:13px;color:var(--mute)}
+.ranks .no .em{filter:grayscale(1) brightness(.45)}
+.em{width:100%;height:auto}
+/* 診断 */
+.opt{display:grid;grid-template-columns:26px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;padding:13px 16px;min-height:62px;background:var(--panel);border:1px solid var(--line);margin-bottom:9px;color:var(--cream)}
+.opt>.ic{color:var(--org)}.opt>.ic:last-child{width:20px;opacity:0}
+.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.opt[aria-pressed=true]{background:#5b240b;border-color:var(--org)}.opt[aria-pressed=true]>.ic:last-child{opacity:1}
+.prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;flex:1}.prog i{height:5px;background:#4d2817}.prog .on{background:var(--org)}
+.foot{position:fixed;z-index:4;inset:auto 0 0;padding:26px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 32%)}
+.foot>div{max-width:528px;margin:auto}
+label.f{display:block;margin:14px 0;font-size:14px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;font-size:16px;color:var(--cream);background:var(--deep);border:1px solid var(--line);border-radius:0;-webkit-appearance:none;appearance:none}
+textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scan{height:70vh;display:grid;place-content:center;text-align:center;justify-items:center;gap:20px}
+.scan .em{width:220px;animation:sc 1.7s linear both}
+@keyframes sc{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+.why li{margin:8px 0}.why{padding-left:20px;margin:0}
+/* 小窓 */
+dialog{width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;margin:auto;padding:20px;border:1px solid var(--org);background:#1d0c05;color:var(--cream);box-shadow:0 0 60px #ff6d1f44}
+dialog:focus{outline:0}
+dialog::backdrop{background:#0a0301d9}
+dialog .em{max-width:250px;margin:auto}
+.acts{display:grid;gap:10px;margin-top:18px}
+#toast{display:block;position:fixed;z-index:9;inset:auto;margin:0;border:0;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--cream);color:#230b00;font-weight:600;font-size:15px;padding:10px 18px;width:max-content;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.orb{width:210px;height:210px;margin:32px auto;display:grid;place-content:center;text-align:center;position:relative}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ff8a3d,#8c2f08 70%);transform:scale(var(--s,.5));transition:transform var(--d,.3s) ease-in-out;z-index:-1}
+.orb{isolation:isolate}.orb b{font-size:22px}.orb .n{font-size:32px}
+.clock{font-size:52px;text-align:center;margin:18px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><div class="scan"><p class="sys">[SYSTEM] 記録を読み込んでいます</p></div></main>
+<nav id="nav" hidden aria-label="画面の切り替え"><div></div></nav>
+<dialog id="dlg" autofocus></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+{
+"use strict";
+/* ───────── 定数 ───────── */
+const DAYS=66, WD="日月火水木金土", KEY="reboot66";
+const AREAS=[["body","体"],["mind","マインド"],["rest","休息"],["food","栄養"],["tie","つながり"],["aim","目的"]];
+const AREA=Object.fromEntries(AREAS);
+const RANKS=[["ブロンズ",0,"#c47a45","#6e3a1b"],["シルバー",600,"#d5cfc8","#77706a"],["ゴールド",1400,"#ffc247","#96600f"],["プラチナ",2300,"#a9e2da","#3f7a76"],["ダイヤ",3300,"#8fc4ff","#2f5fa8"],["マスター",4400,"#cf9bff","#6a35a6"],["レジェンド",5500,"#ff7a3a","#b01f12"]];
+const IC={
+ run:"M14 4h2v2h-2zM5 12l4-4 5 1 2 4 4 1M12 10l-3 5 4 3-1 4M9 15l-2 3H3",
+ gym:"M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12",
+ walk:"M12 3h2v2h-2zM12 8l-4 3v3M12 8l4 5 3 1M12 8l-1 7 4 6M11 15l-4 6",
+ flex:"M4 20h16M6 20l6-9 6 9M12 11V5M8 7l4-2 4 2",
+ sun:"M3 19h18M6 15a6 6 0 0 1 12 0M12 5V3M4.5 8.5L3 7M19.500 8.500L21 7M12 5l-2 2M12 5l2 2",
+ moon:"M19 15A8 8 0 1 1 10 4a7 7 0 0 0 9 11z",
+ water:"M5 4h14l-2 17H7zM6 10h12",
+ phone:"M7 2h10v20H7zM11 18h2",
+ nofood:"M4 12h16v3H4zM6 19h12M7 8a5 4 0 0 1 10 0M3 3l18 18",
+ veg:"M12 21c-6-3-7-9-4-13 5 1 8 5 4 13zM12 21c0-7 3-11 8-12 1 6-2 11-8 12",
+ breath:"M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7a2 2 0 1 1-2 3",
+ mind:"M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 20c1-6 4-8 8-8s7 2 8 8zM8 20l4-3 4 3",
+ book:"M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14",
+ pen:"M4 20l1-5L16 4l4 4L9 19zM13 7l4 4",
+ study:"M2 9l10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5",
+ tidy:"M4 9h16v11H4zM8 9V4h8v5M10 14h4",
+ talk:"M3 4h14v10H9l-4 4v-4H3zM20 9h1v9h-2v3l-3-3h-5",
+ thanks:"M12 20C4 14 3 11 3 8a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-1 6-9 12z",
+ star:"M12 3l3 6 6 1-4.500 4.500L18 21l-6-3-6 3 1.500-6.500L3 10l6-1z",
+ check:"M4 12l6 6L20 6",gear:"M4 7h9M17 7h3M4 17h3M11 17h9M13 4v6M11 14v6",plus:"M12 4v16M4 12h16",back:"M15 5l-7 7 7 7",
+ home:"M12 3l9 9-9 9-9-9zM12 9l3 3-3 3-3-3z",plan:"M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15h4",rec:"M4 20V11M10 20V4M16 20v-7M21 20H3",tool:"M12 7v5l4 3M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z",
+ clock:"M12 7v5l4 3M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z",tired:"M4 8h13v9H4zM20 11v3M7 11v3",loop:"M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5",ask:"M8 9a4 4 0 1 1 5 4l-1 1v2M12 19.500v.5"};
+/* k: num=量 / time=時刻 / none=やるだけ */
+const CAT={
+ water:{n:"水を飲む",i:"water",a:"food",k:"num",u:"L",s:1,e:2,t:.25,f:7},
+ wake:{n:"起きる",i:"sun",a:"rest",k:"time",u:"までに",f:6},
+ run:{n:"ランニング",i:"run",a:"body",k:"num",u:"km",s:2,e:4.25,t:.25,f:2},
+ gym:{n:"筋トレ",i:"gym",a:"body",k:"num",u:"分",s:15,e:40,t:5,f:3},
+ walk:{n:"歩く",i:"walk",a:"body",k:"num",u:"歩",s:5000,e:8000,t:500,f:5},
+ flex:{n:"ストレッチ",i:"flex",a:"body",k:"num",u:"分",s:5,e:15,t:5,f:5},
+ breath:{n:"深呼吸",i:"breath",a:"mind",k:"num",u:"回",s:4,e:10,t:1,f:5},
+ mind:{n:"瞑想",i:"mind",a:"mind",k:"num",u:"分",s:3,e:10,t:1,f:4},
+ pen:{n:"日記を書く",i:"pen",a:"mind",k:"none",u:"",f:4},
+ phone:{n:"SNSを減らす",i:"phone",a:"mind",k:"num",u:"時間以内",s:3,e:1,t:.5,f:7},
+ bed:{n:"布団に入る",i:"moon",a:"rest",k:"time",u:"までに",f:6},
+ nofood:{n:"ジャンクフードを食べない",i:"nofood",a:"food",k:"none",u:"",f:3},
+ veg:{n:"野菜を食べる",i:"veg",a:"food",k:"num",u:"皿",s:1,e:4,t:1,f:5},
+ talk:{n:"大切な人と話す",i:"talk",a:"tie",k:"num",u:"分",s:10,e:20,t:5,f:3},
+ thanks:{n:"感謝を伝える",i:"thanks",a:"tie",k:"num",u:"人",s:1,e:2,t:1,f:4},
+ study:{n:"勉強する",i:"study",a:"aim",k:"num",u:"分",s:20,e:60,t:5,f:5},
+ book:{n:"読書",i:"book",a:"aim",k:"num",u:"分",s:10,e:30,t:5,f:4},
+ tidy:{n:"片づける",i:"tidy",a:"aim",k:"num",u:"分",s:5,e:15,t:5,f:3}};
+const FOCUS=[["body","体づくり","運動の習慣をつける","gym"],["rest","早寝早起き","生活のリズムを整える","sun"],["mind","心を整える","SNSを減らし、落ち着く時間をつくる","mind"],["food","食事を見直す","水・野菜・間食の習慣","veg"],["aim","勉強・自己成長","勉強や読書の時間をつくる","study"],["tie","人とのつながり","家族や友人との時間を増やす","talk"]];
+const BLOCK=[["time","時間がない","「分」で計るタスクを4割短くしました","clock"],["quit","続かない","タスクを4個以下にしぼりました","loop"],["tired","疲れている","早く布団に入るタスクを加えました","tired"],["what","何から始めるか分からない","水と起床の2つを土台に入れました","ask"]];
+const LEVEL=[["easy","ゆっくり","毎日のタスクは少なめ、量も軽め",4,.7],["norm","ふつう","無理のない量から少しずつ増やす",6,1],["hard","しっかり","最初から多めに取り組む",8,1.3]];
+/* ───────── 小道具 ───────── */
+const $=s=>document.querySelector(s), app=$("#app"), dlg=$("#dlg");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.star}"/></svg>`;
+const p2=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const today=()=>iso(new Date());
+const utc=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c);};
+const addD=(s,n)=>new Date(utc(s)+n*864e5).toISOString().slice(0,10);
+const wday=s=>new Date(utc(s)).getUTCDay();
+const jd=s=>{const[,m,d]=s.split("-").map(Number);return m+"月"+d+"日";};
+const hm=m=>{m=((m%1440)+1440)%1440;return Math.floor(m/60)+":"+p2(m%60);};
+const toMin=v=>{const[h,m]=v.split(":").map(Number);return h*60+m;};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;try{t.hidePopover();t.showPopover();}catch(e){}t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);};
+/* ───────── 保存（端末＋claude.ai版ではアカウント側にも） ───────── */
+let S=null, UI={v:"home",d:null,step:0,draft:null,seg:"day",hab:null,wk:null};
+let ref=null, wt=null, busy=false, dirty=false;
+const isDate=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\d$/.test(s);
+const num=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?+v:d;
+function cleanHab(h){
+  return {id:String(h.id),n:String(h.n||"習慣").slice(0,40),i:IC[h.i]?h.i:"star",a:AREA[h.a]?h.a:"aim",k:["num","time","none"].includes(h.k)?h.k:"none",u:String(h.u||"").slice(0,10),s:num(h.s,0),e:num(h.e,0),t:Math.max(.01,num(h.t,1)),days:[...new Set((Array.isArray(h.days)?h.days:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))]};
+}
+function clean(o){ // 外から来た記録を、使える形だけにそろえる
+  if(!o||typeof o!=="object") return null;
+  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},best:clamp(num(o.best,0)|0,0,6),past:[]};
+  for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<DAYS)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:String(p.n||""),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
+  for(const k in o.note||{})if(isDate(k)&&o.note[k])r.note[k]=String(o.note[k]).slice(0,4000);
+  r.past=(Array.isArray(o.past)?o.past:[]).filter(p=>p&&isDate(p.start)).map(p=>({start:p.start,pt:num(p.pt,0)|0,full:num(p.full,0)|0}));
+  return r.start||r.at?r:null;
+}
+function local(){try{return clean(JSON.parse(localStorage.getItem(KEY)));}catch(e){return null;}}
+const everSynced=()=>{try{return localStorage.getItem(KEY+"-sync");}catch(e){return null;}};
+function save(){
+  S.at=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){if(!ref)toast("この端末に保存できませんでした。設定から記録を書き出してください");}
+  dirty=true;clearTimeout(wt);wt=setTimeout(push,700);
+}
+async function push(){
+  if(!ref||busy||!dirty) return;
+  busy=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));markSync();}
+  catch(e){dirty=true;setTimeout(push,8000);}
+  busy=false;if(dirty){clearTimeout(wt);wt=setTimeout(push,700);}
+}
+const markSync=()=>{try{localStorage.setItem(KEY+"-sync",S.id);}catch(e){}};
+function remote(snap){
+  if(snap.metadata?.fromCache&&!snap.exists) return false;
+  const r=snap.exists?clean(snap.data()):null;
+  // 新しい端末で始めた分より、もともとの記録を優先する
+  const newer=r&&(!S||r.at>S.at||(r.id!==S.id&&!everSynced()));
+  if(newer){S=r;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}markSync();freeze();if(!typing()&&!dlg.open)render();}
+  else if(S&&(!r||S.at>r.at)){dirty=true;push();}
+  return true;
+}
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
+async function connect(){
+  if(!window.claude?.use) return;
+  const db=await window.claude.use("db"); if(!db) return;
+  const doc=db.doc("save/main");
+  const first=await doc.get(); if(first.metadata?.fromCache&&!first.exists) return;
+  ref=doc; remote(first);
+  doc.onSnapshot(s=>{if(!busy&&!dirty)remote(s);},()=>{});
+}
+/* ───────── 計算 ───────── */
+const rawDay=()=>Math.round((utc(today())-utc(S.start))/864e5);
+const cur=()=>clamp(rawDay(),0,DAYS-1);
+function amount(h,w){
+  if(h.k==="none") return null;
+  let s=h.s,e=h.e;
+  if(h.k==="time"){while(s-e>720)s-=1440;while(e-s>720)s+=1440;}
+  const t=h.k==="time"?15:h.t, x=s+(e-s)*w/9;
+  if(w===0)return s; if(w===9)return e;
+  return +(Math.round(x/t)*t).toFixed(2);
+}
+const val=(h,w)=>h.k==="none"?"":h.k==="time"?hm(amount(h,w))+h.u:amount(h,w).toLocaleString("ja-JP")+h.u;
+const live=d=>S.habits.filter(h=>h.days.includes(wday(addD(S.start,d)))).map(h=>({id:h.id,n:h.n,v:val(h,Math.floor(d/7)),i:h.i,a:h.a}));
+const tasks=d=>S.log[d]?.plan||live(d);
+const isDone=(d,id)=>!!S.log[d]?.done?.[id];
+const ratio=d=>{const t=tasks(d);return t.length?t.filter(x=>isDone(d,x.id)).length/t.length:0;};
+const cls=d=>{const r=ratio(d);return r===1?"f":r>0?"p":"";};
+function freeze(){ // 過ぎた日の内容を固定する（あとでプランを変えても記録が変わらない）
+  if(!S?.start) return; const n=clamp(rawDay(),0,DAYS);
+  for(let d=0;d<n;d++) if(!S.log[d]?.plan) S.log[d]={done:S.log[d]?.done||{},plan:live(d)};
+}
+function points(){let p=0;for(let d=0;d<DAYS;d++)if(S.log[d])p+=ratio(d)*100;return Math.round(p);}
+const rankOf=p=>RANKS.findLastIndex?RANKS.findLastIndex(r=>p>=r[1]):RANKS.reduce((a,r,i)=>p>=r[1]?i:a,0);
+function streak(){
+  let best=0,run=0,now=0;const c=cur();
+  for(let d=0;d<=c;d++){if(!tasks(d).length)continue;if(ratio(d)===1){run++;best=Math.max(best,run);}else if(d<c||rawDay()>=DAYS)run=0;now=run;}
+  return {now,best};
+}
+const fullDays=()=>{let n=0;for(let d=0;d<=cur();d++)if(tasks(d).length&&ratio(d)===1)n++;return n;};
+function areaStats(){ // 計画での到達点と、いままでに積み上げた分
+  return AREAS.map(([a])=>{let all=0,done=0;for(let d=0;d<DAYS;d++)for(const t of tasks(d))if(t.a===a){all++;if(isDone(d,t.id))done++;}
+    const goal=all?35+65*Math.min(1,all/DAYS):15;return {a,all,done,goal,now:15+(goal-15)*(all?done/all:0)};});
+}
+/* ───────── 絵 ───────── */
+function emblem(r){ // ランクが上がるほど羽と飾りが増える
+  const [nm,,hi,lo]=RANKS[r];let w="";
+  for(let i=r;i>=0;i--){const L=48+i*8,a=-52+i*17;w+=`<g transform="rotate(${a})"><path d="M14 -7L${L} -11L${L+17} 0L${L-6} 6L14 8z" fill="${lo}"/><path d="M14 -7L${L} -11L${L+17} 0L16 0z" fill="${hi}"/></g>`;}
+  const crown=r>=2?`<path d="M-16 -42L-20 -62L-8 -52L0 -${66+r*2}L8 -52L20 -62L16 -42z" fill="${hi}"/>`:"";
+  const halo=r>=4?`<circle r="${r>=6?88:82}" fill="none" stroke="${hi}" stroke-width="2" stroke-dasharray="3 9"/>`:"";
+  return `<svg class="em" viewBox="-120 -92 240 180" role="img" aria-label="${nm}の紋章"><defs><radialGradient id="g${r}"><stop stop-color="${hi}" stop-opacity=".5"/><stop offset="1" stop-color="${hi}" stop-opacity="0"/></radialGradient></defs><circle r="90" fill="url(#g${r})"/>${halo}<g transform="translate(6 2)">${w}</g><g transform="translate(-6 2) scale(-1 1)">${w}</g>${crown}<path d="M0 -46L30 -24L26 24L0 58L-26 24L-30 -24z" fill="${lo}"/><path d="M0 -46L30 -24L0 -12L-30 -24z" fill="${hi}"/><path d="M0 -12L30 -24L26 24L0 58z" fill="${hi}" opacity=".55"/><path d="M0 -14L13 4L0 30L-13 4z" fill="#fff4e2"/><path d="M0 -14L13 4L0 30z" fill="${hi}"/></svg>`;
+}
+function ring(){
+  let t="";const c=rawDay();
+  for(let d=0;d<DAYS;d++){const a=(d/DAYS*360-90)*Math.PI/180,k=S.log[d]||d===c?cls(d):"",o=d===c?198:k==="f"?194:188,x=Math.cos(a),y=Math.sin(a);
+    t+=`<line class="tick ${k} ${d===c&&k!=="f"?"t":""}" x1="${(x*168).toFixed(1)}" y1="${(y*168).toFixed(1)}" x2="${(x*o).toFixed(1)}" y2="${(y*o).toFixed(1)}"/>`;}
+  return `<svg viewBox="-204 -204 408 408" role="img" aria-label="66日のうち${fullDays()}日を達成">${t}</svg>`;
+}
+function radar(st){
+  const R=110,pt=(v,i)=>{const a=(i*60-90)*Math.PI/180;return (Math.cos(a)*R*v/100).toFixed(1)+","+(Math.sin(a)*R*v/100).toFixed(1);},poly=f=>st.map((s,i)=>pt(f(s),i)).join(" ");
+  return `<svg class="radar" viewBox="-170 -145 340 290" role="img" aria-label="${st.map(s=>AREA[s.a]+" "+Math.round(s.now)).join("、")}">${[100,66,33].map(v=>`<polygon points="${poly(()=>v)}" fill="none" stroke="#6b3517"/>`).join("")}<polygon points="${poly(s=>s.goal)}" fill="none" stroke="#f5e9d8" stroke-width="1.500" stroke-dasharray="5 5"/><polygon points="${poly(s=>s.now)}" fill="#ff6d1f88" stroke="#ff6d1f" stroke-width="3"/>${st.map((s,i)=>{const[x,y]=pt(120,i).split(",");return `<text x="${x}" y="${+y+5}" text-anchor="middle">${AREA[s.a]}</text>`;}).join("")}</svg>`;
+}
+function chart(h,w){
+  if(h.k==="none") return `<p class="mute">量の変化はありません。決めた曜日に、できたかどうかだけを記録します。</p>`;
+  const v=[...Array(10)].map((_,i)=>amount(h,i)),mn=Math.min(...v),mx=Math.max(...v),f=x=>h.k==="time"?hm(x):x.toLocaleString("ja-JP")+h.u;
+  const X=i=>30+i*32,Y=x=>mx===mn?95:150-(x-mn)/(mx-mn)*105,L=v.map((x,i)=>X(i)+","+Y(x)).join(" ");
+  const inner=w>0&&w<9,near=inner&&(w<2||w>7);
+  return `<svg class="chart" viewBox="0 0 350 200" role="img" aria-label="第1週 ${f(v[0])} から第10週 ${f(v[9])} へ"><polygon points="30,160 ${L} 318,160" fill="#ff6d1f2b"/><polyline points="${L}" fill="none" stroke="#ff6d1f" stroke-width="3.500"/><line x1="30" x2="318" y1="160" y2="160" stroke="#6b3517"/>${[0,3,6,9].map(i=>`<text x="${X(i)}" y="182" text-anchor="middle">第${i+1}週</text>`).join("")}<text x="22" y="${Y(v[0])-14}" style="fill:#f5e9d8">${esc(f(v[0]))}</text><text x="332" y="${Y(v[9])-14}" text-anchor="end" style="fill:#f5e9d8">${esc(f(v[9]))}</text><circle cx="${X(w)}" cy="${Y(v[w])}" r="7" fill="#f5e9d8" stroke="#ff6d1f" stroke-width="3"/>${inner&&!near?`<text x="${X(w)+(v[9]>v[0]?-10:10)}" y="${Y(v[w])-14}" text-anchor="${v[9]>v[0]?"end":"start"}" style="fill:#ffa45c">今週 ${esc(f(v[w]))}</text>`:""}</svg>`;
+}
+/* ───────── 診断とプランづくり ───────── */
+const newDraft=()=>({name:S?.name||"",focus:[],block:"",level:"norm",now:"07:30",goal:"06:30",habits:null,sel:[],from:0});
+const spread=(n,o)=>[...Array(n)].map((_,i)=>(Math.floor((i+.5)*7/n)+o)%7).sort();
+function build(q){
+  const L=LEVEL.find(l=>l[0]===q.level),mul=L[4],max=q.block==="quit"?4:L[3];
+  const by={};for(const k in CAT)(by[CAT[k].a]=by[CAT[k].a]||[]).push(k);
+  const foc=q.focus.flatMap(a=>by[a]),order=["water","wake"];
+  if(q.block==="tired")order.push("bed");
+  const lists=q.focus.map(a=>by[a].filter(k=>!order.includes(k)));
+  for(let i=0;i<4;i++)for(const l of lists)if(l[i])order.push(l[i]);
+  order.push("walk","book","breath","nofood");
+  q.sel=[...new Set(order)].slice(0,max);
+  q.habits=Object.keys(CAT).map((k,j)=>{const c=CAT[k],h={id:k,n:c.n,i:c.i,a:c.a,k:c.k,u:c.u,t:c.t||1,days:spread(c.f,j)};
+    if(c.k==="num"){const down=c.e<c.s,m=down?1:(c.u==="分"&&q.block==="time"?.6:1)*mul,r=v=>Math.max(c.t,Math.round(v*m/c.t)*c.t);h.s=r(c.s);h.e=down?c.e:Math.max(h.s,r(c.e));}
+    if(k==="wake"){h.s=toMin(q.now);h.e=toMin(q.goal);}
+    if(k==="bed"){h.e=toMin(q.goal)-450;h.s=h.e+60;}
+    return cleanHab(h);});
+}
+const opt=(act,v,on,icon,t,s)=>`<button class="opt" data-act="${act}" data-v="${v}" aria-pressed="${on}">${ic(icon)}<span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:""}</span>${ic("check")}</button>`;
+const STEPS=6;
+function onboard(){
+  const q=UI.draft=UI.draft||newDraft(),s=UI.step;
+  if(s===0) return `<div class="ring" style="max-width:300px;margin-top:4vh">${emblem(6)}</div><h1 style="margin:14px 0 12px">66日で、毎日の習慣をつくり直す</h1><p>いくつかの質問に答えると、あなた用の66日プランができます。毎日のタスクを達成するとポイントがたまり、ブロンズからレジェンドまでランクが上がります。</p><label class="f">なんと呼びますか<input id="q-name" maxlength="20" autocomplete="nickname" placeholder="名前またはニックネーム" value="${esc(q.name)}"></label>${foot("診断をはじめる",true)}`;
+  const head=`<div class="row" style="margin-bottom:22px"><button class="iconb" data-act="back" aria-label="前の質問へ">${ic("back")}</button><div class="prog" role="img" aria-label="${STEPS}問中${s}問目">${[1,2,3,4,5,6].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div></div>`;
+  if(s===1) return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">2つまで選べます</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
+  if(s===2) return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
+  if(s===3) return head+`<h1>起きる時間は？</h1><p class="mute" style="margin:8px 0 10px">66日かけて、今の時間から目標へ少しずつ近づけます</p><label class="f">今、起きている時間<input id="q-now" type="time" value="${q.now}"></label><label class="f">目標の時間<input id="q-goal" type="time" value="${q.goal}"></label>`+foot("次へ",true);
+  if(s===4) return head+`<h1 style="margin-bottom:18px">どのくらいの強さで進めますか？</h1>`+LEVEL.map((f,i)=>opt("level",f[0],q.level===f[0],["walk","run","gym"][i],f[1],f[2])).join("")+foot("タスクを見る",true);
+  if(s===5) return head+`<h1>この${q.sel.length}個で始めます</h1><p class="mute" style="margin:8px 0 18px">合わないものは外して、入れたいものを選んでください。量や曜日はあとから変えられます。</p>`+[...q.habits].sort((a,b)=>q.first.includes(b.id)-q.first.includes(a.id)).map(h=>opt("sel",h.id,q.sel.includes(h.id),h.i,h.n,(h.k==="none"?"":(val(h,0)===val(h,9)?val(h,0):val(h,0).replace(/まで?に$|以内$/,"")+"から"+val(h,9).replace(/まで?に$|以内$/,"")+"へ")+"、")+"週"+h.days.length+"回")).join("")+foot("プランをつくる",q.sel.length>0);
+  return result(q);
+}
+const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
+function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},best:0,past:S?.past||[]};}
+function result(q){
+  const keep=S;S=planPreview(q);
+  const st=areaStats(),b=BLOCK.find(x=>x[0]===q.block),L=LEVEL.find(x=>x[0]===q.level),h=S.habits.find(x=>x.id===UI.hab)||S.habits[0];
+  const html=`<div class="row" style="margin-bottom:12px"><button class="iconb" data-act="back" aria-label="タスク選びへ戻る">${ic("back")}</button><p class="sys">[SYSTEM] 診断完了</p></div>
+  <section class="hud"><div class="row" style="gap:16px"><div style="flex:0 0 42%">${emblem(0)}</div><div><h1 style="font-size:23px;overflow-wrap:anywhere">${esc(S.name)}</h1><p class="mute">ブロンズから開始</p></div></div>
+  <div class="row sp" style="margin-top:14px"><div><span class="mute">1日目</span><br><b>${jd(S.start)}</b></div><div style="flex:1;height:3px;background:linear-gradient(90deg,#4d2817,var(--org))"></div><div><span class="mute">66日目</span><br><b class="or">${jd(addD(S.start,65))}</b></div></div></section>
+  <h2>回答から決めたこと</h2><div class="hud" style="--c:var(--line)"><ul class="why"><li>${esc(q.focus.map(a=>FOCUS.find(f=>f[0]===a)[1]).join("と"))}のタスクを優先しました</li><li>${esc(b[1])}：${esc(b[2])}</li><li>${esc(L[1])}：${esc(L[2])}</li></ul></div>
+  <h2>第1週の予定</h2><section class="hud">${seg("seg",[["day","1日目"],["week","1週間"]],UI.seg)}${UI.seg==="day"?(live(0).map(t=>`<div class="row" style="padding:9px 0"><span class="or">${ic(t.i)}</span><b style="flex:1">${esc(t.n)}</b><span class="mute">${esc(t.v)}</span></div>`).join("")||`<p class="mute">1日目のタスクはありません。</p>`):weekList(0,false)}</section>
+  <h2>66日間での量の変化</h2>${habPick(h)}<section class="hud"><h3>${esc(h.n)}</h3>${chart(h,0)}</section>
+  <h2>伸びる分野</h2><section class="hud">${radar(st)}<p class="mute">点線は、すべて達成したときの到達点です。タスクが多い分野ほど大きくなります。</p></section>
+  <h2>いつから始めますか</h2>${seg("from",[["0","今日から"],["1","明日から"]],String(q.from))}${foot("66日を開始する",true,"start")}`;
+  S=keep;return html;
+}
+const seg=(act,o,v)=>`<div class="seg">${o.map(([k,t])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${k===v}">${t}</button>`).join("")}</div>`;
+const habPick=h=>`<div class="pick">${S.habits.map(x=>`<button data-act="hab" data-v="${esc(x.id)}" aria-pressed="${x===h}" aria-label="${esc(x.n)}">${ic(x.i)}</button>`).join("")}</div>`;
+const weekOrder=()=>[...Array(7)].map((_,i)=>(wday(S.start)+i)%7);
+const weekList=(w,edit)=>S.habits.map(h=>{const b=`<span class="row"><span class="or">${ic(h.i)}</span><b style="flex:1">${esc(h.n)}</b><span class="mute">${esc(val(h,w))}</span></span><span class="days">${weekOrder().map(d=>`<span class="${h.days.includes(d)?"on":""}">${WD[d]}</span>`).join("")}</span>`;return edit?`<button class="hab" data-act="edit" data-v="${esc(h.id)}">${b}</button>`:`<div class="hab">${b}</div>`;}).join("");
+/* ───────── 画面 ───────── */
+const top=t=>`<div class="row sp" style="margin-bottom:8px"><h1 style="font-size:24px">${t}</h1><button class="iconb" data-act="settings" aria-label="設定">${ic("gear")}</button></div>`;
+function home(){
+  const c=rawDay();
+  if(c<0) return top("明日はじまります")+`<div class="ring">${ring()}<div class="mid">${emblem(0)}<span>${jd(S.start)}から</span></div></div><h2>1日目のタスク</h2>${live(0).map(t=>`<div class="row" style="padding:10px 0"><span class="or">${ic(t.i)}</span><b style="flex:1">${esc(t.n)}</b><span class="mute">${esc(t.v)}</span></div>`).join("")}<div class="acts"><button class="btn" data-act="early">今日から始める</button></div>`;
+  const end=c>=DAYS,d=UI.d??cur(),p=points(),r=rankOf(p),nx=RANKS[r+1],w=Math.floor(d/7),T=tasks(d),dn=T.filter(t=>isDone(d,t.id)).length;
+  const wk=[...Array(7)].map((_,i)=>w*7+i).filter(x=>x<DAYS);
+  return top(end?"66日が終わりました":esc(S.name))+`<div class="ring" id="ring">${ring()}<div class="mid">${emblem(r)}<span class="n">${end?"66":c+1}<span style="font-size:16px"> / 66日</span></span><span class="mute">${end?fullDays()+"日を達成":"残り"+(DAYS-c-1)+"日"}</span></div></div>
+  <div style="margin-top:14px"><div class="row sp"><b>${RANKS[r][0]}</b><span class="mute">${nx?`${nx[0]}まで ${(nx[1]-p).toLocaleString()} pt`:"最高ランク"}</span></div><div class="meter"><i style="width:${nx?(p-RANKS[r][1])/(nx[1]-RANKS[r][1])*100:100}%"></i></div></div>
+  ${end?`<div class="hud" style="margin-top:18px"><h3>${RANKS[r][0]}で完走しました</h3><p style="margin:6px 0 14px">${DAYS}日のうち${fullDays()}日を完全達成、合計${p.toLocaleString()} ptです。</p><button class="cta" data-act="again">次の66日をつくる</button></div>`:""}
+  <div class="week">${wk.map(x=>{const s=addD(S.start,x);return `<button data-act="day" data-v="${x}" class="${cls(x)}" aria-pressed="${x===d}" ${x>c?"disabled":""} aria-label="${jd(s)}">${WD[wday(s)]}<b>${+s.slice(8)}</b></button>`;}).join("")}</div>
+  <h2>${d===c?"今日":jd(addD(S.start,d))}のタスク <small>${dn} / ${T.length}</small></h2>
+  ${T.map(t=>{const on=isDone(d,t.id),m=/^(\d+)分$/.exec(t.v),go=d===c&&!on&&(t.i==="breath"?["breath","始める"]:t.i==="pen"?["pen","書く"]:m?["timer","計る"]:null);
+   return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button>${go?`<button class="go" data-act="go" data-v="${go[0]}" data-id="${esc(t.id)}" data-m="${m?m[1]:parseInt(t.v)||4}">${go[1]}</button>`:""}</div>`;}).join("")||`<p class="hud">この日のタスクはありません。ゆっくり休む日です。</p>`}
+  ${T.length?`<p class="mute">1日すべて達成で100 pt。1つでもできた分だけポイントになります。</p>`:""}`;
+}
+function plan(){
+  const now=Math.floor(cur()/7),w=UI.wk??now,h=S.habits.find(x=>x.id===UI.hab)||S.habits[0],a=addD(S.start,w*7),b=addD(S.start,Math.min(65,w*7+6));
+  return top("プラン")+`<div class="row sp" style="margin:10px 0"><button class="btn" data-act="wk" data-v="${w-1}" ${w?"":"disabled style='opacity:.35'"}>前の週</button><div style="text-align:center"><b>第${w+1}週${w===now?"（今週）":""}</b><br><span class="mute">${jd(a)}〜${jd(b)}</span></div><button class="btn" data-act="wk" data-v="${w+1}" ${w<9?"":"disabled style='opacity:.35'"}>次の週</button></div>
+  <section class="hud">${S.habits.length?weekList(w,true):`<p>習慣がありません。下のボタンから追加してください。</p>`}</section><div class="acts"><button class="btn" data-act="add">習慣を追加する</button></div><p class="mute" style="margin-top:10px">習慣を押すと、量・曜日を変えられます。過ぎた日の記録は変わりません。</p>
+  ${h?`<h2>量の変化</h2>${habPick(h)}<section class="hud"><h3>${esc(h.n)}</h3>${chart(h,now)}</section>`:""}`;
+}
+function record(){
+  const p=points(),r=rankOf(p),s=streak(),c=rawDay(),st=areaStats();
+  const notes=Object.keys(S.note).sort().reverse();
+  return top("記録")+`<section class="hud" style="text-align:center"><div style="max-width:240px;margin:auto">${emblem(r)}</div><h1>${RANKS[r][0]}</h1><p class="mute"><span class="n or" style="font-size:20px">${p.toLocaleString()}</span> / 6,600 pt</p></section>
+  <div class="stats" style="margin-top:12px"><div><span class="n">${s.now}</span>連続達成</div><div><span class="n">${s.best}</span>最長の連続</div><div><span class="n">${fullDays()}</span>完全達成の日</div></div>
+  <h2>66日の記録</h2><div class="cal">${[...Array(DAYS)].map((_,d)=>`<button data-act="cal" data-v="${d}" class="${d<=c?cls(d):""} ${d===c?"t":""}" ${d>c?"disabled":""} aria-label="${d+1}日目 ${d<=c?Math.round(ratio(d)*100)+"%":"これから"}">${d+1}</button>`).join("")}</div><p class="mute" style="margin-top:8px">明るいほど達成した日です。押すと、その日のタスクを直せます。</p>
+  <h2>分野ごとの積み上げ</h2><section class="hud">${radar(st)}<div class="stats">${st.map(x=>`<div><span class="n">${x.done}</span>${AREA[x.a]}</div>`).join("")}</div><p class="mute" style="margin-top:10px">点線は、計画をすべて達成したときの到達点。数字は達成した回数です。</p></section>
+  <h2>ランク</h2><div class="ranks">${RANKS.map((x,i)=>`<div class="${i>r?"no":""}">${emblem(i)}<b>${x[0]}</b><br>${x[1].toLocaleString()} pt</div>`).join("")}</div>
+  ${notes.length?`<h2>日記</h2>${notes.slice(0,30).map(k=>`<div style="padding:12px 0;border-top:1px solid #4a2515"><b>${jd(k)}</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.note[k])}</p></div>`).join("")}`:""}
+  ${S.past.length?`<h2>これまでの66日</h2>${S.past.map(x=>`<p>${jd(x.start)}開始：${RANKS[rankOf(x.pt)][0]}、${x.pt.toLocaleString()} pt、完全達成${x.full}日</p>`).join("")}`:""}`;
+}
+function tools(){
+  const o=[["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
+  return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。</p>`;
+}
+const VIEW={home,plan,record,tools};
+function render(){
+  const a=document.activeElement,key=a?.dataset?.act&&[a.dataset.act,a.dataset.v],on=S?.start&&!UI.draft;
+  app.innerHTML=on?VIEW[UI.v]():onboard();
+  const nav=$("#nav");nav.hidden=!on;
+  if(on)nav.firstElementChild.innerHTML=[["home","今日","home"],["plan","プラン","plan"],["record","記録","rec"],["tools","道具","tool"]].map(x=>`<button data-act="tab" data-v="${x[0]}" ${UI.v===x[0]?'aria-current="page"':""}>${ic(x[2])}${x[1]}</button>`).join("");
+  if(key)[...document.querySelectorAll(`[data-act="${key[0]}"]`)].find(e=>e.dataset.v===key[1])?.focus({preventScroll:true});
+}
+const go=()=>{render();scrollTo(0,0);};
+/* ───────── 小窓 ───────── */
+let stopTool=null;
+function open(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
+function close(){if(dlg.open)dlg.close();}
+dlg.addEventListener("close",()=>{stopTool?.();stopTool=null;dlg.innerHTML="";});
+dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlg.querySelector("input,textarea"))close();});
+const x=`<button class="btn" data-act="close">閉じる</button>`;
+function setDone(id,d,on){
+  const l=S.log[d]=S.log[d]||{done:{}},was=ratio(d);if(on)l.done[id]=1;else delete l.done[id];
+  const r=rankOf(points()),up=r>S.best;S.best=Math.max(S.best,r);save();
+  if(UI.v!=="home"||UI.draft)return render();
+  render();
+  if(on){[...document.querySelectorAll(".task")].find(t=>t.dataset.t===id)?.classList.add("pop");
+    if(up){open(`<div style="text-align:center"><p class="sys">[SYSTEM] ランクアップ</p>${emblem(r)}<h1>${RANKS[r][0]}</h1><p style="margin-top:8px">合計 ${points().toLocaleString()} pt に到達しました。</p></div><div class="acts"><button class="cta" data-act="close">続ける</button></div>`);}
+    else if(was<1&&ratio(d)===1){$("#ring")?.classList.add("flash");toast(`${d+1}日目を達成。+100 pt`);}
+  }
+}
+function timer(min,id){
+  let left=min*60,endAt=0,iv=null,lock=null;const d=id!=null?cur():null;
+  open(`<h1 style="font-size:22px">${id!=null?esc(tasks(d).find(t=>t.id===id)?.n):"集中タイマー"}</h1><div class="clock n" id="clk" role="timer"></div>${id!=null?"":seg("tmin",[["5","5分"],["15","15分"],["25","25分"],["45","45分"]],String(min))}<div class="acts"><button class="cta" id="tgo">開始</button>${x}</div>`);
+  const show=()=>$("#clk")&&($("#clk").textContent=p2(Math.floor(left/60))+":"+p2(left%60)),b=$("#tgo");
+  const halt=()=>{clearInterval(iv);iv=null;lock?.release?.().catch(()=>{});lock=null;};
+  b.onclick=()=>{
+    if(left<=0)return close();
+    if(iv){halt();b.textContent="再開";return;}
+    endAt=Date.now()+left*1000;b.textContent="一時停止";
+    navigator.wakeLock?.request("screen").then(l=>{if(iv)lock=l;else l.release();}).catch(()=>{});
+    iv=setInterval(()=>{left=Math.max(0,Math.ceil((endAt-Date.now())/1000));show();if(!left){halt();try{navigator.vibrate?.([200,100,200]);}catch(e){}b.textContent="完了";if(id!=null){close();setDone(id,d,true);toast("時間になりました。達成にしました");}else toast("時間になりました");}},250);
+  };
+  show();stopTool=halt;
+}
+function breath(n,id){
+  const d=id!=null?cur():null;let to;
+  open(`<h1 style="font-size:22px">深呼吸 ${n}回</h1><div class="orb" id="orb"><b id="bt">準備</b><span class="n" id="bn"></span></div><p class="mute" style="text-align:center">苦しくなったら、すぐにやめて普通の呼吸に戻してください。</p><div class="acts"><button class="cta" id="bgo">開始</button>${x}</div>`);
+  const P=[["吸う",4,1],["止める",4,1],["吐く",6,.5]];let k=0,ph=0,s=0;
+  const step=()=>{const o=$("#orb");if(!o)return;
+    if(k>=n){$("#bt").textContent="おつかれさま";$("#bn").textContent="";if(id!=null){close();setDone(id,d,true);toast("深呼吸を達成にしました");}else{$("#bgo").hidden=false;$("#bgo").textContent="もう一度";}return;}
+    const[t,len,z]=P[ph];if(!s){s=len;o.style.setProperty("--d",len+"s");o.style.setProperty("--s",z);$("#bt").textContent=t;}
+    $("#bn").textContent=s;s--;if(!s){ph++;if(ph>2){ph=0;k++;}}to=setTimeout(step,1000);};
+  $("#bgo").onclick=()=>{k=ph=s=0;$("#bgo").hidden=true;step();};stopTool=()=>clearTimeout(to);
+}
+function diary(id){
+  const k=today(),d=id!=null?cur():null;
+  open(`<h1 style="font-size:22px">${jd(k)}の日記</h1><label class="f">今日できたこと、気づいたこと<textarea id="note" maxlength="4000">${esc(S.note[k])}</textarea></label><div class="acts"><button class="cta" id="nsave">保存する</button>${x}</div>`);
+  $("#nsave").onclick=()=>{const v=$("#note").value.trim();if(v)S.note[k]=v;else delete S.note[k];close();if(v&&id!=null)setDone(id,d,true);else{save();render();}toast(v?"保存しました":"日記を空にしました");};
+}
+function editor(id){
+  const old=S.habits.find(h=>h.id===id),h=old?{...old,days:[...old.days]}:{id:"c"+Date.now(),n:"",i:"star",a:"aim",k:"none",u:"分",s:10,e:30,t:5,days:[0,1,2,3,4,5,6]};
+  const tv=m=>{m=((m%1440)+1440)%1440;return p2(Math.floor(m/60))+":"+p2(m%60);};
+  const draw=()=>{open(`<h1 style="font-size:22px">${old?"習慣を変える":"習慣を追加する"}</h1><label class="f">名前<input id="e-n" maxlength="40" value="${esc(h.n)}" placeholder="例：英単語を覚える"></label>
+  <label class="f">記録のしかた<select id="e-k">${[["none","できたかどうかだけ"],["num","量を決める"],["time","時刻を決める"]].map(o=>`<option value="${o[0]}" ${h.k===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
+  ${h.k==="num"?`<div class="two"><label class="f">第1週の量<input id="e-s" inputmode="decimal" value="${h.s}"></label><label class="f">第10週の量<input id="e-e" inputmode="decimal" value="${h.e}"></label></div><label class="f">単位<input id="e-u" maxlength="10" value="${esc(h.u)}" placeholder="分・回・ページなど"></label>`:h.k==="time"?`<div class="two"><label class="f">第1週の時刻<input id="e-s" type="time" value="${tv(h.s)}"></label><label class="f">第10週の時刻<input id="e-e" type="time" value="${tv(h.e)}"></label></div>`:""}
+  <label class="f">分野<select id="e-a">${AREAS.map(o=>`<option value="${o[0]}" ${h.a===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
+  <p class="mute">曜日</p><div class="days" id="e-d">${[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${h.days.includes(d)?"on":""}" aria-pressed="${h.days.includes(d)}">${WD[d]}</button>`).join("")}</div>
+  <p id="e-x" role="alert" class="or" style="margin-top:10px"></p><div class="acts"><button class="cta" id="e-ok">${old?"変更を保存する":"追加する"}</button>${old?`<button class="btn danger" id="e-del">この習慣をやめる</button>`:""}${x}</div>`);
+  const pull=()=>{h.n=$("#e-n").value.trim();h.a=$("#e-a").value;if(h.k==="num"){h.s=parseFloat($("#e-s").value);h.e=parseFloat($("#e-e").value);h.u=$("#e-u").value.trim();}if(h.k==="time"){h.s=toMin($("#e-s").value||"07:00");h.e=toMin($("#e-e").value||"07:00");h.u="までに";}};
+  $("#e-k").onchange=e=>{pull();const k=e.target.value;if(k==="num"&&h.k!=="num"){h.s=10;h.e=30;h.u="分";h.t=5;}if(k==="time"&&h.k!=="time"){h.s=450;h.e=390;}h.k=k;draw();};
+  $("#e-d").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=+b.dataset.d,i=h.days.indexOf(d);i<0?h.days.push(d):h.days.splice(i,1);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",i<0);};
+  $("#e-ok").onclick=()=>{pull();const er=!h.n?"名前を入れてください":!h.days.length?"曜日を1つ以上選んでください":h.k==="num"&&!(h.s>=0&&h.e>=0)?"量は0以上の数字で入れてください":"";if(er){$("#e-x").textContent=er;return;}
+    if(h.k==="num"){const f=v=>Math.abs(v*4%1)<1e-9;const g=Math.abs(h.e-h.s);if(!old||old.k!=="num"||old.s!==h.s||old.e!==h.e)h.t=!f(h.s)||!f(h.e)?.1:h.s%1||h.e%1?.25:g>=3000?500:g>=500?100:g>=100?10:g>=20&&h.s%5===0&&h.e%5===0?5:1;}
+    freeze();if(old)S.habits=S.habits.map(z=>z.id===id?h:z);else S.habits.push(h);save();close();render();toast(old?"変更を保存しました":"追加しました");};
+  if(old)$("#e-del").onclick=()=>ask(`「${h.n}」をやめますか？`,"これからの予定から消えます。過ぎた日の記録は残ります。","やめる",()=>{freeze();S.habits=S.habits.filter(z=>z.id!==id);save();render();toast("予定から外しました");});};
+  draw();
+}
+function ask(t,s,ok,f){open(`<h1 style="font-size:22px">${esc(t)}</h1><p style="margin-top:8px">${esc(s)}</p><div class="acts"><button class="btn danger" id="yes">${ok}</button><button class="btn" data-act="close">キャンセル</button></div>`);$("#yes").onclick=()=>{close();f();};}
+function settings(){
+  open(`<h1 style="font-size:22px">設定</h1><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
+  <h2>記録の書き出しと取り込み</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末のブラウザーに保存されています。機種変更の前に書き出してください。"}</p><div class="acts"><button class="btn" id="s-out">記録をコピーする</button></div><label class="f">コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
+  <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
+  $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
+  $("#s-out").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast("コピーしました。メモなどに貼って保管してください");}catch(e){const a=$("#s-in");a.value=t;a.focus();a.select();toast("下の欄の文字をコピーしてください");}};
+  $("#s-imp").onclick=()=>{let o=null;try{o=clean(JSON.parse($("#s-in").value));}catch(e){}if(!o?.start)return toast("記録として読み取れませんでした。書き出した文字をすべて貼り付けてください");ask("記録を置きかえますか？","今の記録は消え、貼り付けた記録になります。","置きかえる",()=>{S=o;freeze();save();go();toast("記録を取り込みました");});};
+  $("#s-new").onclick=()=>ask("診断からやり直しますか？","新しいプランを開始するまで、今の記録は残ります。開始すると今回の成績だけが残ります。","やり直す",()=>{UI.draft=newDraft();UI.step=1;go();});
+}
+/* ───────── 操作 ───────── */
+function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q-name").value;if($("#q-now")){q.now=$("#q-now").value||q.now;q.goal=$("#q-goal").value||q.goal;}}
+const ACT={
+  next(){keepInputs();const q=UI.draft;if(UI.step===4){build(q);q.first=[...q.sel];}UI.step++;
+    if(UI.step===6){app.innerHTML=`<div class="scan">${emblem(0)}<p class="sys">[SYSTEM] プランを作成しています</p></div>`;scrollTo(0,0);setTimeout(go,matchMedia("(prefers-reduced-motion:reduce)").matches?0:1800);return;}go();},
+  back(){keepInputs();if(UI.step===1&&S?.start){UI.draft=null;UI.step=0;UI.v="home";return go();}UI.step--;go();},
+  focus(v){const f=UI.draft.focus,i=f.indexOf(v);if(i>=0)f.splice(i,1);else{if(f.length>1)f.shift();f.push(v);}render();},
+  block(v){UI.draft.block=v;render();},level(v){UI.draft.level=v;render();},
+  sel(v){const f=UI.draft.sel,i=f.indexOf(v);i>=0?f.splice(i,1):f.push(v);render();},
+  seg(v){UI.seg=v;render();},from(v){UI.draft.from=+v;render();},
+  start(){const o=planPreview(UI.draft);if(S?.start&&points()>0)o.past=[{start:S.start,pt:points(),full:fullDays()},...S.past];if(S?.note)o.note=S.note;S=o;Object.assign(UI,{draft:null,step:0,v:"home",d:null,wk:null,hab:null});save();go();},
+  early(){S.start=today();save();render();},again(){UI.draft=newDraft();UI.step=1;go();},
+  tab(v){Object.assign(UI,{v,d:null,wk:null});go();},settings,close,
+  day(v){UI.d=+v===rawDay()?null:+v;render();},cal(v){UI.v="home";UI.d=+v===rawDay()?null:+v;go();document.querySelector(".week").scrollIntoView();},
+  tick(v){const d=UI.d??cur();setDone(v,d,!isDone(d,v));},
+  wk(v){UI.wk=+v;render();},hab(v){UI.hab=v;const s=document.querySelector(".pick")?.scrollLeft;render();if(s)document.querySelector(".pick").scrollLeft=s;},
+  edit:editor,add:()=>editor(null),tmin(v){stopTool?.();timer(+v);},
+  go(v,b){const id=b.dataset.id,m=+b.dataset.m;v==="timer"?timer(m,id):v==="breath"?breath(m,id):diary(id);}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)ACT[b.dataset.act](b.dataset.v,b);});
+document.addEventListener("input",keepInputs);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q-name"&&!e.isComposing)ACT.next();});
+let seen=today();
+const dayCheck=()=>{if(S?.start&&seen!==today()){seen=today();freeze();UI.d=null;if(!typing()&&!dlg.open)render();}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck();});setInterval(dayCheck,30000);
+/* ───────── 起動 ───────── */
+(async()=>{
+  const hot=window.claude?.hot;
+  try{hot?.snapshot(()=>{keepInputs();return {ui:UI};});}catch(e){}
+  const back=d=>{if(d?.ui?.v&&VIEW[d.ui.v])Object.assign(UI,d.ui);};
+  try{back(hot?.data);}catch(e){}
+  S=local();freeze();
+  if(S?.start)render();
+  const c=connect().catch(()=>{});
+  if(!S?.start){await Promise.race([c,new Promise(r=>setTimeout(r,window.claude?.use?10000:0))]);if(!$("#nav").hidden)return;render();}
+})();
+try{if(!window.claude&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
+}
+</script>
+</body>
+</html>
