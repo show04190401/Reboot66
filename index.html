@@ -122,9 +122,9 @@ details{margin-top:12px}summary{min-height:44px;padding:9px 0;cursor:pointer;col
 .em{width:100%;height:auto}
 /* 診断 */
 .opt{display:grid;grid-template-columns:26px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;padding:13px 16px;min-height:62px;background:var(--panel);border:1px solid var(--line);margin-bottom:9px;color:var(--cream)}
-.opt>.ic{color:var(--org)}.opt>.ic:last-child{width:20px;opacity:0}
+.opt>.ic{color:var(--org)}.opt>.ic:last-of-type{width:20px;opacity:0}
 .opt small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
-.opt[aria-pressed=true]{background:#5b240b;border-color:var(--org)}.opt[aria-pressed=true]>.ic:last-child{opacity:1}
+.opt[aria-pressed=true]{background:#5b240b;border-color:var(--org)}.opt[aria-pressed=true]>.ic:last-of-type{opacity:1}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;flex:1}.prog i{height:5px;background:#4d2817}.prog .on{background:var(--org)}
 .foot{position:fixed;z-index:4;inset:auto 0 0;padding:26px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 32%)}
 .foot>div{max-width:528px;margin:auto}
@@ -149,6 +149,7 @@ textarea{min-height:130px;resize:vertical}
 .pf{display:grid;grid-template-columns:46% minmax(0,1fr);gap:14px;align-items:center;overflow:hidden}.pf .ring{width:100%;aspect-ratio:1;margin:0}.pf .hero{inset:0}.pf h1{font-size:22px;overflow-wrap:anywhere}
 .ans{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:13px 14px;background:var(--panel);border:1px solid #3f2012;margin-bottom:8px}.ans .ic{color:var(--org)}.ans small{display:block;color:var(--mute);font-size:13px}.ans p{color:var(--mute);font-size:14px}
 .vow{display:block;width:100%;margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);min-height:44px}.vow .meter{display:block;margin:8px 0 2px}
+input.hp{-webkit-appearance:auto;appearance:auto;position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;z-index:2;cursor:pointer;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}button:disabled>.hp{display:none}.hpr{position:relative}
 .why li{margin:8px 0}.why{padding-left:20px;margin:0}
 .seg.q4{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .sc{display:grid;grid-template-columns:36px repeat(5,1fr) 36px;gap:5px;align-items:center;font-size:13px;color:var(--mute);margin:6px 0 16px}.sc span:last-child{text-align:right}
@@ -437,7 +438,7 @@ function remote(snap){
   else if(S&&(!r||S.at>r.at)){dirty=true;push();}
   return true;
 }
-const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
+const typing=()=>!document.activeElement?.classList.contains("hp")&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"");
 async function connect(){
   if(!window.claude?.use) return;
   const db=await window.claude.use("db"); if(!db) return;
@@ -712,11 +713,12 @@ let stopTool=null;
 function open(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
 function close(){if(dlg.open)dlg.close();}
 dlg.addEventListener("close",()=>{stopTool?.();stopTool=null;dlg.innerHTML="";});
-dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlg.querySelector("input,textarea"))close();});
+dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlg.querySelector("input:not(.hp),textarea"))close();});
 const x=`<button class="btn" data-act="close">閉じる</button>`;
 function setDone(id,d,on){
   const l=S.log[d]=S.log[d]||{done:{}},was=ratio(d);if(on)l.done[id]=1;else delete l.done[id];
   const r=rankOf(points()),up=r>S.best;S.best=Math.max(S.best,r);save();
+  if(on)buzz(up?[40,60,40,60,120]:was<1&&ratio(d)===1?[30,60,60]:20);
   if(UI.v!=="home"||UI.draft)return render();
   render();
   if(on){[...document.querySelectorAll(".task")].find(t=>t.dataset.t===id)?.classList.add("pop");
@@ -735,7 +737,7 @@ function timer(min,id){
     if(iv){halt();b.textContent="再開";return;}
     endAt=Date.now()+left*1000;b.textContent="一時停止";
     navigator.wakeLock?.request("screen").then(l=>{if(iv)lock=l;else l.release();}).catch(()=>{});
-    iv=setInterval(()=>{left=Math.max(0,Math.ceil((endAt-Date.now())/1000));show();if(!left){halt();try{navigator.vibrate?.([200,100,200]);}catch(e){}b.textContent="完了";if(id!=null){close();setDone(id,d,true);toast("時間になりました。達成にしました");}else toast("時間になりました");}},250);
+    iv=setInterval(()=>{left=Math.max(0,Math.ceil((endAt-Date.now())/1000));show();if(!left){halt();buzz([200,100,200]);b.textContent="完了";if(id!=null){close();setDone(id,d,true);toast("時間になりました。達成にしました");}else toast("時間になりました");}},250);
   };
   show();stopTool=halt;
 }
@@ -818,6 +820,7 @@ function settings(){
   open(`<h1 style="font-size:22px">設定</h1><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
   <h2>記録を守る</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末の中だけにあります。アプリごと消えた場合に戻せるのは、書き出したファイルだけです。"}</p><p class="mute" style="margin-top:6px">最後の書き出し：${S.exp?jd(iso(new Date(S.exp))):"まだありません"}${window.claude?"":`<br>消されにくくする設定：${safe?"有効":"iPhoneやブラウザーに認められていません"}`}</p><div class="acts"><button class="btn" id="s-out">記録を書き出す</button><button class="btn" id="s-bk">控えから戻す（直近7日分）</button></div>
   <h2>書き出した記録を取り込む</h2><label class="f">ファイルを選ぶ<input type="file" id="s-file" accept=".txt,.json,text/plain,application/json"></label><label class="f">または、コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
+  ${canFeel?`<h2>触感</h2>${opt("feel","1",feel,"wave","押したときに触感を出す",sw?"出ないときは、iPhoneの設定の「サウンドと触覚」で「システムの触覚」をオンにしてください":"")}`:""}
   <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
   $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
   $("#s-out").onclick=exportAsk;$("#s-bk").onclick=restore;
@@ -825,6 +828,24 @@ function settings(){
   $("#s-imp").onclick=()=>{let o=null;try{o=clean(JSON.parse($("#s-in").value));}catch(e){}if(!o?.start)return toast("記録として読み取れませんでした。書き出した文字をすべて貼り付けてください");ask("記録を置きかえますか？","今の記録は控えに残し、取り込んだ記録に切り替えます。","置きかえる",()=>{backup("取り込む前");S=o;freeze();save();go();toast("記録を取り込みました");});};
   $("#s-new").onclick=()=>ask("診断からやり直しますか？","新しいプランを開始するまで、今の記録は残ります。開始すると今回の成績だけが残ります。","やり直す",()=>{UI.draft=newDraft();UI.step=1;go();});
 }
+/* ───────── 触感 ─────────
+   Androidは振動の命令を使う。iPhoneは命令では鳴らないため、標準のスイッチを透明にしてボタンに重ね、
+   指で押したときの触感を借りる。押したことは、そのまま元のボタンに伝わる */
+let feel=true;try{feel=localStorage.getItem(KEY+"-feel")!=="0";}catch(e){}
+const sw=!navigator.vibrate&&navigator.maxTouchPoints>0&&"switch" in HTMLInputElement.prototype,canFeel=sw||(!!navigator.vibrate&&navigator.maxTouchPoints>0);
+const buzz=v=>{if(feel)try{navigator.vibrate?.(v);}catch(e){}};
+function feelOn(){
+  if(!feel)return document.querySelectorAll("input.hp").forEach(e=>e.remove());
+  for(const b of document.querySelectorAll("button:not([data-hold])")){
+    if([...b.children].some(e=>e.classList.contains("hp")))continue;
+    if(getComputedStyle(b).position==="static")b.classList.add("hpr");
+    const i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");i.className="hp";i.tabIndex=-1;i.setAttribute("aria-hidden","true");b.append(i);
+  }
+}
+// 先に画面を描き直すとスイッチが消えて触感が途切れるため、切り替えが終わってから元のボタンを押したことにする
+if(sw)document.addEventListener("click",e=>{if(!e.target.classList?.contains("hp"))return;const b=e.target.parentElement;e.stopPropagation();setTimeout(()=>{if(b.isConnected)b.click();},20);},true);
+if(sw){new MutationObserver(feelOn).observe(document.body,{childList:true,subtree:true});feelOn();}
+else document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled&&!b.matches("[data-hold],.chk"))buzz(8);},true);
 /* ───────── 連続の約束 ───────── */
 function vowBar(){
   const v=S.ans.vow;if(!v)return "";const k=streak(),ok=k.best>=v.n;
@@ -838,7 +859,7 @@ function vowEdit(){
   draw();onSign=()=>{S.ans.vow={n,at:today()};save();close();render();toast(n+"日連続を約束しました");};
 }
 let onSign=null,ht=null;
-const sign=()=>{const b=$("[data-hold]");if(!b)return;b.classList.remove("on");navigator.vibrate?.(30);if(dlg.open)return onSign?.();if(UI.draft){UI.draft.signed=true;render();}};
+const sign=()=>{const b=$("[data-hold]");if(!b)return;b.classList.remove("on");buzz(40);if(dlg.open)return onSign?.();if(UI.draft){UI.draft.signed=true;render();}};
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-hold]");if(!b)return;b.classList.add("on");clearTimeout(ht);ht=setTimeout(sign,1100);});
 for(const n of ["pointerup","pointercancel"])document.addEventListener(n,()=>{clearTimeout(ht);$("[data-hold].on")?.classList.remove("on");});
 document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-hold]"))e.preventDefault();});
@@ -880,6 +901,7 @@ function restore(){
 function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q-name").value;if($("#q-why"))q.why=$("#q-why").value;if($("#q-conf"))q.x.conf=+$("#q-conf").value;if($("#q-now")){q.bed=$("#q-bed").value||q.bed;q.now=$("#q-now").value||q.now;q.goal=$("#q-goal").value||q.goal;}}
 const advance=st=>setTimeout(()=>{if(UI.draft&&UI.step===st)ACT.next();},280); // 1つだけ選ぶ質問は、選ぶと次へ進む
 const ACT={
+  feel(v,b){feel=!feel;try{localStorage.setItem(KEY+"-feel",feel?"1":"0");}catch(e){}b.setAttribute("aria-pressed",feel);sw?feelOn():buzz(20);},
   next(){keepInputs();const q=UI.draft;if(steps(q)[UI.step]==="level"){build(q);q.first=[...q.sel];}UI.step++;
     if(steps(q)[UI.step]==="heard"){const n=steps(q).filter(k=>STEP[k]!=null).length;app.innerHTML=`<div class="scan"><div style="width:220px">${emblem(0)}</div><p class="sys">[SYSTEM] プランを作成しています</p><ul class="scl">${[n+"問の回答を読み取りました",q.sel.length+"個の習慣を選びました","10週間分の量と曜日を決めました","タイプを判定しました"].map((t,i)=>`<li style="animation-delay:${i*.45}s">${ic("check")}${t}</li>`).join("")}</ul></div>`;scrollTo(0,0);setTimeout(go,matchMedia("(prefers-reduced-motion:reduce)").matches?0:2600);return;}go();},
   qx(v){keepInputs();const[k,o]=v.split(":"),Q=QX[k],q=UI.draft,st=UI.step;
