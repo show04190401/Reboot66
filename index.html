@@ -58,7 +58,7 @@ nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
 .mid .n{font-size:30px;line-height:1.15}
 .hero{position:absolute;inset:9%;isolation:isolate}
 .hero svg,.hero img{position:absolute;inset:0;width:100%;height:100%}
-.hero .sym{position:absolute;inset:20%}.hero .sym svg{inset:0;width:100%;height:100%}[data-art=n] .task.art::before{display:none}
+.hero .sym{position:absolute;inset:20%}.hero .sym svg{inset:0;width:100%;height:100%}[data-art=n] .task.art::before{display:none}[data-art=f] .task.art::before{background-image:url(scenes-f.webp)}
 .hero svg{inset:-6%;width:112%;height:112%;overflow:visible}
 .hero img{clip-path:ellipse(50% 62% at 50% 38%);-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}
 .ring .low{align-content:end;padding-bottom:9%;text-shadow:0 0 8px #140702,0 0 16px #140702,0 2px 3px #140702}.low .mute{color:var(--cream)}
@@ -128,7 +128,8 @@ details{margin-top:12px}summary{min-height:44px;padding:9px 0;cursor:pointer;col
 .opt[aria-pressed=true]{background:#5b240b;border-color:var(--org)}.opt[aria-pressed=true]>.ic:last-of-type{opacity:1}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;flex:1}.prog i{height:5px;background:#4d2817}.prog .on{background:var(--org)}
 .foot{position:fixed;z-index:4;inset:auto 0 0;padding:26px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 32%)}
-.foot>div{max-width:528px;margin:auto}
+.foot>div{max-width:528px;margin:auto}.foot .two{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.foot .two .btn{text-align:center;background:#23100a}
+.dtop{position:sticky;z-index:3;top:-20px;margin:-20px -20px 8px;padding:8px 12px;background:#1d0c05;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}.dtop .btn{display:flex;align-items:center;gap:4px;width:auto;min-height:44px;padding:0 14px 0 6px;border:0;color:var(--hot)}
 label.f{display:block;margin:14px 0;font-size:14px;color:var(--mute)}
 input,select,textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;font-size:16px;color:var(--cream);background:var(--deep);border:1px solid var(--line);border-radius:0;-webkit-appearance:none;appearance:none}
 textarea{min-height:130px;resize:vertical}
@@ -345,7 +346,7 @@ const CHK=[["c","心の余裕","ない","ある"],["w","やり切る力","弱い
 const STG=[["目的","star"],["体","gym"],["心","mind"],["休息","moon"],["タイプ","ask"],["進め方","plan"]];
 const STEP={sex:0,age:0,life:0,focus:0,block:0,goal:1,fit:1,hurt:1,quit:2,will:2,mind:2,self:2,sleep:3,food:3,day:3,time:3,value:4,way:4,conf:5,level:5,pick:5};
 const QX={
- sex:{q:"性別は？",s:"アプリに出る人物の絵に使います。プランの内容は変わりません。女性の絵は準備中で、今はランクの紋章が出ます。",o:[["m","男性","star"],["f","女性","star"],["n","答えない","ask"]]},
+ sex:{q:"性別は？",s:"アプリに出る人物の絵に使います。プランの内容は変わりません。",o:[["m","男性","star"],["f","女性","star"],["n","答えない","ask"]]},
  age:{q:"年齢は？",s:"運動の量と、睡眠の目安に使います。回答は保存しません。",o:[["u18","18歳未満","star"],["a18","18〜29歳","star"],["a30","30代","star"],["a40","40代","star"],["a50","50代","star"],["a60","60歳以上","star"],["na","答えない","ask"]]},
  life:{q:"今の生活を、ひとことで言うと？",o:[["good","満足している。もっと伸ばしたい","star"],["ok","悪くないが、変えたいところがある","walk"],["flat","なんとなく毎日が過ぎている","loop"],["low","しんどい日が多い","tired"],["sos","どん底にいる。助けがほしい","thanks"]]},
  goal:{q:"体について、いちばん変えたいことは？",o:[["fat","体を引きしめたい","walk"],["mus","筋肉と力をつけたい","gym"],["sta","体力をつけたい","run"],["ene","疲れにくくなりたい","light"],["look","見た目を整えたい","star"]]},
@@ -498,8 +499,8 @@ function changes(){ // 最初の日の量と、最後に達成した日の量
   return S.habits.filter(h=>h.k!=="none").map(h=>{let a="",b="";for(let d=0;d<=cur();d++){const t=tasks(d).find(x=>x.id===h.id);if(!t)continue;a=a||t.v;if(isDone(d,h.id))b=t.v;}return {h,a,b};}).filter(x=>x.b&&x.a!==x.b);
 }
 /* ───────── 絵 ───────── */
-// 人物の絵。まだない種類と「答えない」は、人物のかわりにランクの紋章を出す
-const PIC={m:"hero.webp"},art=()=>UI.draft?.x.sex||S?.ans.art||"m",pic=()=>PIC[art()];
+// 人物の絵。「答えない」は、人物のかわりにランクの紋章を出す
+const PIC={m:"hero.webp",f:"hero-f.webp"},art=()=>UI.draft?.x.sex||S?.ans.art||"m",pic=()=>PIC[art()];
 function hero(r,cap=""){ // 人物。ランクが上がるほど後ろの炎が大きくなる
   const [nm,,hi,lo]=RANKS[r],n=9+r*2,R=92+r*7;let f="";
   for(let i=0;i<n;i++){const a=(-200+i*220/(n-1))*Math.PI/180,w=.17,h=R+(i%2?26:6)+r*3,q=(t,k)=>(Math.cos(t)*k).toFixed(1)+" "+(Math.sin(t)*k).toFixed(1);f+=`M${q(a-w,78)}Q${q(a-w*.7,h*.85)} ${q(a+.1,h)}Q${q(a+w*.2,h*.82)} ${q(a+w,78)}z`;}
@@ -607,7 +608,7 @@ function heard(q,bk){ // 回答をまとめて返し、最初の3つの行動を
   <h1 style="margin:22px 0 4px">ここから立て直しましょう</h1><h2 style="margin-top:18px">最初の3つ</h2>
   ${[["今夜",night?"phone":"check",night?"スマホを寝室の外で充電する":"明日使うものを出しておく",night?"寝る前の時間が空き、朝も起きやすくなります。":"始めるまでの手間を1つ減らします。"],["1日目","star",f.n+(f.v?"　"+f.v:""),"最初の1つだけで十分です。"],["今週","loop",i?i[1]:"毎日、同じ時刻にアプリを開く",i?"「"+i[0]+"」の合図で行います。":"決まった時刻が合図になります。"]].map(z=>`<div class="tick3"><b>${z[0]}</b>${ic(z[1])}<div><b>${esc(z[2])}</b><p>${esc(z[3])}</p></div></div>`).join("")}`+foot("次へ",true);
 }
-const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
+const foot=(t,ok,act="next")=>`<div class="foot"><div${UI.step?` class="two"`:""}>${UI.step?`<button class="btn" data-act="back">戻る</button>`:""}<button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
 function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr),type:typeOf(q),art:q.x.sex||"m",way:q.x.way,vow:q.signed?{n:q.vow,at:today()}:null,no:q.no},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],exp:S?.exp||0,snz:"",ext:0,best:0,past:S?.past||[]};}
 function result(q){
   const keep=S;S=planPreview(q);
@@ -824,11 +825,11 @@ function ifsEdit(a){
   $("#iok").onclick=()=>{const p=$("#i-a").value.trim(),q=$("#i-b").value.trim();if(!p||!q)return toast("場面と行動の両方を入れてください");S.ans.ifs[a]=[p,q];if($("#i-w"))S.ans.why=$("#i-w").value.trim();save();close();render();toast("保存しました");};
 }
 function settings(){
-  open(`<h1 style="font-size:22px">設定</h1><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
+  open(`<div class="dtop"><button class="btn" data-act="close">${ic("back")}戻る</button><h1 style="font-size:20px">設定</h1></div><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
   <h2>記録を守る</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末の中だけにあります。アプリごと消えた場合に戻せるのは、書き出したファイルだけです。"}</p><p class="mute" style="margin-top:6px">最後の書き出し：${S.exp?jd(iso(new Date(S.exp))):"まだありません"}${window.claude?"":`<br>消されにくくする設定：${safe?"有効":"iPhoneやブラウザーに認められていません"}`}</p><div class="acts"><button class="btn" id="s-out">記録を書き出す</button><button class="btn" id="s-bk">控えから戻す（直近7日分）</button></div>
   <h2>書き出した記録を取り込む</h2><label class="f">ファイルを選ぶ<input type="file" id="s-file" accept=".txt,.json,text/plain,application/json"></label><label class="f">または、コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
   ${canFeel?`<h2>触感</h2>${opt("feel","1",feel,"wave","押したときに触感を出す",sw?"出ないときは、iPhoneの設定の「サウンドと触覚」で「システムの触覚」をオンにしてください":"")}`:""}
-  <h2>人物の絵</h2>${seg("art",[["m","男性"],["f","女性"],["n","なし"]],S.ans.art,1)}${S.ans.art==="f"&&!PIC.f?`<p class="mute" style="margin-top:8px">女性の絵は準備中です。今はランクの紋章が出ます。</p>`:""}
+  <h2>人物の絵</h2>${seg("art",[["m","男性"],["f","女性"],["n","なし"]],S.ans.art).replace("<div ",`<div style="grid-template-columns:repeat(3,1fr)" `)}
   <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
   $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
   $("#s-out").onclick=exportAsk;$("#s-bk").onclick=restore;
