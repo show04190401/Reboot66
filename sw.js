@@ -1,5 +1,5 @@
-// リブート66：オフライン用（版 2）。index.html などを変えたら、版の番号を上げる
-const CACHE="reboot66-2", FONT="reboot66-font";
+// リブート66：オフライン用（版 3）。index.html などを変えたら、版の番号を上げる
+const CACHE="reboot66-3", FONT="reboot66-font";
 const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("reboot66-")&&k!==CACHE&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

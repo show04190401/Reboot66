@@ -96,6 +96,7 @@ nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{background:var(--panel);padding:12px 8px;text-align:center;font-size:13px;color:var(--mute)}
 .stats .n{display:block;font-size:24px;color:var(--cream);line-height:1.4}
+details{margin-top:12px}summary{min-height:44px;padding:9px 0;cursor:pointer;color:var(--hot);font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
 .cal button{aspect-ratio:1;font-size:13px;text-align:center;background:#311609;color:#a07c66}
 .cal .p{background:#7c360f;color:var(--cream)}.cal .f{background:var(--org);color:#230b00;font-weight:700}.cal .t{outline:2px solid var(--cream)}
@@ -157,7 +158,7 @@ dialog .em{max-width:250px;margin:auto}
 {
 "use strict";
 /* ───────── 定数 ───────── */
-const DAYS=66, WD="日月火水木金土", KEY="reboot66";
+const DAYS=66, MAXD=1100, WD="日月火水木金土", KEY="reboot66";
 const AREAS=[["body","体"],["will","精神力"],["mind","心の余裕"],["self","自制"],["rest","休息"],["food","栄養"],["tie","つながり"],["aim","目的"]];
 const AREA=Object.fromEntries(AREAS);
 const RANKS=[["ブロンズ",0,"#c47a45","#6e3a1b"],["シルバー",600,"#d5cfc8","#77706a"],["ゴールド",1400,"#ffc247","#96600f"],["プラチナ",2300,"#a9e2da","#3f7a76"],["ダイヤ",3300,"#8fc4ff","#2f5fa8"],["マスター",4400,"#cf9bff","#6a35a6"],["レジェンド",5500,"#ff7a3a","#b01f12"]];
@@ -325,13 +326,13 @@ function cleanHab(h){
 }
 function clean(o){ // 外から来た記録を、使える形だけにそろえる
   if(!o||typeof o!=="object") return null;
-  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],veil:!!o.veil,best:clamp(num(o.best,0)|0,0,6),past:[]};
-  for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<DAYS)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:String(p.n||""),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
+  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],veil:!!o.veil,ext:o.ext>=DAYS&&o.ext<MAXD?o.ext|0:0,best:clamp(num(o.best,0)|0,0,6),past:[]};
+  for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<MAXD)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:String(p.n||""),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
   for(const k in o.note||{})if(isDate(k)&&o.note[k])r.note[k]=String(o.note[k]).slice(0,4000);
   r.ans.focus=(Array.isArray(r.ans.focus)?r.ans.focus:[]).filter(a=>AREA[a]);r.ans.why=String(r.ans.why||"").slice(0,300);
   const tr={},plans={};for(const a in COURSE){const t=r.ans.tr?.[a];if(ASK[a][1].some(x=>x[0]===t))tr[a]=t;const f=r.ans.ifs?.[a];if(Array.isArray(f))plans[a]=[String(f[0]||"").slice(0,80),String(f[1]||"").slice(0,120)];}r.ans.tr=tr;r.ans.ifs=plans;
   for(const k in o.chk||{})if(isDate(k)&&o.chk[k]){const x={};for(const[c]of CHK){const v=o.chk[k][c];if(v>=1&&v<=5)x[c]=v|0;}r.chk[k]=x;}
-  for(const k in o.miss||{})if(/^(will|mind|self)-\d$/.test(k)){r.miss[k]={};for(const i of [0,1,2])if(o.miss[k]?.[i])r.miss[k][i]=1;}
+  for(const k in o.miss||{})if(/^(will|mind|self)-\d{1,3}$/.test(k)){r.miss[k]={};for(const i of [0,1,2])if(o.miss[k]?.[i])r.miss[k][i]=1;}
   r.urge=(Array.isArray(o.urge)?o.urge:[]).filter(u=>u&&num(u.at,0)).slice(-500).map(u=>({at:+u.at,tr:TRIG.some(t=>t[0]===u.tr)?u.tr:"bored",b:clamp(num(u.b,3)|0,1,5),a:clamp(num(u.a,3)|0,1,5),ok:u.ok?1:0,n:String(u.n||"").slice(0,200)}));
   r.past=(Array.isArray(o.past)?o.past:[]).filter(p=>p&&isDate(p.start)).map(p=>({start:p.start,pt:num(p.pt,0)|0,full:num(p.full,0)|0}));
   return r.start||r.at?r:null;
@@ -371,8 +372,12 @@ async function connect(){
 }
 /* ───────── 計算 ───────── */
 const rawDay=()=>Math.round((utc(today())-utc(S.start))/864e5);
-const cur=()=>clamp(rawDay(),0,DAYS-1);
+// ext：「このまま続ける」を始めた日（0なら66日で終わり）。66日目からその日までの間は休みとして扱う
+const span=()=>S.ext?clamp(rawDay()+1,DAYS,MAXD):DAYS;
+const gap=d=>S.ext&&d>=DAYS&&d<S.ext;
+const cur=()=>clamp(rawDay(),0,span()-1);
 function amount(h,w){
+  w=Math.min(w,9);
   if(h.k==="none") return null;
   let s=h.s,e=h.e;
   if(h.k==="time"){while(s-e>720)s-=1440;while(e-s>720)s+=1440;}
@@ -381,26 +386,26 @@ function amount(h,w){
   return +(Math.round(x/t)*t).toFixed(2);
 }
 const val=(h,w)=>h.k==="none"?"":h.k==="time"?hm(amount(h,w))+h.u:amount(h,w).toLocaleString("ja-JP")+h.u;
-const daysAt=(h,w)=>[...h.days,...h.more.slice(0,Math.round(h.more.length*w/9))];
-const live=d=>S.habits.filter(h=>daysAt(h,Math.floor(d/7)).includes(wday(addD(S.start,d)))).map(h=>({id:h.id,n:h.n,v:val(h,Math.floor(d/7)),i:h.i,a:h.a}));
+const daysAt=(h,w)=>[...h.days,...h.more.slice(0,Math.round(h.more.length*Math.min(w,9)/9))];
+const live=d=>gap(d)?[]:S.habits.filter(h=>daysAt(h,Math.floor(d/7)).includes(wday(addD(S.start,d)))).map(h=>({id:h.id,n:h.n,v:val(h,Math.floor(d/7)),i:h.i,a:h.a}));
 const tasks=d=>S.log[d]?.plan||live(d);
 const isDone=(d,id)=>!!S.log[d]?.done?.[id];
 const ratio=d=>{const t=tasks(d);return t.length?t.filter(x=>isDone(d,x.id)).length/t.length:0;};
 const cls=d=>{const r=ratio(d);return r===1?"f":r>0?"p":"";};
 function freeze(){ // 過ぎた日の内容を固定する（あとでプランを変えても記録が変わらない）
-  if(!S?.start) return; const n=clamp(rawDay(),0,DAYS);
+  if(!S?.start) return; const n=clamp(rawDay(),0,span());
   for(let d=0;d<n;d++) if(!S.log[d]?.plan) S.log[d]={done:S.log[d]?.done||{},plan:live(d)};
 }
-function points(){let p=0;for(let d=0;d<DAYS;d++)if(S.log[d])p+=ratio(d)*100;return Math.round(p);}
+function points(){let p=0;for(let d=0,n=span();d<n;d++)if(S.log[d])p+=ratio(d)*100;return Math.round(p);}
 const rankOf=p=>RANKS.findLastIndex?RANKS.findLastIndex(r=>p>=r[1]):RANKS.reduce((a,r,i)=>p>=r[1]?i:a,0);
 function streak(){
   let best=0,run=0,now=0;const c=cur();
-  for(let d=0;d<=c;d++){if(!tasks(d).length)continue;if(ratio(d)===1){run++;best=Math.max(best,run);}else if(d<c||rawDay()>=DAYS)run=0;now=run;}
+  for(let d=0;d<=c;d++){if(!tasks(d).length)continue;if(ratio(d)===1){run++;best=Math.max(best,run);}else if(d<c||rawDay()>=span())run=0;now=run;}
   return {now,best};
 }
 const fullDays=()=>{let n=0;for(let d=0;d<=cur();d++)if(tasks(d).length&&ratio(d)===1)n++;return n;};
 function areaStats(){ // 計画での到達点と、いままでに積み上げた分
-  return AREAS.map(([a])=>{let all=0,done=0;for(let d=0;d<DAYS;d++)for(const t of tasks(d))if(t.a===a){all++;if(isDone(d,t.id))done++;}
+  return AREAS.map(([a])=>{let all=0,done=0;for(let d=0,n=span();d<n;d++)for(const t of tasks(d))if(t.a===a){all++;if(isDone(d,t.id))done++;}
     const goal=all?35+65*Math.min(1,all/DAYS):15;return {a,all,done,goal,now:15+(goal-15)*(all?done/all:0)};});
 }
 /* ───────── 絵 ───────── */
@@ -412,10 +417,10 @@ function emblem(r){ // ランクが上がるほど羽と飾りが増える
   return `<svg class="em" viewBox="-120 -92 240 180" role="img" aria-label="${nm}の紋章"><defs><radialGradient id="g${r}"><stop stop-color="${hi}" stop-opacity=".5"/><stop offset="1" stop-color="${hi}" stop-opacity="0"/></radialGradient></defs><circle r="90" fill="url(#g${r})"/>${halo}<g transform="translate(6 2)">${w}</g><g transform="translate(-6 2) scale(-1 1)">${w}</g>${crown}<path d="M0 -46L30 -24L26 24L0 58L-26 24L-30 -24z" fill="${lo}"/><path d="M0 -46L30 -24L0 -12L-30 -24z" fill="${hi}"/><path d="M0 -12L30 -24L26 24L0 58z" fill="${hi}" opacity=".55"/><path d="M0 -14L13 4L0 30L-13 4z" fill="#fff4e2"/><path d="M0 -14L13 4L0 30z" fill="${hi}"/></svg>`;
 }
 function ring(){
-  let t="";const c=rawDay();
-  for(let d=0;d<DAYS;d++){const a=(d/DAYS*360-90)*Math.PI/180,k=S.log[d]||d===c?cls(d):"",o=d===c?198:k==="f"?194:188,x=Math.cos(a),y=Math.sin(a);
+  let t="";const c=rawDay(),lap=Math.floor(cur()/DAYS)*DAYS;
+  for(let i=0;i<DAYS;i++){const d=lap+i,a=(i/DAYS*360-90)*Math.PI/180,k=S.log[d]||d===c?cls(d):"",o=d===c?198:k==="f"?194:188,x=Math.cos(a),y=Math.sin(a);
     t+=`<line class="tick ${k} ${d===c&&k!=="f"?"t":""}" x1="${(x*168).toFixed(1)}" y1="${(y*168).toFixed(1)}" x2="${(x*o).toFixed(1)}" y2="${(y*o).toFixed(1)}"/>`;}
-  return `<svg viewBox="-204 -204 408 408" role="img" aria-label="66日のうち${fullDays()}日を達成">${t}</svg>`;
+  return `<svg viewBox="-204 -204 408 408" role="img" aria-label="${fullDays()}日を達成">${t}</svg>`;
 }
 function radar(st){
   const R=110,pt=(v,i)=>{const a=(i*360/st.length-90)*Math.PI/180;return (Math.cos(a)*R*v/100).toFixed(1)+","+(Math.sin(a)*R*v/100).toFixed(1);},poly=f=>st.map((s,i)=>pt(f(s),i)).join(" ");
@@ -480,7 +485,7 @@ function onboard(){
   return result(q);
 }
 const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
-function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr)},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],veil:!!S?.veil,best:0,past:S?.past||[]};}
+function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr)},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],veil:!!S?.veil,ext:0,best:0,past:S?.past||[]};}
 function result(q){
   const keep=S;S=planPreview(q);
   const st=areaStats(),b=BLOCK.find(x=>x[0]===q.block),L=LEVEL.find(x=>x[0]===q.level),h=S.habits.find(x=>x.id===UI.hab)||S.habits[0];
@@ -505,14 +510,14 @@ const top=t=>`<div class="row sp" style="margin-bottom:8px"><h1 style="font-size
 function home(){
   const c=rawDay();
   if(c<0) return top("明日はじまります")+`<div class="ring">${ring()}<div class="mid">${emblem(0)}<span>${jd(S.start)}から</span></div></div><h2>1日目のタスク</h2>${live(0).map(t=>`<div class="row" style="padding:10px 0"><span class="or">${ic(t.i)}</span><b style="flex:1">${esc(t.n)}</b><span class="mute">${esc(t.v)}</span></div>`).join("")}<div class="acts"><button class="btn" data-act="early">今日から始める</button></div>`;
-  const end=c>=DAYS,d=UI.d??cur(),p=points(),r=rankOf(p),nx=RANKS[r+1],w=Math.floor(d/7),T=tasks(d),dn=T.filter(t=>isDone(d,t.id)).length;
-  const wk=[...Array(7)].map((_,i)=>w*7+i).filter(x=>x<DAYS);
-  return top(end?"66日が終わりました":esc(S.name))+`<div class="ring" id="ring">${ring()}<div class="mid">${emblem(r)}<span class="n">${end?"66":c+1}<span style="font-size:16px"> / 66日</span></span><span class="mute">${end?fullDays()+"日を達成":"残り"+(DAYS-c-1)+"日"}</span></div></div>
+  const end=c>=span(),d=UI.d??cur(),p=points(),r=rankOf(p),nx=RANKS[r+1],w=Math.floor(d/7),T=tasks(d),dn=T.filter(t=>isDone(d,t.id)).length;
+  const wk=[...Array(7)].map((_,i)=>w*7+i).filter(x=>x<DAYS||S.ext);
+  return top(end?span()+"日が終わりました":esc(S.name))+`<div class="ring" id="ring">${ring()}<div class="mid">${emblem(r)}<span class="n">${end?span():c+1}<span style="font-size:16px">${S.ext?"日目":" / 66日"}</span></span><span class="mute">${end?fullDays()+"日を達成":S.ext?"継続して"+(c-S.ext+1)+"日":"残り"+(DAYS-c-1)+"日"}</span></div></div>
   <div style="margin-top:14px"><div class="row sp"><b>${RANKS[r][0]}</b><span class="mute">${nx?`${nx[0]}まで ${(nx[1]-p).toLocaleString()} pt`:"最高ランク"}</span></div><div class="meter"><i style="width:${nx?(p-RANKS[r][1])/(nx[1]-RANKS[r][1])*100:100}%"></i></div></div>
-  ${end?`<div class="hud" style="margin-top:18px"><h3>${RANKS[r][0]}で完走しました</h3><p style="margin:6px 0 14px">${DAYS}日のうち${fullDays()}日を完全達成、合計${p.toLocaleString()} ptです。</p><button class="cta" data-act="again">次の66日をつくる</button></div>`:""}
+  ${end?`<div class="hud" style="margin-top:18px"><h3>${RANKS[r][0]}で完走しました</h3><p style="margin:6px 0 14px">${span()}日のうち${fullDays()}日を完全達成、合計${p.toLocaleString()} ptです。</p>${S.ext?"":`<button class="cta" data-act="keep">このまま続ける</button><p class="mute" style="margin:8px 0 16px">日数・ポイント・ランクを引き継ぎ、第10週の量と曜日で続けます。</p>`}<button class="btn" style="width:100%" data-act="again">次の66日をつくる</button><p class="mute" style="margin-top:8px">診断からやり直し、1日目・ブロンズから始めます。</p></div>`:""}
   <div class="week">${wk.map(x=>{const s=addD(S.start,x);return `<button data-act="day" data-v="${x}" class="${cls(x)}" aria-pressed="${x===d}" ${x>c?"disabled":""} aria-label="${jd(s)}">${WD[wday(s)]}<b>${+s.slice(8)}</b></button>`;}).join("")}</div>
   <h2>${d===c?"今日":jd(addD(S.start,d))}のタスク <small>${dn} / ${T.length}</small></h2>
-  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">この日のタスクはありません。ゆっくり休む日です。</p>`}
+  ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">${gap(d)?"続けると決める前の日なので、休みとして数えています。":"この日のタスクはありません。ゆっくり休む日です。"}</p>`}
   ${T.length?`<p class="mute">1日すべて達成で100 pt。1つでもできた分だけポイントになります。きつい日は「やり方」にある最低ラインで達成にしてかまいません。</p>`:""}
   ${check(d)}${end?"":weekly(w)}`;
 }
@@ -524,21 +529,27 @@ function weekly(w){
   const A=S.ans.focus.filter(a=>COURSE[a]);
   return A.length?`<h2>今週の課題 <small>第${w+1}週</small></h2>${A.map(a=>course(a,w)).join("")}`:"";
 }
-function course(a,w){const[t,x,l]=COURSE[a][2][w],k=a+"-"+w;return `<section class="hud"><p class="or"><b>${COURSE[a][0]}</b></p><h3 style="font-size:19px;margin:2px 0 6px">${t}</h3><p>${x}</p><div style="margin-top:10px">${l.map((z,i)=>`<button class="ms" data-act="miss" data-v="${k}:${i}" aria-pressed="${!!S.miss[k]?.[i]}"><span class="box">${ic("check")}</span><span>${z}</span></button>`).join("")}</div></section>`;}
+function course(a,w){const[t,x,l]=COURSE[a][2][w%10],k=a+"-"+w;return `<section class="hud"><p class="or"><b>${COURSE[a][0]}</b>${w>9?`（${Math.floor(w/10)+1}回目の復習）`.replace("2回目の復習","復習"):""}</p><h3 style="font-size:19px;margin:2px 0 6px">${t}</h3><p>${x}</p><div style="margin-top:10px">${l.map((z,i)=>`<button class="ms" data-act="miss" data-v="${k}:${i}" aria-pressed="${!!S.miss[k]?.[i]}"><span class="box">${ic("check")}</span><span>${z}</span></button>`).join("")}</div></section>`;}
 function plan(){
-  const now=Math.floor(cur()/7),w=UI.wk??now,h=S.habits.find(x=>x.id===UI.hab)||S.habits[0],a=addD(S.start,w*7),b=addD(S.start,Math.min(65,w*7+6));
-  return top("プラン")+`<div class="row sp" style="margin:10px 0"><button class="btn" data-act="wk" data-v="${w-1}" ${w?"":"disabled style='opacity:.35'"}>前の週</button><div style="text-align:center"><b>第${w+1}週${w===now?"（今週）":""}</b><br><span class="mute">${jd(a)}〜${jd(b)}</span></div><button class="btn" data-act="wk" data-v="${w+1}" ${w<9?"":"disabled style='opacity:.35'"}>次の週</button></div>
+  const now=Math.floor(cur()/7),w=UI.wk??now,h=S.habits.find(x=>x.id===UI.hab)||S.habits[0],a=addD(S.start,w*7),b=addD(S.start,S.ext?w*7+6:Math.min(65,w*7+6)),lastW=S.ext?Math.max(9,now+1):9;
+  return top("プラン")+`<div class="row sp" style="margin:10px 0"><button class="btn" data-act="wk" data-v="${w-1}" ${w?"":"disabled style='opacity:.35'"}>前の週</button><div style="text-align:center"><b>第${w+1}週${w===now?"（今週）":""}</b><br><span class="mute">${jd(a)}〜${jd(b)}</span>${w>9?`<br><span class="mute">量は第10週と同じ</span>`:""}</div><button class="btn" data-act="wk" data-v="${w+1}" ${w<lastW?"":"disabled style='opacity:.35'"}>次の週</button></div>
   <section class="hud">${S.habits.length?weekList(w,true):`<p>習慣がありません。下のボタンから追加してください。</p>`}</section><div class="acts"><button class="btn" data-act="add">習慣を追加する</button></div><p class="mute" style="margin-top:10px">習慣を押すと、量・曜日を変えられます。過ぎた日の記録は変わりません。</p>
   <h2>くわしいコース</h2>${S.ans.focus.filter(a=>COURSE[a]).map(a=>course(a,w)).join("")}<div class="acts"><button class="btn" data-act="courses">コースを追加・変更する</button></div>
   ${Object.keys(S.ans.ifs).length?`<h2>つまずいたときの計画</h2><section class="hud">${Object.entries(S.ans.ifs).map(([a,f])=>ifRow(a,f)+`<button class="btn" data-act="ifs" data-v="${a}">書きかえる</button>`).join("")}</section>`:""}
   ${h?`<h2>量の変化</h2>${habPick(h)}<section class="hud"><h3>${esc(h.n)}</h3>${chart(h,now)}</section>`:""}`;
 }
+function cals(c){ // 66日ごとのます目。新しいものを上に、前の分は折りたたむ
+  const one=k=>`<div class="cal">${[...Array(DAYS)].map((_,i)=>{const d=k*DAYS+i,off=d>c||gap(d);return `<button data-act="cal" data-v="${d}" class="${d<=c?cls(d):""} ${d===c?"t":""}" ${off?"disabled":""} aria-label="${d+1}日目 ${gap(d)?"休み":d<=c?Math.round(ratio(d)*100)+"%":"これから"}">${d+1}</button>`;}).join("")}</div>`;
+  const n=Math.floor(cur()/DAYS);let h=one(n);
+  for(let k=n-1;k>=0;k--)h+=`<details><summary>${k*DAYS+1}〜${(k+1)*DAYS}日目</summary>${one(k)}</details>`;
+  return h;
+}
 function record(){
   const p=points(),r=rankOf(p),s=streak(),c=rawDay(),st=areaStats();
   const notes=Object.keys(S.note).sort().reverse();
-  return top("記録")+`<section class="hud" style="text-align:center"><div style="max-width:240px;margin:auto">${emblem(r)}</div><h1>${RANKS[r][0]}</h1><p class="mute"><span class="n or" style="font-size:20px">${p.toLocaleString()}</span> / 6,600 pt</p></section>
+  return top("記録")+`<section class="hud" style="text-align:center"><div style="max-width:240px;margin:auto">${emblem(r)}</div><h1>${RANKS[r][0]}</h1><p class="mute"><span class="n or" style="font-size:20px">${p.toLocaleString()}</span>${S.ext?" pt":" / 6,600 pt"}</p></section>
   <div class="stats" style="margin-top:12px"><div><span class="n">${s.now}</span>連続達成</div><div><span class="n">${s.best}</span>最長の連続</div><div><span class="n">${fullDays()}</span>完全達成の日</div></div>
-  <h2>66日の記録</h2><div class="cal">${[...Array(DAYS)].map((_,d)=>`<button data-act="cal" data-v="${d}" class="${d<=c?cls(d):""} ${d===c?"t":""}" ${d>c?"disabled":""} aria-label="${d+1}日目 ${d<=c?Math.round(ratio(d)*100)+"%":"これから"}">${d+1}</button>`).join("")}</div><p class="mute" style="margin-top:8px">明るいほど達成した日です。押すと、その日のタスクを直せます。</p>
+  <h2>${S.ext?"毎日の記録":"66日の記録"}</h2>${cals(c)}<p class="mute" style="margin-top:8px">明るいほど達成した日です。押すと、その日のタスクを直せます。</p>
   <h2>分野ごとの積み上げ</h2><section class="hud">${radar(st)}<div class="stats">${st.map(x=>`<div><span class="n">${x.done}</span>${AREA[x.a]}</div>`).join("")}</div><p class="mute" style="margin-top:10px">点線は、計画をすべて達成したときの到達点。数字は達成した回数です。</p></section>
   ${trend()}${urges()}
   <h2>ランク</h2><div class="ranks">${RANKS.map((x,i)=>`<div class="${i>r?"no":""}">${emblem(i)}<b>${x[0]}</b><br>${x[1].toLocaleString()} pt</div>`).join("")}</div>
@@ -552,15 +563,15 @@ function trend(){
 }
 function urges(){
   if(!S.ans.focus.includes("self")&&!S.urge.length) return "";
-  const U=S.urge,ok=U.filter(u=>u.ok),bad=U.filter(u=>!u.ok),days=clamp(rawDay()+1,0,DAYS),slip=new Set(bad.map(u=>iso(new Date(u.at))).filter(k=>k>=S.start)).size;
+  const U=S.urge,ok=U.filter(u=>u.ok),bad=U.filter(u=>!u.ok),slip=new Set(bad.map(u=>iso(new Date(u.at)))),clear=rawDay()<0?0:[...Array(cur()+1).keys()].filter(d=>!gap(d)&&!slip.has(addD(S.start,d))).length;
   const cnt=TRIG.map(t=>[t[1],U.filter(u=>u.tr===t[0]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=cnt[0]?.[1]||1;
   const T=[["朝 5〜11時",5,11],["昼 11〜17時",11,17],["夜 17〜23時",17,23],["深夜 23〜5時",23,29]].map(b=>[b[0],U.filter(u=>{let h=new Date(u.at).getHours();if(h<5)h+=24;return h>=b[1]&&h<b[2];}).length]).filter(x=>x[1]),tm=Math.max(1,...T.map(x=>x[1]));
   const bar=(l,m)=>l.map(x=>`<div class="hb"><span>${x[0]}</span><i><b style="width:${x[1]/m*100}%"></b></i><span>${x[1]}回</span></div>`).join("");
-  return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${Math.max(0,days-slip)}</span>見なかった日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">見なかった日は、「見てしまった」の記録がない日を数えています。</p></section>`;
+  return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${clear}</span>見なかった日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">見なかった日は、「見てしまった」の記録がない日を数えています。</p></section>`;
 }
 function tools(){
   const o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
-  return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>1人で抱えないために</h2><p>落ち込みや不安が2週間以上続く、または、やめたいのにやめられず生活や仕事、人間関係に支障が出ているときは、意志の弱さの問題ではありません。心療内科・精神科や、お住まいの地域の精神保健福祉センター（依存の相談もできます）に相談してください。このアプリは治療の代わりにはなりません。</p><p style="margin-top:10px">こころの健康相談統一ダイヤル <a href="tel:0570064556">0570-064-556</a><br>よりそいホットライン（24時間・無料） <a href="tel:0120279338">0120-279-338</a><br><span class="mute">統一ダイヤルの受付時間は都道府県によって違います。</span></p><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。</p>`;
+  return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>1人で抱えないために</h2><p>落ち込みや不安が2週間以上続く、または、やめたいのにやめられず生活や仕事、人間関係に支障が出ているときは、意志の弱さの問題ではありません。心療内科・精神科や、お住まいの地域の精神保健福祉センター（依存の相談もできます）に相談してください。このアプリは治療の代わりにはなりません。</p><p style="margin-top:10px">こころの健康相談統一ダイヤル <a href="tel:0570064556">0570-064-556</a><br>よりそいホットライン（24時間・無料） <a href="tel:0120279338">0120-279-338</a><br><span class="mute">統一ダイヤルの受付時間は都道府県によって違います。</span></p><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。66日が終わったあとは、そのまま続けるか、新しいプランを作るかを選べます。</p>`;
 }
 const veil=h=>S?.veil?h.replace(/ポルノを見ない/g,"約束を守る").replace(/ポルノを(やめる・減らす)/g,"習慣を$1").replace(/ポルノ断ち/g,"自制").replace(/ポルノ/g,"対象"):h;
 const VIEW={home,plan,record,tools};
@@ -659,7 +670,7 @@ function sos(){ // 衝動を10分やり過ごす
   const s3=()=>{off();open(`<h1 style="font-size:22px">乗り切りました</h1><h2>今の強さ</h2>${five("a")}<div class="acts"><button class="cta" id="sv" ${R.a?"":"disabled"}>記録する</button><button class="btn" id="more">まだ強いので、もう10分</button></div>`);wire("a",s3);$("#sv").onclick=()=>{R.ok=1;put("記録しました。やり過ごせた回数が力になります");};$("#more").onclick=s2;};
   const lapse=()=>{off();open(`<h1 style="font-size:22px">ここで止めれば、1回で終わります</h1><p style="margin-top:8px">積み上げた日は消えません。画面を閉じて、部屋を出てください。落ち着いたら、次のために1つだけ残します。</p><h2>きっかけ</h2><div class="tags">${TRIG.map(t=>`<button data-tr="${t[0]}" aria-pressed="${R.tr===t[0]}">${t[1]}</button>`).join("")}</div><label class="f">次に変えることを1つ<input id="sn" maxlength="200" value="${esc(R.n)}" placeholder="例：寝る前にスマホを居間に置く"></label><div class="acts"><button class="cta" id="sv" ${R.tr?"":"disabled"}>記録して再開する</button>${x}</div>`);
     dlg.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{R.n=$("#sn").value;R.tr=b.dataset.tr;lapse();});
-    $("#sv").onclick=()=>{R.n=$("#sn").value.trim();R.ok=0;R.b=R.b||3;R.a=R.b;const l=S.log[cur()];if(l&&rawDay()<DAYS)delete l.done.porn;put("記録しました。今日の残りの習慣を1つやってみましょう");};};
+    $("#sv").onclick=()=>{R.n=$("#sn").value.trim();R.ok=0;R.b=R.b||3;R.a=R.b;const l=S.log[cur()];if(l&&rawDay()<span())delete l.done.porn;put("記録しました。今日の残りの習慣を1つやってみましょう");};};
   const put=m=>{S.urge.push(R);S.urge=S.urge.slice(-500);save();close();render();toast(m);};
   s1();
 }
@@ -703,7 +714,7 @@ const ACT={
   miss(v){const[k,i]=v.split(":"),o=S.miss[k]=S.miss[k]||{};if(o[i])delete o[i];else o[i]=1;save();render();},
   seg(v){UI.seg=v;render();},from(v){UI.draft.from=+v;render();},
   start(){const o=planPreview(UI.draft);if(S?.start&&points()>0)o.past=[{start:S.start,pt:points(),full:fullDays()},...S.past];if(S?.note)Object.assign(o,{note:S.note,chk:S.chk,urge:S.urge});S=o;Object.assign(UI,{draft:null,step:0,v:"home",d:null,wk:null,hab:null});save();go();},
-  early(){S.start=today();save();render();},again(){UI.draft=newDraft();UI.step=1;go();},
+  early(){S.start=today();save();render();},keep(){freeze();S.ext=Math.min(rawDay(),MAXD-1);UI.d=null;save();go();toast("今日から続きが始まりました");},again(){UI.draft=newDraft();UI.step=1;go();},
   tab(v){Object.assign(UI,{v,d:null,wk:null});go();},settings,close,
   day(v){UI.d=+v===rawDay()?null:+v;render();},cal(v){UI.v="home";UI.d=+v===rawDay()?null:+v;go();document.querySelector(".week").scrollIntoView();},
   tick(v){const d=UI.d??cur();setDone(v,d,!isDone(d,v));},
