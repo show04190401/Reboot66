@@ -58,6 +58,7 @@ nav button[aria-current=page]{color:var(--hot);border-color:var(--org)}
 .mid .n{font-size:30px;line-height:1.15}
 .hero{position:absolute;inset:9%;isolation:isolate}
 .hero svg,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero .sym{position:absolute;inset:20%}.hero .sym svg{inset:0;width:100%;height:100%}[data-art=n] .task.art::before{display:none}
 .hero svg{inset:-6%;width:112%;height:112%;overflow:visible}
 .hero img{clip-path:ellipse(50% 62% at 50% 38%);-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}
 .ring .low{align-content:end;padding-bottom:9%;text-shadow:0 0 8px #140702,0 0 16px #140702,0 2px 3px #140702}.low .mute{color:var(--cream)}
@@ -143,7 +144,7 @@ textarea{min-height:130px;resize:vertical}
 .says{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.say{background:var(--cream);color:#230b00;border:3px solid #230b00;outline:2px solid var(--cream);padding:12px;font-weight:700;line-height:1.5}.say small{display:block;width:max-content;font-size:12px;border:1px solid #230b00;padding:0 7px;margin-bottom:6px}.say.a{align-self:end;font-size:18px}
 .face{grid-column:2;grid-row:1;overflow:hidden;height:190px;background:radial-gradient(circle at 50% 40%,#ff6d1f,#6b1f06 75%)}.face img{width:150%;max-width:none;height:auto;margin:-2% 0 0 -26%}
 .tick3{display:grid;grid-template-columns:58px 28px minmax(0,1fr);gap:12px;align-items:center;background:var(--cream);color:#230b00;padding:13px 14px;margin-bottom:10px}.tick3>b{color:#a4340a}.tick3 p{font-size:14px;color:#5a3a28}.tick3:first-of-type{outline:3px solid var(--org)}
-.sigil{width:170px;height:170px;margin:12px auto 22px;display:grid;place-items:center;color:var(--hot);background:radial-gradient(circle,#ff6d1f55,transparent 70%)}.sigil .ic{width:96px;height:96px;stroke-width:1.2;filter:drop-shadow(0 0 8px #ff6d1f)}
+.face>svg{width:100%;height:100%;padding:34px}.sigil{width:170px;height:170px;margin:12px auto 22px;display:grid;place-items:center;color:var(--hot);background:radial-gradient(circle,#ff6d1f55,transparent 70%)}.sigil .ic{width:96px;height:96px;stroke-width:1.2;filter:drop-shadow(0 0 8px #ff6d1f)}
 .hold{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.hold::before{content:"";position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:0 0;transition:transform .15s}.hold.on::before{transform:none;transition:transform 1.1s linear}.hold span{position:relative}
 .skip{display:block;width:100%;min-height:44px;text-align:center;color:var(--mute);margin-top:6px}.signed{border:3px solid var(--org);color:var(--hot);width:max-content;max-width:100%;padding:10px 20px;margin:20px auto;text-align:center;transform:rotate(-4deg)}
 .pf{display:grid;grid-template-columns:46% minmax(0,1fr);gap:14px;align-items:center;overflow:hidden}.pf .ring{width:100%;aspect-ratio:1;margin:0}.pf .hero{inset:0}.pf h1{font-size:22px;overflow-wrap:anywhere}
@@ -342,8 +343,10 @@ const TRIG=[["night","寝る前"],["bored","退屈"],["stress","ストレス"],[
 const CHK=[["c","心の余裕","ない","ある"],["w","やり切る力","弱い","強い"],["u","衝動の強さ","弱い","強い"]];
 /* ───────── 診断の質問：段階・質問・補足・選択肢（m=選べる数、なければ1つ） ───────── */
 const STG=[["目的","star"],["体","gym"],["心","mind"],["休息","moon"],["タイプ","ask"],["進め方","plan"]];
-const STEP={life:0,focus:0,block:0,goal:1,fit:1,hurt:1,quit:2,will:2,mind:2,self:2,sleep:3,food:3,day:3,time:3,value:4,way:4,conf:5,level:5,pick:5};
+const STEP={sex:0,age:0,life:0,focus:0,block:0,goal:1,fit:1,hurt:1,quit:2,will:2,mind:2,self:2,sleep:3,food:3,day:3,time:3,value:4,way:4,conf:5,level:5,pick:5};
 const QX={
+ sex:{q:"性別は？",s:"アプリに出る人物の絵に使います。プランの内容は変わりません。女性の絵は準備中で、今はランクの紋章が出ます。",o:[["m","男性","star"],["f","女性","star"],["n","答えない","ask"]]},
+ age:{q:"年齢は？",s:"運動の量と、睡眠の目安に使います。回答は保存しません。",o:[["u18","18歳未満","star"],["a18","18〜29歳","star"],["a30","30代","star"],["a40","40代","star"],["a50","50代","star"],["a60","60歳以上","star"],["na","答えない","ask"]]},
  life:{q:"今の生活を、ひとことで言うと？",o:[["good","満足している。もっと伸ばしたい","star"],["ok","悪くないが、変えたいところがある","walk"],["flat","なんとなく毎日が過ぎている","loop"],["low","しんどい日が多い","tired"],["sos","どん底にいる。助けがほしい","thanks"]]},
  goal:{q:"体について、いちばん変えたいことは？",o:[["fat","体を引きしめたい","walk"],["mus","筋肉と力をつけたい","gym"],["sta","体力をつけたい","run"],["ene","疲れにくくなりたい","light"],["look","見た目を整えたい","star"]]},
  fit:{q:"今、どのくらい体を動かしていますか？",o:[["none","ほとんど動かしていない","tired"],["stop","始めても続かなかった","loop"],["some","ときどき動かしている","walk"],["act","よく動かしている","run"]]},
@@ -354,6 +357,7 @@ const QX={
  day:{q:"毎日の予定は、どのくらい決まっていますか？",o:[["same","ほぼ毎日同じ","check"],["most","だいたい同じで、たまに変わる","plan"],["vary","日によってかなり違う","swap"],["shift","夜勤やシフト勤務がある","moon"]]},
  value:{q:"大切にしたいものは？",s:"3つまで選べます。タイプの判定に使います。",m:3,o:[["forge","健康と元気","gym"],["calm","心の平安","breath"],["climb","達成と成功","star"],["free","自由と自己コントロール","swap"],["tie","人とのつながり","talk"],["seek","学びと成長","book"]]},
  way:{q:"これまで何かが続いたのは、どんなとき？",o:[["see","記録や結果が目に見えたとき","rec"],["who","誰かに話していたとき","talk"],["why","やる理由がはっきりしていたとき","star"],["when","やる時刻が決まっていたとき","clock"]]}};
+const SLEEP={u18:"睡眠の目安は8〜10時間",a60:"床に入っている時間は8時間までが目安"}; // それ以外は6時間以上
 const WAY={see:["記録が見えると続く","毎晩、記録の画面で今日のます目が光ったのを確かめてください。"],who:["人に話すと続く","始めることを、身近な1人に今日伝えてください。くわしい内容まで話す必要はありません。"],why:["理由があると続く","やりたくない日は、始めた理由を読み返してから最低ラインだけやってください。"],when:["時刻を決めると続く","1つ目のタスクを、毎日同じ時刻か「朝食のあと」のような決まった場面に結びつけてください。"]};
 const TYPES={ // 名前・印・説明・強み・気をつけること
  forge:["鍛える人","gym","体が変わると気持ちも変わる。動くことを土台に、生活を立て直していくタイプです。","体の変化を力に変えられる","飛ばしすぎてケガや疲れをためやすい。休む日も計画のうちです。"],
@@ -394,7 +398,7 @@ function clean(o){ // 外から来た記録を、使える形だけにそろえ�
   for(const k in o.note||{})if(isDate(k)&&o.note[k])r.note[k]=String(o.note[k]).slice(0,4000);
   r.ans.focus=(Array.isArray(r.ans.focus)?r.ans.focus:[]).filter(a=>AREA[a]);r.ans.why=String(r.ans.why||"").slice(0,300);
   const tr={},plans={};for(const a in COURSE){const t=r.ans.tr?.[a];if(ASK[a][1].some(x=>x[0]===t))tr[a]=t;const f=r.ans.ifs?.[a];if(Array.isArray(f))plans[a]=[soft(String(f[0]||"").slice(0,80)),String(f[1]||"").slice(0,120)];}r.ans.tr=tr;r.ans.ifs=plans;
-  const A=r.ans;if(!TYPES[A.type])delete A.type;if(!WAY[A.way])delete A.way;A.vow=VOW.includes(A.vow?.n)&&isDate(A.vow.at)?{n:A.vow.n,at:A.vow.at}:null;A.no=(Array.isArray(A.no)?A.no:[]).filter(k=>CAT[k]);
+  const A=r.ans;if(!TYPES[A.type])delete A.type;if(!WAY[A.way])delete A.way;if(!["m","f","n"].includes(A.art))A.art="m";A.vow=VOW.includes(A.vow?.n)&&isDate(A.vow.at)?{n:A.vow.n,at:A.vow.at}:null;A.no=(Array.isArray(A.no)?A.no:[]).filter(k=>CAT[k]);
   for(const k in o.chk||{})if(isDate(k)&&o.chk[k]){const x={};for(const[c]of CHK){const v=o.chk[k][c];if(v>=1&&v<=5)x[c]=v|0;}r.chk[k]=x;}
   for(const k in o.miss||{})if(/^(will|mind|self)-\d{1,3}$/.test(k)){r.miss[k]={};for(const i of [0,1,2])if(o.miss[k]?.[i])r.miss[k][i]=1;}
   r.urge=(Array.isArray(o.urge)?o.urge:[]).filter(u=>u&&num(u.at,0)).slice(-500).map(u=>({at:+u.at,tr:TRIG.some(t=>t[0]===u.tr)?u.tr:"bored",b:clamp(num(u.b,3)|0,1,5),a:clamp(num(u.a,3)|0,1,5),ok:u.ok?1:0,n:String(u.n||"").slice(0,200)}));
@@ -494,10 +498,12 @@ function changes(){ // 最初の日の量と、最後に達成した日の量
   return S.habits.filter(h=>h.k!=="none").map(h=>{let a="",b="";for(let d=0;d<=cur();d++){const t=tasks(d).find(x=>x.id===h.id);if(!t)continue;a=a||t.v;if(isDone(d,h.id))b=t.v;}return {h,a,b};}).filter(x=>x.b&&x.a!==x.b);
 }
 /* ───────── 絵 ───────── */
+// 人物の絵。まだない種類と「答えない」は、人物のかわりにランクの紋章を出す
+const PIC={m:"hero.webp"},art=()=>UI.draft?.x.sex||S?.ans.art||"m",pic=()=>PIC[art()];
 function hero(r,cap=""){ // 人物。ランクが上がるほど後ろの炎が大きくなる
   const [nm,,hi,lo]=RANKS[r],n=9+r*2,R=92+r*7;let f="";
   for(let i=0;i<n;i++){const a=(-200+i*220/(n-1))*Math.PI/180,w=.17,h=R+(i%2?26:6)+r*3,q=(t,k)=>(Math.cos(t)*k).toFixed(1)+" "+(Math.sin(t)*k).toFixed(1);f+=`M${q(a-w,78)}Q${q(a-w*.7,h*.85)} ${q(a+.1,h)}Q${q(a+w*.2,h*.82)} ${q(a+w,78)}z`;}
-  return `<div class="hero"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs><radialGradient id="h${r}"><stop offset=".45" stop-color="${hi}"/><stop offset="1" stop-color="${lo}" stop-opacity=".15"/></radialGradient><radialGradient id="k${r}"><stop offset=".74" stop-color="${lo}"/><stop offset="1" stop-color="${lo}" stop-opacity="0"/></radialGradient></defs><path d="${f}" fill="url(#h${r})"/><circle r="112" fill="url(#k${r})"/></svg><img src="hero.webp" width="720" height="720" alt="${nm}の人物">${cap}</div>`;
+  return `<div class="hero"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs><radialGradient id="h${r}"><stop offset=".45" stop-color="${hi}"/><stop offset="1" stop-color="${lo}" stop-opacity=".15"/></radialGradient><radialGradient id="k${r}"><stop offset=".74" stop-color="${lo}"/><stop offset="1" stop-color="${lo}" stop-opacity="0"/></radialGradient></defs><path d="${f}" fill="url(#h${r})"/><circle r="112" fill="url(#k${r})"/></svg>${pic()?`<img src="${pic()}" width="720" height="720" alt="${nm}の人物">`:`<div class="sym">${emblem(r)}</div>`}${cap}</div>`;
 }
 function emblem(r){ // ランクが上がるほど羽と飾りが増える
   const [nm,,hi,lo]=RANKS[r];let w="";
@@ -525,10 +531,10 @@ function chart(h,w){
   <label class="f" style="margin:0">第${k+1}週${k===w?"（今週）":""}<input type="range" id="cw" min="0" max="9" value="${k}" aria-label="グラフの週"></label><p class="mute">点線は、今のまま変えない場合です。${cnt?"取り組む日を少しずつ増やします。":"取り組む日は週"+dd[k]+"日です。"}</p>`;
 }
 /* ───────── 診断とプランづくり ───────── */
-const newDraft=()=>({name:S?.name||"",focus:[],block:"",level:"norm",now:"07:30",goal:"06:30",bed:"00:30",budget:"60",tr:{},freq:"",pace:"step",why:S?.ans.why||"",x:{conf:5},vow:14,signed:false,no:[],habits:null,sel:[],from:0});
+const newDraft=()=>({name:S?.name||"",focus:[],block:"",level:"norm",now:"07:30",goal:"06:30",bed:"00:30",budget:"60",tr:{},freq:"",pace:"step",why:S?.ans.why||"",x:{conf:5,sex:S?.ans.art},vow:14,signed:false,no:[],habits:null,sel:[],from:0});
 const BUDGET=[["30","30分くらい"],["60","1時間くらい"],["90","1時間半くらい"],["150","2時間以上"]];
 const FREQ=[["2","週1〜2日"],["4","週3〜4日"],["6","週5〜6日"],["7","ほぼ毎日"]];
-const steps=q=>["intro","life","focus","block","goal","fit","hurt","quit",...["will","mind","self"].filter(a=>q.focus.includes(a)),"sleep","food","day","time","value","way","conf","level","pick","heard","type","vow","result"];
+const steps=q=>["intro","sex","age","life","focus","block","goal","fit","hurt","quit",...["will","mind","self"].filter(a=>q.focus.includes(a)),"sleep","food","day","time","value","way","conf","level","pick","heard","type","vow","result"];
 const typeOf=q=>{const n={};for(const v of q.x.value||[])n[v]=(n[v]||0)+2;for(const a of q.focus)n[FTYPE[a]]=(n[FTYPE[a]]||0)+1;return Object.keys(TYPES).reduce((a,k)=>(n[k]||0)>(n[a]||0)?k:a);};
 const said=(q,k)=>[].concat(q.x[k]||[]).map(v=>QX[k].o.find(o=>o[0]===v)?.[1]).filter(Boolean);
 const minutes=(hs,w)=>hs.reduce((a,h)=>a+(h.k==="num"&&h.u==="分"?amount(h,w)*daysAt(h,w).length/7:0),0);
@@ -566,7 +572,7 @@ function build(q){
   for(const a of q.focus)if(!q.sel.some(k=>CAT[k].a===a)){ // 選んだ分野の習慣が必ず1つは入るようにする
     const k=[...G,...order,...by[a]].find(z=>CAT[z].a===a&&!q.no.includes(z)&&!only.includes(z)),i=q.sel.findLastIndex?.(z=>z!=="porn"&&(!q.focus.includes(CAT[z].a)||q.sel.filter(y=>CAT[y].a===CAT[z].a).length>1));
     if(k){if(i>=0)q.sel[i]=k;else q.sel.push(k);}}
-  q.habits=Object.keys(CAT).map((k,j)=>q.no.includes(k)?null:making(q,k,j,mul*(CAT[k].a==="body"?{none:.6,stop:.8,act:1.3}[X.fit]||1:1))).filter(Boolean);
+  q.habits=Object.keys(CAT).map((k,j)=>q.no.includes(k)?null:making(q,k,j,mul*(CAT[k].a==="body"?({none:.6,stop:.8,act:1.3}[X.fit]||1)*({a50:.9,a60:.8}[X.age]||1):1))).filter(Boolean);
   const pick=()=>q.habits.filter(h=>q.sel.includes(h.id)),lim=+q.budget,avg=minutes(pick(),0);
   q.cut=avg>lim; // 使える時間に収まるように「分」の習慣を短くする
   for(const h of q.habits)if(h.k==="num"&&h.u==="分"){const fit=(v,m)=>Math.max(h.t,Math.min(v,Math.floor(v*m/h.t)*h.t));if(avg>lim)h.s=fit(h.s,lim/avg);}
@@ -588,7 +594,7 @@ function onboard(){
   if(COURSE[k]) return head+`<p class="or"><b>${COURSE[k][0]}</b></p><h1 style="margin-bottom:18px">${ASK[k][0]}</h1>`+ASK[k][1].map(f=>opt("trig",k+":"+f[0],q.tr[k]===f[0],CAT[f[2]].i,f[1])).join("")+(k==="self"?`<h2>今、流されてしまう日はどのくらい？</h2>${seg("freq",FREQ,q.freq,1)}<h2>進め方</h2>${opt("pace","step",q.pace==="step","plan","守る日を少しずつ増やす","今の日数から始めて、第10週で毎日にします")}${opt("pace","all",q.pace==="all","block","初日から毎日守る","最初から週7日を目標にします")}<label class="f">やめたい理由（書かなくてもよい）<textarea id="q-why" maxlength="300" style="min-height:90px" placeholder="例：寝不足をなくしたい。大切な人との時間を増やしたい。">${esc(q.why)}</textarea></label><p class="mute">衝動が来たときの画面に表示します。</p>`:"")+foot("次へ",!!q.tr[k]&&(k!=="self"||!!q.freq));
   if(k==="time") return head+`${q.x.day==="shift"?`<h1>1日に使える時間は？</h1><p class="mute" style="margin-top:8px">シフトに合わせて、時刻を決める習慣は入れません。</p>`:`<h1>生活の時間を教えてください</h1><p class="mute" style="margin:8px 0 10px">66日かけて、今の時間から目標へ少しずつ近づけます</p><label class="f">今、起きている時間<input id="q-now" type="time" value="${q.now}"></label><label class="f">起きたい時間<input id="q-goal" type="time" value="${q.goal}"></label><label class="f">今、寝ている時間<input id="q-bed" type="time" value="${q.bed}"></label><h2>1日に使える時間</h2>`}${seg("budget",BUDGET,q.budget,1)}`+foot("次へ",true);
   if(k==="level") return head+`<h1 style="margin-bottom:18px">どのくらいの強さで進めますか？</h1>`+LEVEL.map((f,i)=>opt("level",f[0],q.level===f[0],["walk","run","gym"][i],f[1],f[2])).join("")+foot("習慣を見る",true);
-  if(k==="pick"){const P=q.habits.filter(h=>q.sel.includes(h.id));return head+`<h1>${q.sel.length}個の習慣で始めます</h1><p class="mute" style="margin:8px 0 18px">時間で計る習慣は、第1週で1日平均 約${Math.round(minutes(P,0))}分です。毎日全部ではなく、曜日ごとに分けて行います。合わないものは外してください。</p>`+[...q.habits].sort((a,b)=>q.first.includes(b.id)-q.first.includes(a.id)).map(h=>{const a=daysAt(h,0).length,b=daysAt(h,9).length,z=x=>x.replace(/までに$|以内$/,"");return opt("sel",h.id,q.sel.includes(h.id),h.i,h.n,(h.k==="none"?"":(val(h,0)===val(h,9)?val(h,0):z(val(h,0))+"から"+z(val(h,9))+"へ")+"、")+(a===b?"週"+a+"日":"週"+a+"日から"+b+"日へ"));}).join("")+foot("プランをつくる",q.sel.length>0);}
+  if(k==="pick"){const P=q.habits.filter(h=>q.sel.includes(h.id));return head+`<h1>${q.sel.length}個の習慣で始めます</h1><p class="mute" style="margin:8px 0 18px">${Math.round(minutes(P,0))?`時間で計る習慣は、第1週で1日平均 約${Math.round(minutes(P,0))}分です。`:""}毎日全部ではなく、曜日ごとに分けて行います。合わないものは外してください。</p>`+[...q.habits].sort((a,b)=>q.first.includes(b.id)-q.first.includes(a.id)).map(h=>{const a=daysAt(h,0).length,b=daysAt(h,9).length,z=x=>x.replace(/までに$|以内$/,"");return opt("sel",h.id,q.sel.includes(h.id),h.i,h.n,(h.k==="none"?"":(val(h,0)===val(h,9)?val(h,0):z(val(h,0))+"から"+z(val(h,9))+"へ")+"、")+(a===b?"週"+a+"日":"週"+a+"日から"+b+"日へ"));}).join("")+foot("プランをつくる",q.sel.length>0);}
   return result(q);
 }
 const SOSBOX=`<div class="hud" style="--c:var(--cream)"><h3>答えてくれてありがとうございます</h3><p style="margin-top:6px">つらさが強いときは、習慣づくりより先に、話せる相手につながってください。</p><p style="margin-top:8px">よりそいホットライン（24時間・無料）<br><a href="tel:0120279338">0120-279-338</a></p><p style="margin-top:8px">こころの健康相談統一ダイヤル<br><a href="tel:0570064556">0570-064-556</a></p><p class="mute" style="margin-top:8px">今すぐ命の危険があるときは、119か110に電話してください。プランは4個までの軽い内容にします。</p></div>`;
@@ -597,12 +603,12 @@ const HOLD=`<button class="cta hold" data-hold><span>指で押し続けて署名
 function heard(q,bk){ // 回答をまとめて返し、最初の3つの行動を示す
   const keep=S;S=planPreview(q);const f=live(0)[0]||{n:S.habits[0].n,v:""},b=BLOCK.find(x=>x[0]===q.block),t=q.focus.map(a=>q.tr[a]&&ASK[a][1].find(x=>x[0]===q.tr[a])[1]).filter(Boolean),i=Object.values(S.ans.ifs)[0];S=keep;
   const night=q.focus.includes("self")||(q.x.quit||[]).includes("phone")||["bad","mess"].includes(q.x.sleep);
-  return `<div class="row">${bk}<p class="sys">[SYSTEM] 回答の読み取り完了</p></div><div class="says"><div class="face"><img src="hero.webp" alt=""></div><div class="say a"><small>望んでいること</small>${esc(said(q,"goal")[0])}</div><div class="say"><small>今の生活</small>${esc(said(q,"life")[0])}</div><div class="say"><small>つまずくところ</small>${esc([b[1],...t].slice(0,3).join("、"))}</div></div>
+  return `<div class="row">${bk}<p class="sys">[SYSTEM] 回答の読み取り完了</p></div><div class="says"><div class="face">${pic()?`<img src="${pic()}" alt="">`:emblem(0)}</div><div class="say a"><small>望んでいること</small>${esc(said(q,"goal")[0])}</div><div class="say"><small>今の生活</small>${esc(said(q,"life")[0])}</div><div class="say"><small>つまずくところ</small>${esc([b[1],...t].slice(0,3).join("、"))}</div></div>
   <h1 style="margin:22px 0 4px">ここから立て直しましょう</h1><h2 style="margin-top:18px">最初の3つ</h2>
   ${[["今夜",night?"phone":"check",night?"スマホを寝室の外で充電する":"明日使うものを出しておく",night?"寝る前の時間が空き、朝も起きやすくなります。":"始めるまでの手間を1つ減らします。"],["1日目","star",f.n+(f.v?"　"+f.v:""),"最初の1つだけで十分です。"],["今週","loop",i?i[1]:"毎日、同じ時刻にアプリを開く",i?"「"+i[0]+"」の合図で行います。":"決まった時刻が合図になります。"]].map(z=>`<div class="tick3"><b>${z[0]}</b>${ic(z[1])}<div><b>${esc(z[2])}</b><p>${esc(z[3])}</p></div></div>`).join("")}`+foot("次へ",true);
 }
 const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
-function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr),type:typeOf(q),way:q.x.way,vow:q.signed?{n:q.vow,at:today()}:null,no:q.no},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],exp:S?.exp||0,snz:"",ext:0,best:0,past:S?.past||[]};}
+function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr),type:typeOf(q),art:q.x.sex||"m",way:q.x.way,vow:q.signed?{n:q.vow,at:today()}:null,no:q.no},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],exp:S?.exp||0,snz:"",ext:0,best:0,past:S?.past||[]};}
 function result(q){
   const keep=S;S=planPreview(q);
   const st=areaStats(),b=BLOCK.find(x=>x[0]===q.block),L=LEVEL.find(x=>x[0]===q.level),h=S.habits.find(x=>x.id===UI.hab)||S.habits[0];
@@ -610,7 +616,7 @@ function result(q){
   const html=`<div class="row" style="margin-bottom:8px"><button class="iconb" data-act="back" aria-label="前へ戻る">${ic("back")}</button><p class="sys">[SYSTEM] 診断完了</p></div>
   <section class="hud pf"><div class="ring">${hero(0)}</div><div><h1>${esc(S.name)}</h1><p class="or"><b>${T[0]}</b></p><div class="lvn" style="margin:6px 0">LV<span class="n">1</span></div><div class="row" style="gap:4px"><span class="mini">${emblem(0)}</span><span class="or">≫</span><span class="mini" style="width:58px">${emblem(6)}</span></div><p class="mute">最高はレジェンド</p></div></section>
   <section class="hud"><h3>66日の計画ができました</h3><div class="row sp" style="margin-top:12px"><div><span class="mute">1日目</span><br><b>${jd(S.start)}</b></div><div style="flex:1;height:3px;background:linear-gradient(90deg,#4d2817,var(--org))"></div><div><span class="mute">66日目</span><br><b class="or">${jd(addD(S.start,65))}</b></div></div>${S.ans.vow?`<p style="margin-top:12px">約束：まず<b class="or">${S.ans.vow.n}日連続</b></p>`:""}</section>
-  <h2>回答から決めたこと</h2><div>${row("star","力を入れる分野",q.focus.map(a=>FOCUS.find(f=>f[0]===a)[1]).join("、"),"この分野のタスクを優先しました")}${row("gym","体の目標",said(q,"goal")[0],!q.sel.some(k=>CAT[k].a==="body")?"習慣の数をしぼったため、運動は入れていません。あとからプランで追加できます":q.no.some(k=>["run","gym"].includes(k))?"負担の大きい運動を外しました":{none:"運動は軽い量から始めます",stop:"運動は少なめの量から始めます",act:"運動は多めの量から始めます"}[q.x.fit]||"")}${row("block","妨げになっていること",b[1],q.block==="what"&&!["water","wake"].every(k=>q.sel.includes(k))?q.sel.length+"個だけにしぼりました。上から順に始めれば大丈夫です":q.block==="tired"&&!q.sel.includes("bed")?"":b[2])}${row("swap","やめたい、減らしたいもの",said(q,"quit").join("、"),(q.x.quit||[]).every(k=>q.sel.includes(k))?"少しずつ減らす習慣として入れました":"数をしぼったため、一部だけ入れました。残りはあとからプランで追加できます")}${row("clock","生活の時間",q.x.day!=="shift"&&!q.sel.includes("wake")?"":q.x.day==="shift"?"夜勤やシフト勤務":q.goal.replace(/^0/,"")+"に起きる",q.x.day==="shift"?"時刻を決める習慣は入れていません":"今の時間から少しずつ近づけます")}${row("walk","進め方",L[1]+"、"+q.sel.length+"個の習慣から",q.low?"今の状態に合わせて、軽い内容にしました":"")}</div>${q.cut?`<p class="mute">1日に使える時間に収まるよう、時間で計る習慣を短くしました。</p>`:""}
+  <h2>回答から決めたこと</h2><div>${row("star","力を入れる分野",q.focus.map(a=>FOCUS.find(f=>f[0]===a)[1]).join("、"),"この分野のタスクを優先しました")}${row("gym","体の目標",said(q,"goal")[0],!q.sel.some(k=>CAT[k].a==="body")?"習慣の数をしぼったため、運動は入れていません。あとからプランで追加できます":q.no.some(k=>["run","gym"].includes(k))?"負担の大きい運動を外しました":{none:"運動は軽い量から始めます",stop:"運動は少なめの量から始めます",act:"運動は多めの量から始めます"}[q.x.fit]||"")}${row("block","妨げになっていること",b[1],q.block==="what"&&!["water","wake"].every(k=>q.sel.includes(k))?q.sel.length+"個だけにしぼりました。上から順に始めれば大丈夫です":q.block==="tired"&&!q.sel.includes("bed")?"":b[2])}${row("swap","やめたい、減らしたいもの",said(q,"quit").join("、"),(q.x.quit||[]).every(k=>q.sel.includes(k))?"少しずつ減らす習慣として入れました":"数をしぼったため、一部だけ入れました。残りはあとからプランで追加できます")}${row("clock","生活の時間",q.x.day!=="shift"&&!q.sel.includes("wake")?"":q.x.day==="shift"?"夜勤やシフト勤務":q.goal.replace(/^0/,"")+"に起きる",q.x.day==="shift"?"時刻を決める習慣は入れていません":"今の時間から少しずつ近づけます。"+(SLEEP[q.x.age]||"睡眠の目安は6時間以上"))}${row("walk","進め方",L[1]+"、"+q.sel.length+"個の習慣から",q.low?"今の状態に合わせて、軽い内容にしました":"")}</div>${q.cut?`<p class="mute">1日に使える時間に収まるよう、時間で計る習慣を短くしました。</p>`:""}
   ${Object.keys(q.tr).length?`<h2>つまずいたときの計画</h2><section class="hud">${Object.entries(S.ans.ifs).map(([a,f])=>ifRow(a,f)).join("")}</section>`:""}${q.focus.filter(a=>COURSE[a]).map(a=>`<h2>${COURSE[a][0]}の10週間</h2><section class="hud"><ol class="why">${COURSE[a][2].map(w=>`<li>${w[0]}</li>`).join("")}</ol></section>`).join("")}
   <h2>第1週の予定</h2><section class="hud">${seg("seg",[["day","1日目"],["week","1週間"]],UI.seg)}${UI.seg==="day"?(live(0).map(t=>`<div class="row" style="padding:9px 0"><span class="or">${ic(t.i)}</span><b style="flex:1">${esc(t.n)}</b><span class="mute">${esc(t.v)}</span></div>`).join("")||`<p class="mute">1日目のタスクはありません。</p>`):weekList(0,false)}</section>
   <h2>66日間での量の変化</h2>${habPick(h)}<section class="hud"><h3>${esc(h.n)}</h3>${chart(h,0)}</section>
@@ -702,6 +708,7 @@ function tools(){
 const VIEW={home,plan,record,tools};
 function render(){
   const a=document.activeElement,key=a?.dataset?.act&&[a.dataset.act,a.dataset.v],on=S?.start&&!UI.draft;
+  document.documentElement.dataset.art=pic()?art():"n";
   app.innerHTML=on?VIEW[UI.v]():onboard();
   const nav=$("#nav");nav.hidden=!on;
   if(on)nav.firstElementChild.innerHTML=[["home","今日","home"],["plan","プラン","plan"],["record","記録","rec"],["tools","道具","tool"]].map(x=>`<button data-act="tab" data-v="${x[0]}" ${UI.v===x[0]?'aria-current="page"':""}>${ic(x[2])}${x[1]}</button>`).join("");
@@ -821,6 +828,7 @@ function settings(){
   <h2>記録を守る</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末の中だけにあります。アプリごと消えた場合に戻せるのは、書き出したファイルだけです。"}</p><p class="mute" style="margin-top:6px">最後の書き出し：${S.exp?jd(iso(new Date(S.exp))):"まだありません"}${window.claude?"":`<br>消されにくくする設定：${safe?"有効":"iPhoneやブラウザーに認められていません"}`}</p><div class="acts"><button class="btn" id="s-out">記録を書き出す</button><button class="btn" id="s-bk">控えから戻す（直近7日分）</button></div>
   <h2>書き出した記録を取り込む</h2><label class="f">ファイルを選ぶ<input type="file" id="s-file" accept=".txt,.json,text/plain,application/json"></label><label class="f">または、コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
   ${canFeel?`<h2>触感</h2>${opt("feel","1",feel,"wave","押したときに触感を出す",sw?"出ないときは、iPhoneの設定の「サウンドと触覚」で「システムの触覚」をオンにしてください":"")}`:""}
+  <h2>人物の絵</h2>${seg("art",[["m","男性"],["f","女性"],["n","なし"]],S.ans.art,1)}${S.ans.art==="f"&&!PIC.f?`<p class="mute" style="margin-top:8px">女性の絵は準備中です。今はランクの紋章が出ます。</p>`:""}
   <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
   $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
   $("#s-out").onclick=exportAsk;$("#s-bk").onclick=restore;
@@ -901,6 +909,7 @@ function restore(){
 function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q-name").value;if($("#q-why"))q.why=$("#q-why").value;if($("#q-conf"))q.x.conf=+$("#q-conf").value;if($("#q-now")){q.bed=$("#q-bed").value||q.bed;q.now=$("#q-now").value||q.now;q.goal=$("#q-goal").value||q.goal;}}
 const advance=st=>setTimeout(()=>{if(UI.draft&&UI.step===st)ACT.next();},280); // 1つだけ選ぶ質問は、選ぶと次へ進む
 const ACT={
+  art(v){S.ans.art=v;save();render();const y=dlg.scrollTop;settings();dlg.scrollTop=y;},
   feel(v,b){feel=!feel;try{localStorage.setItem(KEY+"-feel",feel?"1":"0");}catch(e){}b.setAttribute("aria-pressed",feel);sw?feelOn():buzz(20);},
   next(){keepInputs();const q=UI.draft;if(steps(q)[UI.step]==="level"){build(q);q.first=[...q.sel];}UI.step++;
     if(steps(q)[UI.step]==="heard"){const n=steps(q).filter(k=>STEP[k]!=null).length;app.innerHTML=`<div class="scan"><div style="width:220px">${emblem(0)}</div><p class="sys">[SYSTEM] プランを作成しています</p><ul class="scl">${[n+"問の回答を読み取りました",q.sel.length+"個の習慣を選びました","10週間分の量と曜日を決めました","タイプを判定しました"].map((t,i)=>`<li style="animation-delay:${i*.45}s">${ic("check")}${t}</li>`).join("")}</ul></div>`;scrollTo(0,0);setTimeout(go,matchMedia("(prefers-reduced-motion:reduce)").matches?0:2600);return;}go();},
