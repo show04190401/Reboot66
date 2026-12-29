@@ -326,7 +326,7 @@ function cleanHab(h){
 }
 function clean(o){ // 外から来た記録を、使える形だけにそろえる
   if(!o||typeof o!=="object") return null;
-  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],veil:!!o.veil,ext:o.ext>=DAYS&&o.ext<MAXD?o.ext|0:0,best:clamp(num(o.best,0)|0,0,6),past:[]};
+  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],veil:!!o.veil,exp:num(o.exp,0),snz:isDate(o.snz)?o.snz:"",ext:o.ext>=DAYS&&o.ext<MAXD?o.ext|0:0,best:clamp(num(o.best,0)|0,0,6),past:[]};
   for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<MAXD)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:String(p.n||""),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
   for(const k in o.note||{})if(isDate(k)&&o.note[k])r.note[k]=String(o.note[k]).slice(0,4000);
   r.ans.focus=(Array.isArray(r.ans.focus)?r.ans.focus:[]).filter(a=>AREA[a]);r.ans.why=String(r.ans.why||"").slice(0,300);
@@ -338,10 +338,23 @@ function clean(o){ // 外から来た記録を、使える形だけにそろえ�
   return r.start||r.at?r:null;
 }
 function local(){try{return clean(JSON.parse(localStorage.getItem(KEY)));}catch(e){return null;}}
+// 書き込み。空きが足りないときは、古い控えから消して本体の記録を優先する
+function store(k,v){
+  for(;;){try{localStorage.setItem(k,v);return true;}catch(e){const b=backups();if(!b.length)return false;b.shift();try{localStorage.setItem(KEY+"-bk",JSON.stringify(b));}catch(e){try{localStorage.removeItem(KEY+"-bk");}catch(e){return false;}}}}
+}
+/* 控え：[{d:日付, at:時刻, op:操作名（日ごとの控えは空）, s:記録の文字列}] 古い順。日ごと7つ＋操作の前3つ */
+function backups(){try{const b=JSON.parse(localStorage.getItem(KEY+"-bk"));return Array.isArray(b)?b.filter(x=>x&&isDate(x.d)&&typeof x.s==="string"):[];}catch(e){return [];}}
+function backup(op=""){
+  if(!S?.start) return; let b=backups();
+  if(!op&&b.some(x=>!x.op&&x.d===today())) return;
+  b.push({d:today(),at:Date.now(),op,s:JSON.stringify(S)});
+  const keep=[...b.filter(x=>!x.op).slice(-7),...b.filter(x=>x.op).slice(-3)];b=b.filter(x=>keep.includes(x));
+  while(b.length){try{localStorage.setItem(KEY+"-bk",JSON.stringify(b));return;}catch(e){b.shift();}}
+}
 const everSynced=()=>{try{return localStorage.getItem(KEY+"-sync");}catch(e){return null;}};
 function save(){
   S.at=Date.now();
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){if(!ref)toast("この端末に保存できませんでした。設定から記録を書き出してください");}
+  if(!store(KEY,JSON.stringify(S))){if(!ref)toast("この端末に保存できませんでした。設定から記録を書き出してください");}
   dirty=true;clearTimeout(wt);wt=setTimeout(push,700);
 }
 async function push(){
@@ -357,7 +370,7 @@ function remote(snap){
   const r=snap.exists?clean(snap.data()):null;
   // 新しい端末で始めた分より、もともとの記録を優先する
   const newer=r&&(!S||r.at>S.at||(r.id!==S.id&&!everSynced()));
-  if(newer){S=r;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}markSync();freeze();if(!typing()&&!dlg.open)render();}
+  if(newer){S=r;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}markSync();freeze();backup();if(!typing()&&!dlg.open)render();}
   else if(S&&(!r||S.at>r.at)){dirty=true;push();}
   return true;
 }
@@ -474,7 +487,7 @@ function build(q){
 const opt=(act,v,on,icon,t,s)=>`<button class="opt" data-act="${act}" data-v="${v}" aria-pressed="${on}">${ic(icon)}<span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:""}</span>${ic("check")}</button>`;
 function onboard(){
   const q=UI.draft=UI.draft||newDraft(),s=UI.step;
-  if(s===0) return `<div class="ring" style="max-width:300px;margin-top:4vh">${emblem(6)}</div><h1 style="margin:14px 0 12px">66日で、毎日の習慣をつくり直す</h1><p>いくつかの質問に答えると、あなた用の66日プランができます。毎日のタスクを達成するとポイントがたまり、ブロンズからレジェンドまでランクが上がります。</p><label class="f">なんと呼びますか<input id="q-name" maxlength="20" autocomplete="nickname" placeholder="名前またはニックネーム" value="${esc(q.name)}"></label>${foot("診断をはじめる",true)}`;
+  if(s===0) return `<div class="ring" style="max-width:300px;margin-top:4vh">${emblem(6)}</div><h1 style="margin:14px 0 12px">66日で、毎日の習慣をつくり直す</h1><p>いくつかの質問に答えると、あなた用の66日プランができます。毎日のタスクを達成するとポイントがたまり、ブロンズからレジェンドまでランクが上がります。</p><label class="f">なんと呼びますか<input id="q-name" maxlength="20" autocomplete="nickname" placeholder="名前またはニックネーム" value="${esc(q.name)}"></label>${!S?.start&&backups().length?`<div class="acts"><button class="btn" data-act="restore">控えから前の記録に戻す</button></div>`:""}${foot("診断をはじめる",true)}`;
   const all=steps(q),k=all[s],head=`<div class="row" style="margin-bottom:22px"><button class="iconb" data-act="back" aria-label="前の質問へ">${ic("back")}</button><div class="prog" role="img" aria-label="${all.length-2}問中${s}問目">${all.slice(1,-1).map((_,i)=>`<i class="${i<s?"on":""}"></i>`).join("")}</div></div>`;
   if(k==="focus") return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">3つまで選べます。選んだ分野には、くわしい質問と10週間のコースがつきます（精神力・心の余裕・ポルノ）。</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
   if(k==="block") return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
@@ -485,7 +498,7 @@ function onboard(){
   return result(q);
 }
 const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
-function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr)},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],veil:!!S?.veil,ext:0,best:0,past:S?.past||[]};}
+function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr)},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],veil:!!S?.veil,exp:S?.exp||0,snz:"",ext:0,best:0,past:S?.past||[]};}
 function result(q){
   const keep=S;S=planPreview(q);
   const st=areaStats(),b=BLOCK.find(x=>x[0]===q.block),L=LEVEL.find(x=>x[0]===q.level),h=S.habits.find(x=>x.id===UI.hab)||S.habits[0];
@@ -515,6 +528,7 @@ function home(){
   return top(end?span()+"日が終わりました":esc(S.name))+`<div class="ring" id="ring">${ring()}<div class="mid">${emblem(r)}<span class="n">${end?span():c+1}<span style="font-size:16px">${S.ext?"日目":" / 66日"}</span></span><span class="mute">${end?fullDays()+"日を達成":S.ext?"継続して"+(c-S.ext+1)+"日":"残り"+(DAYS-c-1)+"日"}</span></div></div>
   <div style="margin-top:14px"><div class="row sp"><b>${RANKS[r][0]}</b><span class="mute">${nx?`${nx[0]}まで ${(nx[1]-p).toLocaleString()} pt`:"最高ランク"}</span></div><div class="meter"><i style="width:${nx?(p-RANKS[r][1])/(nx[1]-RANKS[r][1])*100:100}%"></i></div></div>
   ${end?`<div class="hud" style="margin-top:18px"><h3>${RANKS[r][0]}で完走しました</h3><p style="margin:6px 0 14px">${span()}日のうち${fullDays()}日を完全達成、合計${p.toLocaleString()} ptです。</p>${S.ext?"":`<button class="cta" data-act="keep">このまま続ける</button><p class="mute" style="margin:8px 0 16px">日数・ポイント・ランクを引き継ぎ、第10週の量と曜日で続けます。</p>`}<button class="btn" style="width:100%" data-act="again">次の66日をつくる</button><p class="mute" style="margin-top:8px">診断からやり直し、1日目・ブロンズから始めます。</p></div>`:""}
+  ${needExport()?`<div class="hud" style="margin-top:18px;--c:var(--cream)"><h3>記録を書き出しましょう</h3><p style="margin:4px 0 12px">${S.exp?Math.floor((Date.now()-S.exp)/864e5)+"日間書き出していません。":"まだ一度も書き出していません。"}iPhoneの故障やデータの削除に備えます。</p><div class="two"><button class="btn" data-act="later">明日にする</button><button class="btn" data-act="exportAsk" style="background:var(--cream);color:#230b00">書き出す</button></div></div>`:""}
   <div class="week">${wk.map(x=>{const s=addD(S.start,x);return `<button data-act="day" data-v="${x}" class="${cls(x)}" aria-pressed="${x===d}" ${x>c?"disabled":""} aria-label="${jd(s)}">${WD[wday(s)]}<b>${+s.slice(8)}</b></button>`;}).join("")}</div>
   <h2>${d===c?"今日":jd(addD(S.start,d))}のタスク <small>${dn} / ${T.length}</small></h2>
   ${S.ans.focus.includes("self")&&d===c?`<button class="cta" style="margin-bottom:14px" data-act="sos">衝動が来たとき</button>`:""}${T.map(t=>{const on=isDone(d,t.id);return `<div class="task ${on?"done":""}" data-t="${esc(t.id)}"><button class="chk" data-act="tick" data-v="${esc(t.id)}" aria-pressed="${on}"><span class="box">${ic("check")}</span>${ic(t.i)}<span><b>${esc(t.n)}</b><span class="v">${esc(t.v)}</span></span></button><button class="go" data-act="detail" data-v="${esc(t.id)}" aria-label="${esc(t.n)}のやり方">やり方</button></div>`;}).join("")||`<p class="hud">${gap(d)?"続けると決める前の日なので、休みとして数えています。":"この日のタスクはありません。ゆっくり休む日です。"}</p>`}
@@ -691,13 +705,47 @@ function ifsEdit(a){
 }
 function settings(){
   open(`<h1 style="font-size:22px">設定</h1><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
-  <h2>記録の書き出しと取り込み</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末のブラウザーに保存されています。機種変更の前に書き出してください。"}</p><div class="acts"><button class="btn" id="s-out">記録をコピーする</button></div><label class="f">コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
+  <h2>記録を守る</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末の中だけにあります。アプリごと消えた場合に戻せるのは、書き出したファイルだけです。"}</p><p class="mute" style="margin-top:6px">最後の書き出し：${S.exp?jd(iso(new Date(S.exp))):"まだありません"}${window.claude?"":`<br>消されにくくする設定：${safe?"有効":"iPhoneやブラウザーに認められていません"}`}</p><div class="acts"><button class="btn" id="s-out">記録を書き出す</button><button class="btn" id="s-bk">控えから戻す（直近7日分）</button></div>
+  <h2>書き出した記録を取り込む</h2><label class="f">ファイルを選ぶ<input type="file" id="s-file" accept=".txt,.json,text/plain,application/json"></label><label class="f">または、コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
   <h2>表示</h2>${opt("veil","1",S.veil,"block","人に見られても分かりにくくする","「ポルノ」という言葉を画面に出しません")}
   <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
   $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
-  $("#s-out").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast("コピーしました。メモなどに貼って保管してください");}catch(e){const a=$("#s-in");a.value=t;a.focus();a.select();toast("下の欄の文字をコピーしてください");}};
-  $("#s-imp").onclick=()=>{let o=null;try{o=clean(JSON.parse($("#s-in").value));}catch(e){}if(!o?.start)return toast("記録として読み取れませんでした。書き出した文字をすべて貼り付けてください");ask("記録を置きかえますか？","今の記録は消え、貼り付けた記録になります。","置きかえる",()=>{S=o;freeze();save();go();toast("記録を取り込みました");});};
+  $("#s-out").onclick=exportAsk;$("#s-bk").onclick=restore;
+  $("#s-file").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6)return toast("ファイルが大きすぎます。書き出したファイルを選んでください");$("#s-in").value=await f.text();$("#s-imp").click();};
+  $("#s-imp").onclick=()=>{let o=null;try{o=clean(JSON.parse($("#s-in").value));}catch(e){}if(!o?.start)return toast("記録として読み取れませんでした。書き出した文字をすべて貼り付けてください");ask("記録を置きかえますか？","今の記録は控えに残し、取り込んだ記録に切り替えます。","置きかえる",()=>{backup("取り込む前");S=o;freeze();save();go();toast("記録を取り込みました");});};
   $("#s-new").onclick=()=>ask("診断からやり直しますか？","新しいプランを開始するまで、今の記録は残ります。開始すると今回の成績だけが残ります。","やり直す",()=>{UI.draft=newDraft();UI.step=1;go();});
+}
+/* ───────── 記録を守る ───────── */
+let safe=null; // true=消されにくい設定が有効
+async function keepSafe(){
+  if(window.claude||!S?.start) return;
+  try{const st=navigator.storage;safe=await st.persisted();if(!safe)safe=await st.persist();}catch(e){}
+}
+const needExport=()=>!ref&&S.snz!==today()&&Date.now()-Math.max(S.exp,utc(S.start))>=7*864e5;
+const canFile=()=>!window.claude;
+const exported=()=>{S.exp=Date.now();S.snz="";save();if(UI.v==="home"&&!UI.draft)render();};
+async function exportFile(){
+  const name="reboot66-"+today()+".txt",f=new File([JSON.stringify(S)],name,{type:"text/plain"});
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});}catch(e){if(e.name==="AbortError")return;return exportCopy();}exported();toast("書き出しました");return;}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);exported();toast("ファイルに書き出しました");
+}
+async function exportCopy(){
+  const t=JSON.stringify(S);
+  try{await navigator.clipboard.writeText(t);exported();toast("コピーしました。メモアプリなどに貼って保管してください");}
+  catch(e){if(!$("#s-in"))settings();const a=$("#s-in");a.value=t;a.focus();a.select();toast("下の欄の文字をコピーしてください");}
+}
+function exportAsk(){
+  open(`<h1 style="font-size:22px">記録を書き出す</h1><p style="margin-top:8px">${canFile()?"「ファイルに保存」を押し、共有の画面で「"+"“ファイル”に保存"+"」を選んでください。":"コピーして、メモアプリなどに貼って保管してください。"}</p><p class="mute" style="margin-top:8px">日記や衝動の記録も含まれます。人には送らないでください。</p><div class="acts">${canFile()?`<button class="cta" id="x-f">ファイルに保存</button>`:""}<button class="${canFile()?"btn":"cta"}" id="x-c">文字でコピーする</button>${x}</div>`);
+  if($("#x-f"))$("#x-f").onclick=async()=>{await exportFile();close();};$("#x-c").onclick=async()=>{await exportCopy();if(!$("#s-in"))close();};
+}
+function peek(t){ // 控えの中身の要約
+  let o=null;try{o=clean(JSON.parse(t));}catch(e){}if(!o?.start)return null;
+  const k=S;S=o;const q={o,pt:points(),n:Object.values(o.log).reduce((a,l)=>a+Object.keys(l.done).length,0)};S=k;return q;
+}
+function restore(){
+  const L=backups().map(b=>({b,q:peek(b.s)})).filter(z=>z.q).reverse();
+  open(`<h1 style="font-size:22px">控えから戻す</h1><p class="mute" style="margin:8px 0 14px">選んだ時点の記録に戻します。${S?.start?"今の記録も控えに残すので、あとで戻せます。":""}</p>${L.map((z,i)=>`<button class="opt" data-r="${i}">${ic("loop")}<span><b>${z.b.op?jd(z.b.d)+" "+hm(new Date(z.b.at).getHours()*60+new Date(z.b.at).getMinutes())+"　"+esc(z.b.op):jd(z.b.d)+"の控え"}</b><small>${z.q.pt.toLocaleString()} pt、達成${z.q.n}回</small></span></button>`).join("")||`<p>控えはまだありません。明日から1日1つずつたまります。</p>`}<div class="acts">${x}</div>`);
+  dlg.querySelectorAll("[data-r]").forEach(e=>e.onclick=()=>{const z=L[+e.dataset.r],exp=S?.exp||0;ask("この記録に戻しますか？",`${jd(z.b.d)}の控えです。それよりあとの記録は、今の控えの中だけに残ります。`,"戻す",()=>{backup("戻す前");S=z.q.o;S.exp=Math.max(S.exp,exp);freeze();save();UI.draft=null;UI.step=0;UI.v="home";UI.d=null;go();toast("控えから戻しました");});});
 }
 /* ───────── 操作 ───────── */
 function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q-name").value;if($("#q-why"))q.why=$("#q-why").value;if($("#q-now")){q.bed=$("#q-bed").value||q.bed;q.now=$("#q-now").value||q.now;q.goal=$("#q-goal").value||q.goal;}}
@@ -709,11 +757,11 @@ const ACT={
   block(v){UI.draft.block=v;render();},level(v){UI.draft.level=v;render();},
   sel(v){const f=UI.draft.sel,i=f.indexOf(v);i>=0?f.splice(i,1):f.push(v);render();},
   trig(v){const[a,t]=v.split(":");keepInputs();UI.draft.tr[a]=t;render();},freq(v){keepInputs();UI.draft.freq=v;render();},pace(v){keepInputs();UI.draft.pace=v;render();},budget(v){keepInputs();UI.draft.budget=v;render();},
-  detail,sos,courses,ifs:ifsEdit,x(){},veil(v,b){S.veil=!S.veil;b.setAttribute("aria-pressed",S.veil);save();render();},
+  exportAsk,restore,later(){S.snz=today();save();render();},detail,sos,courses,ifs:ifsEdit,x(){},veil(v,b){S.veil=!S.veil;b.setAttribute("aria-pressed",S.veil);save();render();},
   chk(v,b){const k=b.dataset.k,o=S.chk[k]=S.chk[k]||{},n=+v[1];if(o[v[0]]===n)delete o[v[0]];else o[v[0]]=n;save();render();},
   miss(v){const[k,i]=v.split(":"),o=S.miss[k]=S.miss[k]||{};if(o[i])delete o[i];else o[i]=1;save();render();},
   seg(v){UI.seg=v;render();},from(v){UI.draft.from=+v;render();},
-  start(){const o=planPreview(UI.draft);if(S?.start&&points()>0)o.past=[{start:S.start,pt:points(),full:fullDays()},...S.past];if(S?.note)Object.assign(o,{note:S.note,chk:S.chk,urge:S.urge});S=o;Object.assign(UI,{draft:null,step:0,v:"home",d:null,wk:null,hab:null});save();go();},
+  start(){backup("やり直す前");const o=planPreview(UI.draft);if(S?.start&&points()>0)o.past=[{start:S.start,pt:points(),full:fullDays()},...S.past];if(S?.note)Object.assign(o,{note:S.note,chk:S.chk,urge:S.urge});S=o;keepSafe();Object.assign(UI,{draft:null,step:0,v:"home",d:null,wk:null,hab:null});save();go();},
   early(){S.start=today();save();render();},keep(){freeze();S.ext=Math.min(rawDay(),MAXD-1);UI.d=null;save();go();toast("今日から続きが始まりました");},again(){UI.draft=newDraft();UI.step=1;go();},
   tab(v){Object.assign(UI,{v,d:null,wk:null});go();},settings,close,
   day(v){UI.d=+v===rawDay()?null:+v;render();},cal(v){UI.v="home";UI.d=+v===rawDay()?null:+v;go();document.querySelector(".week").scrollIntoView();},
@@ -726,7 +774,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
 document.addEventListener("input",e=>{if(e.target.id==="cw"){UI.cw=+e.target.value;const y=e.target,sec=y.closest("section"),q=UI.draft,k=S;if(q)S=planPreview(q);const z=S.habits.find(a=>a.id===UI.hab)||S.habits[0],t=document.createElement("div");t.innerHTML=chart(z,q?0:Math.floor(cur()/7));sec.querySelector("svg.chart").replaceWith(t.querySelector("svg"));y.previousSibling.textContent=t.querySelector("label").firstChild.textContent;sec.querySelector("p.mute").textContent=t.querySelector("p.mute").textContent;S=k;}else keepInputs();});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q-name"&&!e.isComposing)ACT.next();});
 let seen=today();
-const dayCheck=()=>{if(S?.start&&seen!==today()){seen=today();freeze();UI.d=null;if(!typing()&&!dlg.open)render();}};
+const dayCheck=()=>{if(S?.start&&seen!==today()){seen=today();backup();freeze();UI.d=null;if(!typing()&&!dlg.open)render();}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck();});setInterval(dayCheck,30000);
 /* ───────── 起動 ───────── */
 (async()=>{
@@ -734,7 +782,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck()
   try{hot?.snapshot(()=>{keepInputs();return {ui:UI};});}catch(e){}
   const back=d=>{if(d?.ui?.v&&VIEW[d.ui.v]&&(!d.ui.draft||d.ui.draft.tr))Object.assign(UI,d.ui);};
   try{back(hot?.data);}catch(e){}
-  S=local();freeze();
+  S=local();backup();freeze();keepSafe();
   if(S?.start)render();
   const c=connect().catch(()=>{});
   if(!S?.start){await Promise.race([c,new Promise(r=>setTimeout(r,window.claude?.use?10000:0))]);if(!$("#nav").hidden)return;render();}
