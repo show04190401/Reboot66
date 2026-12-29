@@ -21,3 +21,4 @@
 - 女性の絵は `hero-f.webp` と `scenes-f.webp`（並びと大きさは男性と同じ）。claude.ai 版には絵6枚（`moves.webp`・`moves-f.webp` を含む）を一緒に送る。
 - 筋トレとストレッチの種目は `MOVE`。絵は360×360を横4・縦2に並べた `moves.webp`・`moves-f.webp`。
 - 触感のスイッチは、ボタンに直接重ねない（iPhoneでスクロールが止まり、なぞっただけで押される）。必ず `label.hp` で指を受け、中の `input` は `pointer-events:none` にする。
+- 今週の課題（`COURSE`）を変えたら、同じ並びの `MSH`（やり方）も変える。「|」の後ろは `MSGO` のつなぎ先。
