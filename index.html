@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>リブート66</title>
-<meta name="claude:search" content="リブート66は、66日間の習慣づくりをゲームのように進める日本語アプリ。診断に答えると週ごとに少しずつ量が増えるプランができ、毎日のタスクにチェックするとポイントがたまってランクの紋章が育つ。記録カレンダー、分野別グラフ、集中タイマー、深呼吸ガイド、衝動をやり過ごす10分ガイド、日記つき。精神力・心の余裕・ポルノ断ちの10週間コースがある。黒地にオレンジの発光枠のゲーム画面風。習慣トラッカー、ハビットトラッカー。">
+<meta name="claude:search" content="リブート66は、66日間の習慣づくりをゲームのように進める日本語アプリ。診断に答えると週ごとに少しずつ量が増えるプランができ、毎日のタスクにチェックするとポイントがたまってランクの紋章が育つ。記録カレンダー、分野別グラフ、集中タイマー、深呼吸ガイド、衝動をやり過ごす10分ガイド、日記つき。精神力・心の余裕・自制心の10週間コースがある。黒地にオレンジの発光枠のゲーム画面風。習慣トラッカー、ハビットトラッカー。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140803">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -237,7 +237,7 @@ const CAT={
  good:{n:"よかったことを3つ書く",i:"thanks",a:"mind",k:"none",u:"",f:3,g:5},
  light:{n:"朝の光を浴びる",i:"light",a:"mind",k:"num",u:"分",s:5,e:15,t:5,f:5},
  pen:{n:"日記を書く",i:"pen",a:"mind",k:"none",u:"",f:4,g:6},
- porn:{n:"ポルノを見ない",i:"block",a:"self",k:"none",u:"",f:3,g:7},
+ porn:{n:"誘惑に乗らない",i:"block",a:"self",k:"none",u:"",f:3,g:7},
  nobed:{n:"寝室にスマホを置かない",i:"phone",a:"self",k:"none",u:"",f:4,g:7},
  cut:{n:"スマホを終える",i:"clock",a:"self",k:"time",u:"までに",f:6},
  swap:{n:"代わりの行動をする",i:"swap",a:"self",k:"none",u:"",f:4,g:6},
@@ -255,7 +255,7 @@ const CAT={
  smoke:{n:"たばこを吸わない",i:"block",a:"self",k:"none",u:"",f:2,g:7},
  sake:{n:"お酒を飲まない",i:"block",a:"self",k:"none",u:"",f:2,g:5},
  game:{n:"ゲームの時間を決める",i:"clock",a:"self",k:"num",u:"時間以内",s:2,e:1,t:.5,f:7}};
-const FOCUS=[["will","精神力をつける","決めたことを守り、誘惑に流されない力","gym"],["mind","心の余裕をつくる","不安やいら立ちを減らし、落ち着く時間をつくる","mind"],["self","ポルノをやめる・減らす","きっかけを減らし、衝動をやり過ごす","block"],["body","体づくり","運動の習慣をつける","gym"],["rest","早寝早起き","生活のリズムを整える","sun"],["food","食事を見直す","水・野菜・間食の習慣","veg"],["aim","勉強・自己成長","勉強や読書の時間をつくる","study"],["tie","人とのつながり","家族や友人との時間を増やす","talk"]];
+const FOCUS=[["will","精神力をつける","決めたことを守り、誘惑に流されない力","gym"],["mind","心の余裕をつくる","不安やいら立ちを減らし、落ち着く時間をつくる","mind"],["self","自制心を取り戻す","やめたい習慣のきっかけを減らし、衝動をやり過ごす","block"],["body","体づくり","運動の習慣をつける","gym"],["rest","早寝早起き","生活のリズムを整える","sun"],["food","食事を見直す","水・野菜・間食の習慣","veg"],["aim","勉強・自己成長","勉強や読書の時間をつくる","study"],["tie","人とのつながり","家族や友人との時間を増やす","talk"]];
 const BLOCK=[["time","時間がない","「分」で計るタスクを4割短くしました","clock"],["quit","続かない","タスクを5個以下にしぼりました","loop"],["tired","疲れている","早く布団に入るタスクを加えました","tired"],["what","何から始めるか分からない","水と起床の2つを土台に入れました","ask"]];
 const LEVEL=[["easy","ゆっくり","習慣は5個まで、量も軽め",5,.7],["norm","ふつう","習慣は8個まで、無理のない量から",8,1],["hard","しっかり","習慣は11個まで、最初から多め",11,1.3]];
 /* ───────── 習慣ごとの詳しい内容：なぜ・やり方・最低ライン・コツ ───────── */
@@ -283,7 +283,7 @@ const HOW={
  light:["朝の光は体内時計を整え、夜の眠りを助けます。",["起きて1時間以内に外へ出る","日陰でもよいので外の光を浴びる","遠くの景色を見る"],"窓を開けて外を1分見る","散歩やごみ出しと一緒にします。太陽を直接見ないでください。"],
  good:["不足ばかりに向きがちな注意を、あるものへ向け直す練習です。",["今日よかったことを3つ思い出す","それぞれ「なぜ起きたか」を一言そえる","日記に書く"],"1つだけ思い出す","「昼ご飯がおいしかった」くらい小さくて十分です。"],
  pen:["書くと、気分やきっかけの流れが見えるようになります。",["起きたことを1つ","そのときの気持ちを1つ","明日ためすことを1つ"],"今日の気分を一言","上手に書く必要はありません。"],
- porn:["使う回数を減らすには、我慢の強さより「きっかけを減らす」「代わりを決める」「見ない日を増やす」ことが役立ちます。",["見ない日を朝に確認する","きっかけになるアプリやサイトを、開きにくくしておく","したくなったら「衝動が来たとき」を開く","見てしまっても、きっかけを1つ記録して次に進む"],"まず10分だけ先に延ばす","見てしまった日があっても、積み上げた日は消えません。責めるより、きっかけを1つ減らします。"],
+ porn:["使う回数を減らすには、我慢の強さより「きっかけを減らす」「代わりを決める」「守る日を増やす」ことが役立ちます。",["守る日を朝に確認する","きっかけになるアプリやサイトを、開きにくくしておく","したくなったら「衝動が来たとき」を開く","流されても、きっかけを1つ記録して次に進む"],"まず10分だけ先に延ばす","流された日があっても、積み上げた日は消えません。責めるより、きっかけを1つ減らします。"],
  nobed:["寝る前、1人、布団の中、スマホ。この組み合わせを崩すのがいちばん効きます。",["充電場所を寝室の外に決める","目覚まし時計を別に用意する","寝る30分前にスマホを充電場所へ置く"],"布団から手の届かない所に置く","家族と同じ場所で充電すると続きやすくなります。"],
  cut:["疲れた夜は判断が弱くなります。使う時刻を先に決めておくと、迷わずにすみます。",["終わる時刻の10分前にアラームを鳴らす","必要な連絡を済ませる","充電場所に置く","本・風呂・ストレッチに移る"],"決めた時刻に画面を1度閉じる","iPhoneの「スクリーンタイム」の休止時間も使えます。"],
  block:["見えなければ、思い出す回数が減ります。",["きっかけになるアカウントやアプリを1つ選ぶ","フォローを外す、消す、または制限をかける","iPhoneは「スクリーンタイム」→「コンテンツとプライバシーの制限」でWebの内容を制限できる"],"1つだけミュートする","解除用のコードは、信頼できる人に決めてもらうと効果が続きます。"],
@@ -321,14 +321,14 @@ const COURSE={
   ["頼る・つながる","1人で抱えないことも力です。",["雑談できる人に連絡する","小さなことを1つ頼む","感謝を1人に伝える"]],
   ["楽しみを予定に入れる","楽しみは、余った時間ではなく先に予定へ入れます。",["好きなことを10個書く","1つを今週の予定に入れる","終わったあとの気分を記録する"]],
   ["余裕の守り方","自分に効いた方法を、いつでも使える形に残します。",["効いた方法を3つ選ぶ","余裕が減ったときのサインを書く","サインが出たらやることを1つ決める"]]]],
- self:["ポルノ断ち","block",[
-  ["きっかけを知る","まず、いつ・どこで・どんな気分のときに見ているかを調べます。責めるためではなく、対策を決めるためです。",["衝動が来たら、毎回場面を記録する","多い時間帯を1つ見つける","やめたい理由を書く"]],
+ self:["自制心","block",[
+  ["きっかけを知る","まず、いつ・どこで・どんな気分のときに流されるかを調べます。責めるためではなく、対策を決めるためです。",["衝動が来たら、毎回場面を記録する","多い時間帯を1つ見つける","やめたい理由を書く"]],
   ["見えなくする","その場の我慢に頼らず、開くまでの手間を増やします。",["保存したものとブックマークを消す","きっかけになるアカウントを外す","スクリーンタイムでWebの制限をかける"]],
   ["夜を変える","夜・1人・布団・スマホの組み合わせを崩します。",["寝室の外に充電場所をつくる","目覚まし時計を用意する","寝る前30分にすることを決める"]],
   ["波をやり過ごす","衝動は波のように強まり、多くは時間とともに弱まります。消そうとせず、通り過ぎるのを待ちます。",["「衝動が来たとき」を1回使う","衝動を体のどこで感じるか観察する","10分後の強さを記録する"]],
   ["代わりを持つ","衝動の裏には、退屈・ストレス・孤独・疲れがあることが多いものです。それぞれに代わりを用意します。",["退屈なときの代わりを決める","ストレスのときの代わりを決める","孤独なときに連絡する人を決める"]],
   ["体を整える","眠りと運動が足りていると、衝動に振り回されにくくなります。",["7時間眠る日を3日つくる","運動を2回する","昼のうちに外へ出る"]],
-  ["見てしまったあと","「もう台無しだ」と考えると続けて見やすくなります。1回は1回として、そこで止めます。",["見てしまったときの最初の行動を決める（画面を閉じて部屋を出る）","きっかけを1つ記録する","その日の残りの習慣を1つやる"]],
+  ["流されたあと","「もう台無しだ」と考えると続けて流されやすくなります。1回は1回として、そこで止めます。",["流されたときの最初の行動を決める（画面を閉じて部屋を出る）","きっかけを1つ記録する","その日の残りの習慣を1つやる"]],
   ["空いた時間を使う","やめて生まれた時間を、大事にしたいことへ向けます。",["空いた時間でやることを1つ選ぶ","週に2回、予定に入れる","人と会う予定を1つ入れる"]],
   ["危ない場面に備える","出張、休日、飲んだあとなど、崩れやすい日を先に決めておきます。",["崩れやすい場面を3つ書く","それぞれ「もし〜なら、〜する」を書く","信頼できる人に、続けていることを話すか考える"]],
   ["これからの決まり","66日後も続けるための、自分の決まりを仕上げます。",["残す制限と習慣を選ぶ","きっかけの記録を見返す","またつまずいたときの戻り方を書く"]]]]};
@@ -336,7 +336,7 @@ const COURSE={
 const ASK={
  will:["どんなときに崩れやすいですか？",[["start","始めるまでが長い","two",["やる気が出ないと感じたら","2分だけ手をつける"]],["stop","三日坊主になる","promise",["サボった日の翌日は","最低ラインだけやる"]],["tempt","誘惑に負ける","wait",["つい手が伸びそうになったら","立ち上がって10分待つ"]],["tough","きついとすぐやめる","focus1",["やめたくなったら","あと1分だけ続けてから決める"]]]],
  mind:["余裕がなくなる主な原因は？",[["busy","やることが多すぎる","space",["頭がいっぱいになったら","全部書き出して1つだけ選ぶ"]],["people","人間関係","breath",["人の言葉にいら立ったら","6秒数えて、その場を離れる"]],["worry","先の不安","worry",["心配が止まらなくなったら","紙に書いて、続きは明日の決めた時刻に考える"]],["sleep","疲れ・睡眠不足","bed",["夜に気分が沈んだら","結論を出さずに先に寝る"]]]],
- self:["いちばん見たくなる場面は？",[["night","寝る前の布団の中","nobed",["布団でスマホを触りたくなったら","スマホを別の部屋に置き、ゆっくり10回息を吐く"]],["bored","暇なとき・1人のとき","swap",["暇で見たくなったら","外に出て10分歩く"]],["stress","ストレスがたまったとき","breath",["ストレスで見たくなったら","深呼吸を4回して、シャワーを浴びる"]],["sns","SNSや動画の途中","block",["SNSで刺激的なものが出てきたら","アプリを閉じて立ち上がる"]]]]};
+ self:["いちばん流されやすい場面は？",[["night","寝る前の布団の中","nobed",["布団でスマホを触りたくなったら","スマホを別の部屋に置き、ゆっくり10回息を吐く"]],["bored","暇なとき・1人のとき","swap",["暇で流されそうになったら","外に出て10分歩く"]],["stress","ストレスがたまったとき","breath",["ストレスで流されそうになったら","深呼吸を4回して、シャワーを浴びる"]],["sns","SNSや動画の途中","block",["SNSで気になるものが出てきたら","アプリを閉じて立ち上がる"]]]]};
 const TRIG=[["night","寝る前"],["bored","退屈"],["stress","ストレス"],["lonely","孤独"],["tired","疲れ"],["sns","SNS・動画"]];
 const CHK=[["c","心の余裕","ない","ある"],["w","やり切る力","弱い","強い"],["u","衝動の強さ","弱い","強い"]];
 /* ───────── 診断の質問：段階・質問・補足・選択肢（m=選べる数、なければ1つ） ───────── */
@@ -347,7 +347,7 @@ const QX={
  goal:{q:"体について、いちばん変えたいことは？",o:[["fat","体を引きしめたい","walk"],["mus","筋肉と力をつけたい","gym"],["sta","体力をつけたい","run"],["ene","疲れにくくなりたい","light"],["look","見た目を整えたい","star"]]},
  fit:{q:"今、どのくらい体を動かしていますか？",o:[["none","ほとんど動かしていない","tired"],["stop","始めても続かなかった","loop"],["some","ときどき動かしている","walk"],["act","よく動かしている","run"]]},
  hurt:{q:"体のことで、気をつける点はありますか？",s:"合わない運動をプランから外します。選んだ内容は保存しません。",m:9,o:[["leg","ひざ・足・股関節の痛み"],["back","腰・背中の痛み"],["arm","肩・腕の痛み"],["heart","心臓や呼吸の病気"],["baby","妊娠中・産後"],["other","そのほか、運動の制限がある"]],none:"特にない"},
- quit:{q:"やめたい、減らしたいものは？",s:"選んだものは、少しずつ減らす習慣としてプランに入ります。",m:9,o:[["porn","ポルノ","block"],["phone","SNS・動画の見すぎ","phone"],["game","ゲームのしすぎ","clock"],["nofood","ジャンクフード・間食","nofood"],["sake","お酒","block"],["smoke","たばこ","block"]],none:"特にない"},
+ quit:{q:"やめたい、減らしたいものは？",s:"選んだものは、少しずつ減らす習慣としてプランに入ります。",m:9,o:[["porn","ひとりのときの誘惑","block"],["phone","SNS・動画の見すぎ","phone"],["game","ゲームのしすぎ","clock"],["nofood","ジャンクフード・間食","nofood"],["sake","お酒","block"],["smoke","たばこ","block"]],none:"特にない"},
  sleep:{q:"最近の睡眠は？",o:[["good","よく眠れて、すっきり起きられる","sun"],["ok","まあまあ。もう少し良くしたい","moon"],["bad","寝つけない、途中で目が覚める","tired"],["mess","寝る時刻がばらばら","clock"]]},
  food:{q:"ふだんの食事は？",o:[["good","だいたいバランスよく食べている","veg"],["try","気をつけているが続かない","loop"],["shop","コンビニや外食が多い","nofood"],["any","あまり考えていない","ask"]]},
  day:{q:"毎日の予定は、どのくらい決まっていますか？",o:[["same","ほぼ毎日同じ","check"],["most","だいたい同じで、たまに変わる","plan"],["vary","日によってかなり違う","swap"],["shift","夜勤やシフト勤務がある","moon"]]},
@@ -383,15 +383,16 @@ let ref=null, wt=null, busy=false, dirty=false;
 const isDate=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\d$/.test(s);
 const num=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?+v:d;
 function cleanHab(h){
-  return {id:String(h.id),n:String(h.n||"習慣").slice(0,40),i:IC[h.i]?h.i:"star",a:AREA[h.a]?h.a:"aim",k:["num","time","none"].includes(h.k)?h.k:"none",u:String(h.u||"").slice(0,10),s:num(h.s,0),e:num(h.e,0),t:Math.max(.01,num(h.t,1)),days:[...new Set((Array.isArray(h.days)?h.days:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))],more:[...new Set((Array.isArray(h.more)?h.more:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))],m:String(h.m||"").slice(0,600)};
+  return {id:String(h.id),n:soft(String(h.n||"習慣").slice(0,40)),i:IC[h.i]?h.i:"star",a:AREA[h.a]?h.a:"aim",k:["num","time","none"].includes(h.k)?h.k:"none",u:String(h.u||"").slice(0,10),s:num(h.s,0),e:num(h.e,0),t:Math.max(.01,num(h.t,1)),days:[...new Set((Array.isArray(h.days)?h.days:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))],more:[...new Set((Array.isArray(h.more)?h.more:[]).map(Number).filter(x=>x>=0&&x<7&&x%1===0))],m:String(h.m||"").slice(0,600)};
 }
+const SOFT=[["ポルノを見ない","誘惑に乗らない"],["暇で見たくなったら","暇で流されそうになったら"],["ストレスで見たくなったら","ストレスで流されそうになったら"],["SNSで刺激的なものが出てきたら","SNSで気になるものが出てきたら"]],soft=t=>SOFT.find(z=>z[0]===t)?.[1]||t; // 前の版で保存した言葉を直す
 function clean(o){ // 外から来た記録を、使える形だけにそろえる
   if(!o||typeof o!=="object") return null;
-  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],veil:!!o.veil,exp:num(o.exp,0),snz:isDate(o.snz)?o.snz:"",ext:o.ext>=DAYS&&o.ext<MAXD?o.ext|0:0,best:clamp(num(o.best,0)|0,0,6),past:[]};
-  for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<MAXD)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:String(p.n||""),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
+  const r={id:String(o.id||""),at:num(o.at,0),name:String(o.name||"").slice(0,20),start:isDate(o.start)?o.start:null,ans:{focus:[],block:"what",level:"norm",...(o.ans||{})},habits:(Array.isArray(o.habits)?o.habits:[]).filter(h=>h&&h.id).map(cleanHab),log:{},note:{},chk:{},miss:{},urge:[],exp:num(o.exp,0),snz:isDate(o.snz)?o.snz:"",ext:o.ext>=DAYS&&o.ext<MAXD?o.ext|0:0,best:clamp(num(o.best,0)|0,0,6),past:[]};
+  for(const k in o.log||{}){const d=+k,l=o.log[k];if(!(d>=0&&d<MAXD)||!l)continue;const x={done:{}};for(const i in l.done||{})if(l.done[i])x.done[i]=1;if(Array.isArray(l.plan))x.plan=l.plan.filter(p=>p&&p.id).map(p=>({id:String(p.id),n:soft(String(p.n||"")),v:String(p.v||""),i:IC[p.i]?p.i:"star",a:AREA[p.a]?p.a:"aim"}));r.log[d]=x;}
   for(const k in o.note||{})if(isDate(k)&&o.note[k])r.note[k]=String(o.note[k]).slice(0,4000);
   r.ans.focus=(Array.isArray(r.ans.focus)?r.ans.focus:[]).filter(a=>AREA[a]);r.ans.why=String(r.ans.why||"").slice(0,300);
-  const tr={},plans={};for(const a in COURSE){const t=r.ans.tr?.[a];if(ASK[a][1].some(x=>x[0]===t))tr[a]=t;const f=r.ans.ifs?.[a];if(Array.isArray(f))plans[a]=[String(f[0]||"").slice(0,80),String(f[1]||"").slice(0,120)];}r.ans.tr=tr;r.ans.ifs=plans;
+  const tr={},plans={};for(const a in COURSE){const t=r.ans.tr?.[a];if(ASK[a][1].some(x=>x[0]===t))tr[a]=t;const f=r.ans.ifs?.[a];if(Array.isArray(f))plans[a]=[soft(String(f[0]||"").slice(0,80)),String(f[1]||"").slice(0,120)];}r.ans.tr=tr;r.ans.ifs=plans;
   const A=r.ans;if(!TYPES[A.type])delete A.type;if(!WAY[A.way])delete A.way;A.vow=VOW.includes(A.vow?.n)&&isDate(A.vow.at)?{n:A.vow.n,at:A.vow.at}:null;A.no=(Array.isArray(A.no)?A.no:[]).filter(k=>CAT[k]);
   for(const k in o.chk||{})if(isDate(k)&&o.chk[k]){const x={};for(const[c]of CHK){const v=o.chk[k][c];if(v>=1&&v<=5)x[c]=v|0;}r.chk[k]=x;}
   for(const k in o.miss||{})if(/^(will|mind|self)-\d{1,3}$/.test(k)){r.miss[k]={};for(const i of [0,1,2])if(o.miss[k]?.[i])r.miss[k][i]=1;}
@@ -581,9 +582,9 @@ function onboard(){
   if(k==="heard") return heard(q,bk);
   if(k==="type"){const T=TYPES[typeOf(q)],W=WAY[q.x.way];return `<div class="row">${bk}<p class="sys">[SYSTEM] あなたのタイプ</p></div><div class="sigil">${ic(T[1])}</div><section class="hud" style="text-align:center"><h1>${T[0]}</h1><p style="margin-top:8px">${T[2]}</p></section><section class="hud"><p class="or"><b>強み</b></p><p>${T[3]}</p><p class="or" style="margin-top:12px"><b>気をつけること</b></p><p>${T[4]}</p><p class="or" style="margin-top:12px"><b>${W[0]}</b></p><p>${W[1]}</p></section><p class="mute" style="margin-top:12px">選んだ回答から分けたもので、性格の検査ではありません。</p>`+foot("次へ",true);}
   if(k==="vow") return `<div class="row">${bk}<p class="sys">[SYSTEM] 自分との約束</p></div><h1 style="margin:6px 0 18px">まず何日、続けますか？</h1>${vowPick(q.vow)}${q.signed?`<div class="signed"><b>署名しました</b><br>${esc(q.name.trim()||"プレイヤー")}　${jd(today())}</div>${foot("プランを見る",true)}`:`<div class="foot"><div>${HOLD}<button class="skip" data-act="novow">約束を決めずに進む</button></div></div>`}`;
-  if(k==="focus") return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">3つまで選べます。選んだ分野には、くわしい質問と10週間のコースがつきます（精神力・心の余裕・ポルノ）。</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
+  if(k==="focus") return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">3つまで選べます。選んだ分野には、くわしい質問と10週間のコースがつきます（精神力・心の余裕・自制心）。</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
   if(k==="block") return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
-  if(COURSE[k]) return head+`<p class="or"><b>${COURSE[k][0]}</b></p><h1 style="margin-bottom:18px">${ASK[k][0]}</h1>`+ASK[k][1].map(f=>opt("trig",k+":"+f[0],q.tr[k]===f[0],CAT[f[2]].i,f[1])).join("")+(k==="self"?`<h2>今、見ている日はどのくらい？</h2>${seg("freq",FREQ,q.freq,1)}<h2>進め方</h2>${opt("pace","step",q.pace==="step","plan","見ない日を少しずつ増やす","今の日数から始めて、第10週で毎日にします")}${opt("pace","all",q.pace==="all","block","初日から毎日見ない","最初から週7日を目標にします")}<label class="f">やめたい理由（書かなくてもよい）<textarea id="q-why" maxlength="300" style="min-height:90px" placeholder="例：寝不足をなくしたい。大切な人との時間を増やしたい。">${esc(q.why)}</textarea></label><p class="mute">衝動が来たときの画面に表示します。</p>`:"")+foot("次へ",!!q.tr[k]&&(k!=="self"||!!q.freq));
+  if(COURSE[k]) return head+`<p class="or"><b>${COURSE[k][0]}</b></p><h1 style="margin-bottom:18px">${ASK[k][0]}</h1>`+ASK[k][1].map(f=>opt("trig",k+":"+f[0],q.tr[k]===f[0],CAT[f[2]].i,f[1])).join("")+(k==="self"?`<h2>今、流されてしまう日はどのくらい？</h2>${seg("freq",FREQ,q.freq,1)}<h2>進め方</h2>${opt("pace","step",q.pace==="step","plan","守る日を少しずつ増やす","今の日数から始めて、第10週で毎日にします")}${opt("pace","all",q.pace==="all","block","初日から毎日守る","最初から週7日を目標にします")}<label class="f">やめたい理由（書かなくてもよい）<textarea id="q-why" maxlength="300" style="min-height:90px" placeholder="例：寝不足をなくしたい。大切な人との時間を増やしたい。">${esc(q.why)}</textarea></label><p class="mute">衝動が来たときの画面に表示します。</p>`:"")+foot("次へ",!!q.tr[k]&&(k!=="self"||!!q.freq));
   if(k==="time") return head+`${q.x.day==="shift"?`<h1>1日に使える時間は？</h1><p class="mute" style="margin-top:8px">シフトに合わせて、時刻を決める習慣は入れません。</p>`:`<h1>生活の時間を教えてください</h1><p class="mute" style="margin:8px 0 10px">66日かけて、今の時間から目標へ少しずつ近づけます</p><label class="f">今、起きている時間<input id="q-now" type="time" value="${q.now}"></label><label class="f">起きたい時間<input id="q-goal" type="time" value="${q.goal}"></label><label class="f">今、寝ている時間<input id="q-bed" type="time" value="${q.bed}"></label><h2>1日に使える時間</h2>`}${seg("budget",BUDGET,q.budget,1)}`+foot("次へ",true);
   if(k==="level") return head+`<h1 style="margin-bottom:18px">どのくらいの強さで進めますか？</h1>`+LEVEL.map((f,i)=>opt("level",f[0],q.level===f[0],["walk","run","gym"][i],f[1],f[2])).join("")+foot("習慣を見る",true);
   if(k==="pick"){const P=q.habits.filter(h=>q.sel.includes(h.id));return head+`<h1>${q.sel.length}個の習慣で始めます</h1><p class="mute" style="margin:8px 0 18px">時間で計る習慣は、第1週で1日平均 約${Math.round(minutes(P,0))}分です。毎日全部ではなく、曜日ごとに分けて行います。合わないものは外してください。</p>`+[...q.habits].sort((a,b)=>q.first.includes(b.id)-q.first.includes(a.id)).map(h=>{const a=daysAt(h,0).length,b=daysAt(h,9).length,z=x=>x.replace(/までに$|以内$/,"");return opt("sel",h.id,q.sel.includes(h.id),h.i,h.n,(h.k==="none"?"":(val(h,0)===val(h,9)?val(h,0):z(val(h,0))+"から"+z(val(h,9))+"へ")+"、")+(a===b?"週"+a+"日":"週"+a+"日から"+b+"日へ"));}).join("")+foot("プランをつくる",q.sel.length>0);}
@@ -600,7 +601,7 @@ function heard(q,bk){ // 回答をまとめて返し、最初の3つの行動を
   ${[["今夜",night?"phone":"check",night?"スマホを寝室の外で充電する":"明日使うものを出しておく",night?"寝る前の時間が空き、朝も起きやすくなります。":"始めるまでの手間を1つ減らします。"],["1日目","star",f.n+(f.v?"　"+f.v:""),"最初の1つだけで十分です。"],["今週","loop",i?i[1]:"毎日、同じ時刻にアプリを開く",i?"「"+i[0]+"」の合図で行います。":"決まった時刻が合図になります。"]].map(z=>`<div class="tick3"><b>${z[0]}</b>${ic(z[1])}<div><b>${esc(z[2])}</b><p>${esc(z[3])}</p></div></div>`).join("")}`+foot("次へ",true);
 }
 const foot=(t,ok,act="next")=>`<div class="foot"><div><button class="cta" data-act="${act}" ${ok?"":"disabled"}>${t}</button></div></div>`;
-function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr),type:typeOf(q),way:q.x.way,vow:q.signed?{n:q.vow,at:today()}:null,no:q.no},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],veil:!!S?.veil,exp:S?.exp||0,snz:"",ext:0,best:0,past:S?.past||[]};}
+function planPreview(q){return {id:"r"+Date.now(),at:0,name:q.name.trim()||"プレイヤー",start:addD(today(),q.from),ans:{focus:q.focus,block:q.block,level:q.level,why:q.why.trim(),tr:q.tr,ifs:plansFor(q.tr),type:typeOf(q),way:q.x.way,vow:q.signed?{n:q.vow,at:today()}:null,no:q.no},habits:q.habits.filter(h=>q.sel.includes(h.id)),log:{},note:{},chk:{},miss:{},urge:[],exp:S?.exp||0,snz:"",ext:0,best:0,past:S?.past||[]};}
 function result(q){
   const keep=S;S=planPreview(q);
   const st=areaStats(),b=BLOCK.find(x=>x[0]===q.block),L=LEVEL.find(x=>x[0]===q.level),h=S.habits.find(x=>x.id===UI.hab)||S.habits[0];
@@ -691,17 +692,16 @@ function urges(){
   const cnt=TRIG.map(t=>[t[1],U.filter(u=>u.tr===t[0]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=cnt[0]?.[1]||1;
   const T=[["朝 5〜11時",5,11],["昼 11〜17時",11,17],["夜 17〜23時",17,23],["深夜 23〜5時",23,29]].map(b=>[b[0],U.filter(u=>{let h=new Date(u.at).getHours();if(h<5)h+=24;return h>=b[1]&&h<b[2];}).length]).filter(x=>x[1]),tm=Math.max(1,...T.map(x=>x[1]));
   const bar=(l,m)=>l.map(x=>`<div class="hb"><span>${x[0]}</span><i><b style="width:${x[1]/m*100}%"></b></i><span>${x[1]}回</span></div>`).join("");
-  return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${clear}</span>見なかった日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">見なかった日は、「見てしまった」の記録がない日を数えています。</p></section>`;
+  return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${clear}</span>守れた日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">守れた日は、「流されてしまった」の記録がない日を数えています。</p></section>`;
 }
 function tools(){
   const o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
   return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>1人で抱えないために</h2><p>落ち込みや不安が2週間以上続く、または、やめたいのにやめられず生活や仕事、人間関係に支障が出ているときは、意志の弱さの問題ではありません。心療内科・精神科や、お住まいの地域の精神保健福祉センター（依存の相談もできます）に相談してください。このアプリは治療の代わりにはなりません。</p><p style="margin-top:10px">こころの健康相談統一ダイヤル <a href="tel:0570064556">0570-064-556</a><br>よりそいホットライン（24時間・無料） <a href="tel:0120279338">0120-279-338</a><br><span class="mute">統一ダイヤルの受付時間は都道府県によって違います。</span></p><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。66日が終わったあとは、そのまま続けるか、新しいプランを作るかを選べます。</p>`;
 }
-const veil=h=>S?.veil?h.replace(/ポルノを見ない/g,"約束を守る").replace(/ポルノを(やめる・減らす)/g,"習慣を$1").replace(/ポルノ断ち/g,"自制").replace(/ポルノ/g,"対象"):h;
 const VIEW={home,plan,record,tools};
 function render(){
   const a=document.activeElement,key=a?.dataset?.act&&[a.dataset.act,a.dataset.v],on=S?.start&&!UI.draft;
-  app.innerHTML=on?veil(VIEW[UI.v]()):onboard();
+  app.innerHTML=on?VIEW[UI.v]():onboard();
   const nav=$("#nav");nav.hidden=!on;
   if(on)nav.firstElementChild.innerHTML=[["home","今日","home"],["plan","プラン","plan"],["record","記録","rec"],["tools","道具","tool"]].map(x=>`<button data-act="tab" data-v="${x[0]}" ${UI.v===x[0]?'aria-current="page"':""}>${ic(x[2])}${x[1]}</button>`).join("");
   if(key)[...document.querySelectorAll(`[data-act="${key[0]}"]`)].find(e=>e.dataset.v===key[1])?.focus({preventScroll:true});
@@ -709,7 +709,7 @@ function render(){
 const go=()=>{render();scrollTo(0,0);};
 /* ───────── 小窓 ───────── */
 let stopTool=null;
-function open(h,raw){dlg.innerHTML=raw?h:veil(h);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
+function open(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;}
 function close(){if(dlg.open)dlg.close();}
 dlg.addEventListener("close",()=>{stopTool?.();stopTool=null;dlg.innerHTML="";});
 dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlg.querySelector("input,textarea"))close();});
@@ -784,11 +784,11 @@ function sos(){ // 衝動を10分やり過ごす
   const R={at:Date.now(),tr:S.ans.tr.self||"",b:0,a:0,ok:0,n:""},f=S.ans.ifs.self;let iv=null,lock=null;
   const five=k=>`<div class="sc"><span>弱い</span>${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${R[k]===n}">${n}</button>`).join("")}<span>強い</span></div>`;
   const wire=(k,then)=>dlg.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{R[k]=+b.dataset.n;then();});
-  const s1=()=>{open(`<h1 style="font-size:22px">気づけたのは、いい一歩です</h1><p style="margin-top:8px">まず画面から目を離し、立ち上がってください。</p>${f?ifRow("self",f):""}${S.ans.why?`<h2>やめたい理由</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.ans.why)}</p>`:""}<h2>今の強さ</h2>${five("b")}<h2>きっかけ</h2><div class="tags">${TRIG.map(t=>`<button data-tr="${t[0]}" aria-pressed="${R.tr===t[0]}">${t[1]}</button>`).join("")}</div><div class="acts"><button class="cta" id="sgo" ${R.b&&R.tr?"":"disabled"}>10分やり過ごす</button><button class="btn" id="slip">見てしまった</button>${x}</div>`);
+  const s1=()=>{open(`<h1 style="font-size:22px">気づけたのは、いい一歩です</h1><p style="margin-top:8px">まず画面から目を離し、立ち上がってください。</p>${f?ifRow("self",f):""}${S.ans.why?`<h2>やめたい理由</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.ans.why)}</p>`:""}<h2>今の強さ</h2>${five("b")}<h2>きっかけ</h2><div class="tags">${TRIG.map(t=>`<button data-tr="${t[0]}" aria-pressed="${R.tr===t[0]}">${t[1]}</button>`).join("")}</div><div class="acts"><button class="cta" id="sgo" ${R.b&&R.tr?"":"disabled"}>10分やり過ごす</button><button class="btn" id="slip">流されてしまった</button>${x}</div>`);
     wire("b",keep);dlg.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{R.tr=b.dataset.tr;keep();});$("#sgo").onclick=s2;$("#slip").onclick=lapse;};
   const keep=()=>{const y=dlg.scrollTop;s1();dlg.scrollTop=y;};
   const P=[[600,"場所を変える","部屋を出る、明かりをつける、水を飲む。スマホは手から離してかまいません。"],[480,"長く息を吐く","4秒吸って、6秒で吐く。これを繰り返します。"],[330,"波を観察する","体のどこで感じますか。胸、お腹、手。強まり、弱まるのをただ見ます。消そうとしなくて大丈夫です。"],[180,"体を動かす","腕立て、スクワット、散歩、皿洗い。何か1つ手と体を使います。"],[60,"理由を思い出す",""]];
-  const s2=()=>{const end=Date.now()+6e5;open(`<h1 style="font-size:22px" id="sp"></h1><div class="clock n" id="clk" role="timer">10:00</div><p id="st" style="min-height:5em"></p><div class="acts"><button class="cta" id="sok">落ち着いた</button><button class="btn" id="slip">見てしまった</button></div>`);
+  const s2=()=>{const end=Date.now()+6e5;open(`<h1 style="font-size:22px" id="sp"></h1><div class="clock n" id="clk" role="timer">10:00</div><p id="st" style="min-height:5em"></p><div class="acts"><button class="cta" id="sok">落ち着いた</button><button class="btn" id="slip">流されてしまった</button></div>`);
     const tick=()=>{if(!$("#clk"))return;const l=Math.max(0,Math.ceil((end-Date.now())/1000)),p=P.findLast?P.findLast(z=>l<=z[0]):[...P].reverse().find(z=>l<=z[0]);$("#clk").textContent=Math.floor(l/60)+":"+p2(l%60);if($("#sp").textContent!==p[1]){$("#sp").textContent=p[1];$("#st").textContent=p[2]||S.ans.why||"続けてきた日数と、これから増やしたい時間を思い出してください。";}if(!l){clearInterval(iv);s3();}};
     tick();iv=setInterval(tick,500);navigator.wakeLock?.request("screen").then(l=>{if(iv)lock=l;else l.release();}).catch(()=>{});$("#sok").onclick=s3;$("#slip").onclick=lapse;};
   const off=()=>{clearInterval(iv);iv=null;lock?.release?.().catch(()=>{});lock=null;};stopTool=off;
@@ -818,7 +818,6 @@ function settings(){
   open(`<h1 style="font-size:22px">設定</h1><label class="f">名前<input id="s-n" maxlength="20" value="${esc(S.name)}"></label><button class="btn" id="s-ok" style="width:100%">名前を変える</button>
   <h2>記録を守る</h2><p class="mute">${ref?"記録はあなたのアカウントに保存され、同じページを開いた他の端末にも反映されます。":"記録はこの端末の中だけにあります。アプリごと消えた場合に戻せるのは、書き出したファイルだけです。"}</p><p class="mute" style="margin-top:6px">最後の書き出し：${S.exp?jd(iso(new Date(S.exp))):"まだありません"}${window.claude?"":`<br>消されにくくする設定：${safe?"有効":"iPhoneやブラウザーに認められていません"}`}</p><div class="acts"><button class="btn" id="s-out">記録を書き出す</button><button class="btn" id="s-bk">控えから戻す（直近7日分）</button></div>
   <h2>書き出した記録を取り込む</h2><label class="f">ファイルを選ぶ<input type="file" id="s-file" accept=".txt,.json,text/plain,application/json"></label><label class="f">または、コピーした記録を貼り付け<textarea id="s-in" style="min-height:80px"></textarea></label><button class="btn" id="s-imp" style="width:100%">この記録に置きかえる</button>
-  <h2>表示</h2>${opt("veil","1",S.veil,"block","人に見られても分かりにくくする","「ポルノ」という言葉を画面に出しません")}
   <h2>やり直す</h2><button class="btn danger" id="s-new" style="width:100%">診断からやり直す</button><div class="acts">${x}</div>`);
   $("#s-ok").onclick=()=>{S.name=$("#s-n").value.trim()||"プレイヤー";save();render();toast("名前を変えました");};
   $("#s-out").onclick=exportAsk;$("#s-bk").onclick=restore;
@@ -894,7 +893,7 @@ const ACT={
   block(v){UI.draft.block=v;render();advance(UI.step);},level(v){UI.draft.level=v;render();},
   sel(v){const f=UI.draft.sel,i=f.indexOf(v);i>=0?f.splice(i,1):f.push(v);render();},
   trig(v){const[a,t]=v.split(":");keepInputs();UI.draft.tr[a]=t;render();},freq(v){keepInputs();UI.draft.freq=v;render();},pace(v){keepInputs();UI.draft.pace=v;render();},budget(v){keepInputs();UI.draft.budget=v;render();},
-  rate(v){UI.rate=v;render();},exportAsk,restore,later(){S.snz=today();save();render();},detail,sos,courses,ifs:ifsEdit,x(){},veil(v,b){S.veil=!S.veil;b.setAttribute("aria-pressed",S.veil);save();render();},
+  rate(v){UI.rate=v;render();},exportAsk,restore,later(){S.snz=today();save();render();},detail,sos,courses,ifs:ifsEdit,x(){},
   chk(v,b){const k=b.dataset.k,o=S.chk[k]=S.chk[k]||{},n=+v[1];if(o[v[0]]===n)delete o[v[0]];else o[v[0]]=n;save();render();},
   miss(v){const[k,i]=v.split(":"),o=S.miss[k]=S.miss[k]||{};if(o[i])delete o[i];else o[i]=1;save();render();},
   seg(v){UI.seg=v;render();},from(v){UI.draft.from=+v;render();},
