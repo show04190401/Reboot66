@@ -1,5 +1,5 @@
-// Reboot 66：オフライン用（版 20）。index.html などを変えたら、版の番号を上げる
-const CACHE="reboot66-20", FONT="reboot66-font";
+// Reboot 66：オフライン用（版 21）。index.html などを変えたら、版の番号を上げる
+const CACHE="reboot66-21", FONT="reboot66-font";
 const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","hero.webp","scenes.webp","hero-f.webp","scenes-f.webp","moves.webp","moves-f.webp"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("reboot66-")&&k!==CACHE&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
