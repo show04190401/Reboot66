@@ -176,9 +176,9 @@ dialog .em{max-width:250px;margin:auto}
 .acts{display:grid;gap:10px;margin-top:18px}
 #toast{display:block;position:fixed;z-index:9;inset:auto;margin:0;border:0;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--cream);color:#230b00;font-weight:600;font-size:15px;padding:10px 18px;width:max-content;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.orb{width:210px;height:210px;margin:32px auto;display:grid;place-content:center;text-align:center;position:relative}
+.orb{width:210px;height:210px;margin:20px auto;display:grid;place-content:center;text-align:center;position:relative}
 .orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ff8a3d,#8c2f08 70%);transform:scale(var(--s,.5));transition:transform var(--d,.3s) ease-in-out;z-index:-1}
-.orb{isolation:isolate}.orb b{font-size:22px}.orb .n{font-size:32px}
+.orb{isolation:isolate}.pad{position:absolute;inset:-14px;border-radius:50%;overflow:hidden;z-index:2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.pad>input.hp[switch]{pointer-events:auto;touch-action:none;-webkit-appearance:auto;appearance:auto;position:absolute;top:0;width:800px;height:100%;min-height:0;max-width:none;margin:0;opacity:0}.orb b{font-size:22px}.orb .n{font-size:32px}
 .clock{font-size:52px;text-align:center;margin:18px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -762,14 +762,17 @@ function timer(min,id){
   show();stopTool=halt;
 }
 function breath(n,id){
-  const d=id!=null?cur():null;let to;
-  open(`<h1 style="font-size:22px">深呼吸 ${n}回</h1><div class="orb" id="orb"><b id="bt">準備</b><span class="n" id="bn"></span></div><p class="mute" style="text-align:center">苦しくなったら、すぐにやめて普通の呼吸に戻してください。</p><div class="acts"><button class="cta" id="bgo">開始</button>${x}</div>`);
-  const P=[["吸う",4,1],["止める",4,1],["吐く",6,.5]];let k=0,ph=0,s=0;
+  const d=id!=null?cur():null,P=[["吸う",4,1],["止める",4,1],["吐く",6,.5]],on=feel&&canFeel,mute=snd&&!!navigator.audioSession;let to,k=0,ph=0,s=0,pre=0,lock=null,run=false;
+  open(`<h1 style="font-size:22px">深呼吸 ${n}回</h1><div class="orb" id="orb"><b id="bt">準備</b><span class="n" id="bn"></span>${on&&sw?`<div class="pad" id="pad"><input type="checkbox" switch class="hp" tabindex="-1" aria-hidden="true"></div>`:""}</div>${on?`<p style="text-align:center;margin-bottom:8px"><b>${sw?"円に親指を置き、小さく動かし続けてください":"目を閉じていても進められます"}</b><br>触感は、吸う1回・止める2回・吐く3回</p>`:""}<p class="mute" style="text-align:center">苦しくなったら、すぐにやめて普通の呼吸に戻してください。</p><div class="acts"><button class="cta" id="bgo">開始</button>${mute?opt("loud","1",loud,"wave","マナーモードでも音で知らせる","深呼吸の間だけ鳴ります。再生中の音楽は止まることがあります"):""}${x}</div>`);
+  const cue=on&&sw?padCue($("#pad")):c=>buzz([[60],[60,110,60],[60,110,60,110,60],[250]][c]);
+  const halt=()=>{clearTimeout(to);run=false;lock?.release?.().catch(()=>{});lock=null;session(false);};
   const step=()=>{const o=$("#orb");if(!o)return;
-    if(k>=n){$("#bt").textContent="おつかれさま";$("#bn").textContent="";if(id==null)play("done");if(id!=null){close();setDone(id,d,true);toast("深呼吸を達成にしました");}else{$("#bgo").hidden=false;$("#bgo").textContent="もう一度";}return;}
-    const[t,len,z]=P[ph];if(!s){s=len;o.style.setProperty("--d",len+"s");o.style.setProperty("--s",z);$("#bt").textContent=t;play(["in","hold","out"][ph]);}
+    if(pre){$("#bn").textContent=pre--;to=setTimeout(step,1000);return;}
+    if(k>=n){to=setTimeout(halt,1500);run=false;cue(3);$("#bt").textContent="おつかれさま";$("#bn").textContent="";if(id==null)play("done");if(id!=null){close();setDone(id,d,true);toast("深呼吸を達成にしました");}else{$("#bgo").hidden=false;$("#bgo").textContent="もう一度";}return;}
+    const[t,len,z]=P[ph];if(!s){s=len;o.style.setProperty("--d",len+"s");o.style.setProperty("--s",z);$("#bt").textContent=t;cue(ph);play(["in","hold","out"][ph]);}
     $("#bn").textContent=s;s--;if(!s){ph++;if(ph>2){ph=0;k++;}}to=setTimeout(step,1000);};
-  $("#bgo").onclick=()=>{k=ph=s=0;$("#bgo").hidden=true;step();};stopTool=()=>clearTimeout(to);
+  // 目を閉じている間に画面が消えないようにする。最初の3秒は、指を置いて目を閉じるための時間
+  $("#bgo").onclick=()=>{halt();run=true;k=ph=s=0;pre=3;$("#bt").textContent="準備";$("#bgo").hidden=true;session(true);navigator.wakeLock?.request("screen").then(l=>{if(run)lock=l;else l.release();}).catch(()=>{});step();};stopTool=halt;
 }
 function diary(id){
   const k=today(),d=id!=null?cur():null;
@@ -873,10 +876,21 @@ function feelOn(){
 if(sw)document.addEventListener("click",e=>{if(!e.target.classList?.contains("hp"))return;e.stopPropagation();if(e.target.matches("input"))return;const b=e.target.parentElement;setTimeout(()=>{if(b.isConnected)b.click();},20);},true);
 if(sw){new MutationObserver(feelOn).observe(document.body,{childList:true,subtree:true});feelOn();}
 else document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled&&!b.matches("[data-hold],.chk"))buzz(8);},true);
+// iPhoneは、触れていない間は触感を出せない。指を置いて動かしている間だけ、見えない幅の広いスイッチを
+// 指の下で左右にずらし、スイッチが切り替わったときの触感を合図に使う。c=0〜2は回数（1〜3回）、3は終わり（4回）
+function padCue(pad){
+  const i=pad.firstElementChild;let left=0,last=0,t0=0;
+  const side=b=>{i.style.left=b?"-410px":"-10px";i.dataset.side=b?1:0;};side(false);
+  pad.addEventListener("touchstart",()=>{i.checked=false;side(false);left=0;t0=Date.now();},{passive:true});
+  pad.addEventListener("touchmove",()=>{const now=Date.now();if(!left||now-t0<260||now-last<170)return;left--;last=now;side(i.dataset.side==="0");i.getBoundingClientRect();},{passive:true});
+  return c=>{left=c+1;};
+}
 /* ───────── 音 ─────────
    音声ファイルは使わず、その場で音を合成する。iPhoneのマナーモード中は鳴らず、再生中の音楽も止めない */
 let snd=true,ac=null,quiet=0;try{snd=localStorage.getItem(KEY+"-snd")!=="0";}catch(e){}
 const canSnd="AudioContext" in window;
+let loud=false;try{loud=localStorage.getItem(KEY+"-loud")==="1";}catch(e){} // 深呼吸の間だけ、マナーモードでも鳴らす
+const session=b=>{try{if(navigator.audioSession)navigator.audioSession.type=b&&loud&&snd?"playback":"ambient";}catch(e){}};
 function wake(){if(!snd||!canSnd)return;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type="ambient";ac=new AudioContext();}if(ac.state!=="running")ac.resume().catch(()=>{});}catch(e){}}
 function tone(c,t,f,len,vol,type="sine",to=f,atk=.008){ // 1音。t=何秒後、to=終わりの高さ、atk=立ち上がり
   const o=c.createOscillator(),g=c.createGain();t+=c.currentTime+.01;o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+len);
@@ -959,6 +973,7 @@ function keepInputs(){const q=UI.draft;if(!q)return;if($("#q-name"))q.name=$("#q
 const advance=st=>setTimeout(()=>{if(UI.draft&&UI.step===st)ACT.next();},280); // 1つだけ選ぶ質問は、選ぶと次へ進む
 const ACT={
   art(v){S.ans.art=v;save();render();const y=dlg.scrollTop;settings();dlg.scrollTop=y;},
+  loud(v,b){loud=!loud;try{localStorage.setItem(KEY+"-loud",loud?"1":"0");}catch(e){}b.setAttribute("aria-pressed",loud);if($("#bgo")?.hidden)session(true);},
   snd(v,b){snd=!snd;try{localStorage.setItem(KEY+"-snd",snd?"1":"0");}catch(e){}b.setAttribute("aria-pressed",snd);wake();play("done");},
   feel(v,b){feel=!feel;try{localStorage.setItem(KEY+"-feel",feel?"1":"0");}catch(e){}b.setAttribute("aria-pressed",feel);sw?feelOn():buzz(20);},
   next(){keepInputs();const q=UI.draft;if(steps(q)[UI.step]==="level"){build(q);q.first=[...q.sel];}UI.step++;
