@@ -1114,7 +1114,16 @@ document.addEventListener("change",e=>{if(e.target.id==="f-ex"){UI.fx=e.target.v
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q-name"&&!e.isComposing)ACT.next();});
 let seen=today();
 const dayCheck=()=>{if(S?.start&&seen!==today()){seen=today();backup();freeze();UI.d=null;if(!typing()&&!dlg.open)render();}};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck();});setInterval(dayCheck,30000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;dayCheck();fresh();});
+/* 開いたとき：いつも「今日」の一番上から始める。入力・計測・診断の途中なら、そのままにする */
+let newer=false,reg=null; // 新しい版が届いたら、手が空いているときに読み直す
+const working=()=>!!UI.draft||!S?.start||typing()||!!stopTool||(dlg.open&&!!dlg.querySelector("input:not(.hp),textarea,select,.exb"));
+const swap=()=>{if(newer&&!working()&&!dlg.open){newer=false;location.reload();return true;}};
+function fresh(){
+  if(window.claude||working())return;
+  close();Object.assign(UI,{v:"home",d:null,wk:null});if(swap())return;go();reg?.update().catch(()=>{});
+}
+try{history.scrollRestoration="manual";}catch(e){}setInterval(dayCheck,30000);
 /* ───────── 起動 ───────── */
 (async()=>{
   const hot=window.claude?.hot;
@@ -1126,7 +1135,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck()
   const c=connect().catch(()=>{});
   if(!S?.start){await Promise.race([c,new Promise(r=>setTimeout(r,window.claude?.use?10000:0))]);if(!$("#nav").hidden)return;render();}
 })();
-try{if(!window.claude&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
+try{if(!window.claude&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator){const sc=navigator.serviceWorker,had=!!sc.controller;sc.addEventListener("controllerchange",()=>{if(had){newer=true;swap();}});sc.register("sw.js").then(z=>{reg=z;}).catch(()=>{});}}catch(e){}
 }
 </script>
 </body>
