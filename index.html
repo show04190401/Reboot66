@@ -169,6 +169,9 @@ label.hp{position:absolute;inset:0;z-index:2;cursor:pointer;touch-action:manipul
 input[type=range]{min-height:44px;padding:0;border:0;background:none;accent-color:var(--org);-webkit-appearance:auto;appearance:auto}
 a{color:var(--hot)}
 .fh,.fs{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center}.fh{font-size:14px;margin-top:14px}.fs{margin-bottom:8px}.fs input{margin:0}.fs button{min-height:48px;text-align:center;font-size:22px;color:var(--mute);border:1px solid var(--line)}.fs button:disabled{opacity:.3}.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.f3 .f{margin-top:4px}.stats .n small{font-size:14px}
+.ex{display:block;width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#6b2a0c,#1b0a04 78%)}.ex path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ex .g{stroke:#7a4327;stroke-width:3.5}.ex .b{stroke:#a07c66;stroke-width:7}.ex .t{stroke:#f4e6d4;stroke-width:13}.ex .m{stroke:#f4e6d4;stroke-width:7.5}.ex .h{fill:#f4e6d4}.ex .q{stroke:var(--org);stroke-width:3.5}.ex .w{fill:var(--org)}.ex .i{fill:#230b00}
+.exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.exb{display:block;background:var(--panel);border:1px solid #3f2012;text-align:center;font-size:14px;font-weight:600;line-height:1.35}.exb>span:last-of-type{display:grid;place-content:center;min-height:46px;padding:4px 2px;word-break:keep-all;overflow-wrap:anywhere}.exb[aria-pressed=true]{outline:2px solid var(--org)}.exn{display:grid!important;place-items:center;color:var(--org)}.exn .ic{width:44px;height:44px}
+.exh{display:flex;gap:14px;align-items:center;margin:14px 0}.exh>.ex{width:96px;flex:none}.exh>div,.exh>.f{flex:1;min-width:0;margin:0}.exi{width:52px;flex:none}
 /* 小窓 */
 dialog{width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;margin:auto;padding:20px;border:1px solid var(--org);background:#1d0c05;color:var(--cream);box-shadow:0 0 60px #ff6d1f44}
 dialog:focus{outline:0}
@@ -788,51 +791,80 @@ function diary(id){
   $("#nsave").onclick=()=>{const v=$("#note").value.trim();if(v)S.note[k]=v;else delete S.note[k];close();if(v&&id!=null)setDone(id,d,true);else{save();render();}toast(v?"保存しました":"日記を空にしました");};
 }
 /* ───────── 運動の記録 ───────── */
-const FIT={gym:["ベンチプレス","スクワット","デッドリフト","ショルダープレス","ラットプルダウン","ローイング","レッグプレス","ダンベルカール","腕立て伏せ","懸垂","腹筋","プランク","ランジ","ヒップリフト"],run:["ランニング","ウォーキング","ランニングマシン","自転車","水泳"]};
+/* 種目の絵：[部位, [頭x,頭y], 胴, 奥の手足, 手前の手足, 器具の線, 器具の重り [x,y,半径]…, 台や床] 100×100の線画 */
+const EX={
+ "ベンチプレス":["胸",[23,57],"34 60L60 61","60 61L74 56L78 84","34 60L45 46L37 31","","37 28 13","16 69H68M26 69V86M60 69V86"],
+ "腕立て伏せ":["胸",[19,47],"29 53L56 62","56 62L73 71L88 80M29 53L37 68L33 82","29 53L24 69L28 82","","","8 87H94"],
+ "チェストプレス":["胸",[35,27],"36 41L37 66","","37 44L47 57L66 47M38 67L58 68L60 90H67","67 35V59M67 38L86 28","","26 34L28 75H54M41 75V92M88 14V92M30 92H52"],
+ "ラットプルダウン":["背中",[50,33],"50 47V67","","39 45L24 42L23 24M61 45L76 42L77 24M47 68L36 74L35 90M53 68L64 74L65 90","50 5V20M12 26L20 21H80L88 26","","32 5H68M34 78H66M50 78V94"],
+ "懸垂":["背中",[50,25],"50 40V61","53 61L58 76L50 90","39 38L27 28L30 11M61 38L73 28L70 11M47 61L43 77L54 88","","","10 9H90M14 9V95M86 9V95"],
+ "ローイング":["背中",[33,25],"35 40L36 67","","35 41L24 57L50 55M36 68L58 58L73 74","50 55H90","","16 77H54M24 77V92M46 77V92M71 60L79 86M90 26V92"],
+ "デッドリフト":["背中",[66,24],"56 32L30 48","30 48L52 60L44 84H52","56 33L58 54L56 70M30 48L48 62L40 84H49","","56 74 13","8 89H92"],
+ "スクワット":["脚",[52,19],"46 33L30 56","30 56L58 58L50 85H58","46 34L54 44L44 33M30 56L54 60L45 85H54","","41 32 12","8 90H92"],
+ "レッグプレス":["脚",[19,38],"27 49L42 72","","27 50L32 66L45 68M42 73L50 46L69 40","69 24L80 54M75 39L94 30","88 33 9","16 50L36 82H54M36 82V93M62 93L94 62"],
+ "レッグエクステンション":["脚",[37,20],"37 34L38 60","","37 36L45 49L40 58M38 61L60 60L82 50","","84 56 6","27 28L30 68H58M42 68V92M30 92H60"],
+ "ランジ":["脚",[46,15],"46 29V53","46 54L38 76L18 84","46 31L38 43L47 51M46 54L67 60L66 85H75","","","8 90H92"],
+ "ヒップリフト":["脚",[15,75],"26 77L54 58","54 58L70 47L76 84","26 79L48 83M54 58L66 50L70 84H78","","","6 89H94"],
+ "ショルダープレス":["肩",[50,33],"50 47V66","","39 46L26 37L29 17M61 46L74 37L71 17M47 67L41 91M53 67L59 91","10 15H90","12 15 8M88 15 8",""],
+ "サイドレイズ":["肩",[50,22],"50 36V58","","39 36L25 35L12 33M61 36L75 35L88 33M47 59L42 90M53 59L58 90","12 27V41M88 27V41","12 27 4M12 41 4M88 27 4M88 41 4",""],
+ "ダンベルカール":["腕",[46,17],"46 31V56","46 57L42 73L38 90M46 33L40 46L42 60","46 33L45 50L63 40M46 57L52 73L50 90H57","56 36L70 44","55 35 5M71 45 5","8 94H92"],
+ "プッシュダウン":["腕",[38,20],"39 34L38 58","38 58L34 74L31 91","39 36L40 51L60 58M38 58L44 74L42 91H49","62 8V54M54 60H68","","58 7H84M80 7V94M70 94H90"],
+ "腹筋":["腹",[29,50],"35 62L54 78","","35 63L44 50L32 44M54 78L68 54L78 82H86","","","8 88H94"],
+ "プランク":["腹",[17,55],"26 63L55 67","","26 63L27 82H12M55 67L73 74L90 82","","","6 88H96"]};
+const exSvg=n=>{const e=EX[n];if(!e)return "";const c=(e[6]?e[6].split("M"):[]).map(z=>z.split(" ")),P=(d,k)=>d?`<path class="${k}" d="M${d}"/>`:"";
+ return `<svg class="ex" viewBox="0 0 100 100" aria-hidden="true">${P(e[7],"g")}${P(e[3],"b")}${P(e[5],"q")}${P(e[2],"t")}<circle class="h" cx="${e[1][0]}" cy="${e[1][1]}" r="8"/>${P(e[4],"m")}${c.map(z=>`<circle class="w" cx="${z[0]}" cy="${z[1]}" r="${z[2]}"/>${z[2]>8?`<circle class="i" cx="${z[0]}" cy="${z[1]}" r="3"/>`:""}`).join("")}</svg>`;};
+const exName=n=>esc(n).replace(/^(レッグ|ラット|ショルダー|ダンベル|チェスト|プッシュ|サイド|ヒップ|ベンチ|デッド)/,"$1<wbr>"); // 長い名前は切れ目で折り返す
+const FIT={gym:Object.keys(EX),run:["ランニング","ウォーキング","ランニングマシン","自転車","水泳"]};
 const habOf=f=>f.k==="gym"?"gym":f.n==="ウォーキング"?"walk":["ランニング","ランニングマシン"].includes(f.n)?"run":""; // つながる習慣
 const byDay=(a,b)=>a.d===b.d?a.at-b.at:a.d<b.d?-1:1;
 const span2=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),c=t%60;return (h?h+"時間":"")+(m||!h&&!c?m+"分":"")+(c?c+"秒":"");};
 const pace=f=>!f.km||!f.sec?"":f.n==="自転車"?"時速"+(f.km/f.sec*3600).toFixed(1)+"km":f.n==="水泳"?"100mあたり"+span2(Math.round(f.sec/f.km/10)):"1kmあたり"+span2(Math.round(f.sec/f.km));
 const setsText=f=>{const g=[];for(const[w,c]of f.s){const l=g[g.length-1];if(l&&l[0]===w)l[1].push(c);else g.push([w,[c]]);}return g.map(z=>(z[0]?z[0]+"kg × ":"")+z[1].join("・")+f.u).join("、");};
 const fitText=f=>f.k==="gym"?setsText(f):[f.km&&f.km+"km",f.sec&&span2(f.sec),f.cal&&f.cal.toLocaleString()+"kcal"].filter(Boolean).join("、");
-const fitRow=f=>`<button class="hab" data-act="fedit" data-v="${esc(f.id)}"><span class="row"><span class="or">${ic(f.k==="gym"?"gym":f.n==="ウォーキング"?"walk":"run")}</span><span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(f.n)}</b><br>${fitText(f)}${f.k==="run"&&pace(f)?`<br><span class="mute">${pace(f)}</span>`:""}${f.m?`<br><span class="mute">${esc(f.m)}</span>`:""}</span><span class="or" style="font-size:14px;font-weight:600">直す</span></span></button>`;
+const fitRow=f=>`<button class="hab" data-act="fedit" data-v="${esc(f.id)}"><span class="row">${f.k==="gym"&&EX[f.n]?`<span class="exi">${exSvg(f.n)}</span>`:`<span class="or">${ic(f.k==="gym"?"gym":f.n==="ウォーキング"?"walk":"run")}</span>`}<span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(f.n)}</b><br>${fitText(f)}${f.k==="run"&&pace(f)?`<br><span class="mute">${pace(f)}</span>`:""}${f.m?`<br><span class="mute">${esc(f.m)}</span>`:""}</span><span class="or" style="font-size:14px;font-weight:600">直す</span></span></button>`;
 const topOf=f=>{const w=Math.max(...f.s.map(z=>z[0]));return w?[w,"kg"]:[Math.max(...f.s.map(z=>z[1])),f.u];}; // いちばん重い重量。自重なら最高の回数
 function fits(){ // 「記録」の画面
   const k=UI.fk||(S.fit.length?[...S.fit].sort(byDay).pop().k:"gym"),L=S.fit.filter(f=>f.k===k).sort(byDay),wk=L.filter(f=>f.d>addD(today(),-7)&&f.d<=today()),sum=g=>wk.reduce((a,f)=>a+g(f),0),days=new Set(wk.map(f=>f.d)).size;
   const st=k==="gym"?[[days+"日","運動した日"],[sum(f=>f.s.length),"セット"],[Math.round(sum(f=>f.u==="回"?f.s.reduce((a,z)=>a+z[0]*z[1],0):0)).toLocaleString()+"<small>kg</small>","総重量"]]:[[+sum(f=>f.km).toFixed(1)+"<small>km</small>","距離"],[Math.round(sum(f=>f.sec)/60)+"<small>分</small>","時間"],[sum(f=>f.cal).toLocaleString()+"<small>kcal</small>","カロリー"]];
   const N=[...new Set([...L].reverse().map(f=>f.n))],n=N.includes(UI.fx)?UI.fx:N[0],E=L.filter(f=>f.n===n).slice(-14);let g="";
   if(n){let V,u,t;if(k==="gym"){const W=E.some(f=>topOf(f)[1]==="kg");V=E.map(f=>W?Math.max(...f.s.map(z=>z[0])):topOf(f)[0]);u=W?"kg":E[E.length-1].u;t=W?"いちばん重い重量":u==="秒"?"いちばん長い秒数":"1セットの最高回数";}else{const D=E.some(f=>f.km);V=E.map(f=>D?f.km:Math.round(f.sec/60));u=D?"km":"分";t=D?"距離":"時間";}
-    const mx=Math.max(1,...V),b=V[V.length-1],a=V[0];g=`<label class="f">種目<select id="f-ex">${N.map(z=>`<option ${z===n?"selected":""}>${esc(z)}</option>`).join("")}</select></label><div class="row sp"><b>${t}</b><span class="mute">新しい14回まで</span></div><div class="bars" role="img" aria-label="${t} ${V.map(z=>z+u).join("、")}">${[...Array(14-V.length).fill(0),...V].map(z=>`<i style="height:${z/mx*100}%"></i>`).join("")}</div><p style="margin-top:-8px">${V.length>1?`${a}${u}から<b class="or">${b}${u}</b>になりました。最高は${mx}${u}です。`:`最初の記録は${b}${u}です。次に記録すると、変化が出ます。`}</p>`;}
+    const mx=Math.max(1,...V),b=V[V.length-1],a=V[0];g=`<div class="exh">${k==="gym"?exSvg(n):""}<label class="f">種目<select id="f-ex">${N.map(z=>`<option ${z===n?"selected":""}>${esc(z)}</option>`).join("")}</select></label></div><div class="row sp"><b>${t}</b><span class="mute">新しい14回まで</span></div><div class="bars" role="img" aria-label="${t} ${V.map(z=>z+u).join("、")}">${[...Array(14-V.length).fill(0),...V].map(z=>`<i style="height:${z/mx*100}%"></i>`).join("")}</div><p style="margin-top:-8px">${V.length>1?`${a}${u}から<b class="or">${b}${u}</b>になりました。最高は${mx}${u}です。`:`最初の記録は${b}${u}です。次に記録すると、変化が出ます。`}</p>`;}
   const R=[...L].reverse(),M=UI.fa?R:R.slice(0,8);let last="";
-  return `<h2>運動の記録 <small>この7日</small></h2>${seg("fk",[["gym","筋トレ"],["run","ランニングなど"]],k)}<div class="stats">${st.map(z=>`<div><span class="n">${z[0]}</span>${z[1]}</div>`).join("")}</div><section class="hud" style="margin-top:12px">${g||`<p>${k==="gym"?"種目・重量・回数":"距離・時間・カロリー"}を記録すると、ここに変化が出ます。</p>`}<button class="cta" style="margin-top:14px" data-act="fit" data-v="${k}">${k==="gym"?"筋トレを記録する":"ランニングなどを記録する"}</button></section>${M.map(f=>{const h=f.d===last?"":`<p class="or" style="margin-top:16px"><b>${jd(f.d)}</b></p>`;last=f.d;return h+fitRow(f);}).join("")}${R.length>8?`<button class="btn" style="width:100%" data-act="fa">${UI.fa?"新しい8件だけ表示する":`すべて表示する（${R.length}件）`}</button>`:""}`;
+  return `<h2>運動の記録 <small>この7日</small></h2>${seg("fk",[["gym","筋トレ"],["run","ランニング"]],k)}<div class="stats">${st.map(z=>`<div><span class="n">${z[0]}</span>${z[1]}</div>`).join("")}</div><section class="hud" style="margin-top:12px">${g||`<p>${k==="gym"?"種目・重量・回数":"距離・時間・カロリー"}を記録すると、ここに変化が出ます。</p>`}<button class="cta" style="margin-top:14px" data-act="fit" data-v="${k}">${k==="gym"?"筋トレを記録する":"ランニングを記録する"}</button></section>${M.map(f=>{const h=f.d===last?"":`<p class="or" style="margin-top:16px"><b>${jd(f.d)}</b></p>`;last=f.d;return h+fitRow(f);}).join("")}${R.length>8?`<button class="btn" style="width:100%" data-act="fa">${UI.fa?"新しい8件だけ表示する":`すべて表示する（${R.length}件）`}</button>`:""}`;
 }
 function fitHub(d=today()){ // その日の運動
   const L=S.fit.filter(f=>f.d===d).sort(byDay),b=(k,t,c)=>`<button class="${c}" data-act="fit" data-v="${k}" data-d="${d}">${t}</button>`,g=L.length&&L[L.length-1].k==="gym";
-  open(`<h1 style="font-size:22px">${jd(d)}の運動</h1>${L.length?`<div style="margin-top:8px">${L.map(fitRow).join("")}</div>`:`<p style="margin-top:8px">まだ記録がありません。</p>`}<div class="acts">${b("gym",g?"次の種目を記録する":"筋トレを記録する","cta")}${b("run","ランニングなどを記録する","btn")}${x}</div>`);
+  open(`<h1 style="font-size:22px">${jd(d)}の運動</h1>${L.length?`<div style="margin-top:8px">${L.map(fitRow).join("")}</div>`:`<p style="margin-top:8px">まだ記録がありません。</p>`}<div class="acts">${b("gym",g?"次の種目を記録する":"筋トレを記録する","cta")}${b("run","ランニングを記録する","btn")}${x}</div>`);
 }
 function fitForm(k,o={}){
   const old=S.fit.find(f=>f.id===o.id);if(old)k=old.k;
   const mine=[...new Set(S.fit.filter(f=>f.k===k).sort(byDay).reverse().map(f=>f.n))],names=[...new Set([...mine,...FIT[k]])],gym=k==="gym";
   const z=old?{...old,s:old.s?.map(a=>[a[0]||"",a[1]])}:{d:o.d||today(),n:o.n||(gym?"":"ランニング"),s:[["",""]],u:"回",m:""};
   const q=old?{km:old.km||"",h:Math.floor(old.sec/3600)||"",mi:old.sec%3600?Math.floor(old.sec%3600/60):"",se:old.sec%60||"",cal:old.cal||""}:{km:"",h:"",mi:"",se:"",cal:""};
-  let own=false,tick=true;
+  let own=false,tick=true,picking=gym&&!z.n;
   const read=e=>{const t=String(e?.value||"").normalize("NFKC").replace(/,/g,"").trim();return t===""?"":Number.isFinite(+t)&&+t>=0?+t:NaN;};
   const prev=()=>S.fit.filter(f=>f.k===k&&f.n===z.n&&f.id!==old?.id&&f.d<=z.d).sort(byDay).pop();
   const task=()=>{const h=z.n&&habOf({k,n:z.n}),d=Math.round((utc(z.d)-utc(S.start))/864e5);if(!h||d<0||d>rawDay()||d>=span())return null;const t=tasks(d).find(t=>t.id===h);return t&&!isDone(d,h)?{h,d,n:t.n}:null;};
+  const pick=()=>{ // 絵を見て種目を選ぶ。最近の種目を先に出す
+    const b=n=>`<button class="exb" data-n="${esc(n)}" aria-pressed="${n===z.n}">${exSvg(n)||`<span class="ex exn">${ic("gym")}</span>`}<span>${exName(n)}</span></button>`,G=[...new Set(FIT.gym.map(n=>EX[n][0]))];
+    open(`<h1 style="font-size:22px">種目を選ぶ</h1>${mine.length?`<h2>最近の種目</h2><div class="exs">${mine.slice(0,6).map(b).join("")}</div>`:""}${G.map(g=>`<h2>${g}</h2><div class="exs">${FIT.gym.filter(n=>EX[n][0]===g).map(b).join("")}</div>`).join("")}${mine.length>6&&mine.slice(6).some(n=>!EX[n])?`<h2>自分で入力した種目</h2><div class="exs">${mine.slice(6).filter(n=>!EX[n]).map(b).join("")}</div>`:""}<div class="acts"><button class="btn" id="f-own">一覧にない種目を入力する</button>${x}</div>`);
+    const set=(n,o)=>{picking=false;own=o;if(n!==z.n||o){z.n=n;z.u=!o&&prev()?.u||(n==="プランク"?"秒":"回");}draw();dlg.scrollTop=0;};
+    dlg.querySelectorAll("[data-n]").forEach(e=>e.onclick=()=>set(e.dataset.n,false));$("#f-own").onclick=()=>{set("",true);$("#f-o").focus();};
+  };
   const keep=()=>{ // 書きかけの内容を控える
     z.d=$("#f-d").value||z.d;z.m=$("#f-m").value;if($("#f-o"))z.n=$("#f-o").value.trim();
     if(gym)dlg.querySelectorAll(".fs").forEach((e,i)=>z.s[i]=[...e.querySelectorAll("input:not(.hp)")].map(i=>i.value));else for(const i in q)q[i]=$("#f-"+i).value;};
   const num2=(id,l,v,m="decimal",ph="")=>`<label class="f">${l}<input id="f-${id}" inputmode="${m}" autocomplete="off" maxlength="7" value="${esc(v)}" placeholder="${ph}"></label>`;
-  const draw=()=>{const y=dlg.open?dlg.scrollTop:0,p=z.n?prev():null,t=task();
-    open(`<h1 style="font-size:22px">${old?"運動の記録を直す":gym?"筋トレを記録する":"ランニングなどを記録する"}</h1>
-    <label class="f">種目<select id="f-n">${z.n||own?"":`<option value="">選んでください</option>`}${names.map(n=>`<option ${!own&&n===z.n?"selected":""}>${esc(n)}</option>`).join("")}<option value="+" ${own?"selected":""}>自分で入力する</option></select></label>${own?`<label class="f">種目の名前<input id="f-o" maxlength="30" value="${esc(z.n)}" placeholder="${gym?"例：レッグカール":"例：なわとび"}"></label>`:""}
+  const draw=()=>{if(picking)return pick();const y=dlg.open?dlg.scrollTop:0,p=z.n?prev():null,t=task();
+    open(`<h1 style="font-size:22px">${old?"運動の記録を直す":gym?"筋トレを記録する":"ランニングを記録する"}</h1>
+    ${gym?`<div class="exh">${own?"":exSvg(z.n)}<div><b style="font-size:19px">${own?"一覧にない種目":exName(z.n)}</b><button class="btn" id="f-c" style="width:100%;margin-top:8px">種目を変える</button></div></div>`:`<label class="f">種目<select id="f-n">${z.n||own?"":`<option value="">選んでください</option>`}${names.map(n=>`<option ${!own&&n===z.n?"selected":""}>${esc(n)}</option>`).join("")}<option value="+" ${own?"selected":""}>自分で入力する</option></select></label>`}${own?`<label class="f">種目の名前<input id="f-o" maxlength="30" value="${esc(z.n)}" placeholder="${gym?"例：レッグカール":"例：なわとび"}"></label>`:""}
     ${p?`<div class="hud" style="padding:12px 14px"><span class="mute">前回（${jd(p.d)}）</span><br><b>${fitText(p)}</b>${gym&&!old?`<button class="btn" id="f-p" style="width:100%;margin-top:10px">前回と同じ内容を入れる</button>`:""}</div>`:""}
     ${gym?`<div class="fh mute" aria-hidden="true"><span></span><span>重量（kg）</span><span>${z.u==="秒"?"秒数":"回数"}</span></div>${z.s.map((a,i)=>`<div class="fs"><b>${i+1}</b><input inputmode="decimal" autocomplete="off" maxlength="6" aria-label="${i+1}セット目の重量（kg）" placeholder="自重" value="${esc(a[0])}"><input inputmode="numeric" autocomplete="off" maxlength="4" aria-label="${i+1}セット目の${z.u==="秒"?"秒数":"回数"}" value="${esc(a[1])}"><button data-x="${i}" aria-label="${i+1}セット目を消す" ${z.s.length<2?"disabled":""}>×</button></div>`).join("")}<button class="btn" id="f-a" style="width:100%">セットを追加する</button><p class="mute" style="margin:8px 0 12px">重さを使わない種目は、重量を空のままにします。</p>${seg("x",[["回","回数で記録"],["秒","秒数で記録"]],z.u)}`
     :`<div class="two">${num2("km","距離（km）",q.km)}${num2("cal","カロリー（kcal）",q.cal,"numeric","わかれば")}</div><p class="mute">かかった時間</p><div class="f3">${num2("h","時間",q.h,"numeric")}${num2("mi","分",q.mi,"numeric")}${num2("se","秒",q.se,"numeric")}</div><p id="f-pc" class="or" aria-live="polite"></p>`}
     <label class="f">日付<input id="f-d" type="date" max="${today()}" value="${z.d}"></label><label class="f">メモ<input id="f-m" maxlength="300" value="${esc(z.m)}" placeholder="${gym?"例：最後の2回がきつい":"例：川沿い、向かい風"}"></label>
     ${t?`<button class="opt" id="f-t" aria-pressed="${tick}">${ic("check")}<span><b>「${esc(t.n)}」も達成にする</b><small>${jd(z.d)}のタスク</small></span>${ic("check")}</button>`:""}
     <p id="f-e" role="alert" class="or" style="margin-top:10px"></p><div class="acts"><button class="cta" id="f-ok">${old?"変更を保存する":"記録する"}</button>${old?`<button class="btn danger" id="f-del">この記録を消す</button>`:""}${x}</div>`);dlg.scrollTop=y;
-    $("#f-n").onchange=e=>{const v=e.target.value;keep();own=v==="+";z.n=own?"":v;if(gym&&!own)z.u=prev()?.u||(v==="プランク"?"秒":"回");draw();if(own)$("#f-o").focus();};
+    if(gym)$("#f-c").onclick=()=>{keep();picking=true;draw();};else $("#f-n").onchange=e=>{const v=e.target.value;keep();own=v==="+";z.n=own?"":v;draw();if(own)$("#f-o").focus();};
     $("#f-d").onchange=()=>{keep();draw();};if($("#f-t"))$("#f-t").onclick=e=>{tick=!tick;$("#f-t").setAttribute("aria-pressed",tick);};
     if(gym){$("#f-a").onclick=()=>{keep();if(z.s.length>=30)return;z.s.push([...z.s[z.s.length-1]]);draw();};dlg.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{keep();z.s.splice(+b.dataset.x,1);draw();});dlg.querySelectorAll("[data-act=x]").forEach(b=>b.onclick=()=>{keep();z.u=b.dataset.v;draw();});
       if($("#f-p"))$("#f-p").onclick=()=>{keep();z.u=p.u;z.s=p.s.map(a=>[a[0]||"",a[1]]);draw();};}
