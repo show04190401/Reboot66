@@ -123,9 +123,9 @@ details{margin-top:12px}summary{min-height:44px;padding:9px 0;cursor:pointer;col
 .em{width:100%;height:auto}
 /* 診断 */
 .opt{display:grid;grid-template-columns:26px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;padding:13px 16px;min-height:62px;background:var(--panel);border:1px solid var(--line);margin-bottom:9px;color:var(--cream)}
-.opt>.ic{color:var(--org)}.opt>.ic:last-of-type{width:20px;opacity:0}
+.opt>.ic{color:var(--org)}.opt>.ic:not(:first-child){width:20px;opacity:0}h2{scroll-margin-top:calc(14px + env(safe-area-inset-top))}
 .opt small{display:block;color:var(--mute);font-size:14px;line-height:1.45}
-.opt[aria-pressed=true]{background:#5b240b;border-color:var(--org)}.opt[aria-pressed=true]>.ic:last-of-type{opacity:1}
+.opt[aria-pressed=true]{background:#5b240b;border-color:var(--org)}.opt[aria-pressed=true]>.ic:not(:first-child){opacity:1}
 .prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;flex:1}.prog i{height:5px;background:#4d2817}.prog .on{background:var(--org)}
 .foot{position:fixed;z-index:4;inset:auto 0 0;padding:26px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 32%)}
 .foot>div{max-width:528px;margin:auto}.foot .two{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.foot .two .btn{text-align:center;background:#23100a}
@@ -726,8 +726,8 @@ function urges(){
   return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${clear}</span>守れた日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">守れた日は、「流されてしまった」の記録がない日を数えています。</p></section>`;
 }
 function tools(){
-  const fit=`<button class="opt" data-act="fit" data-v="hub">${ic("gym")}<span><b>運動の記録</b><small>筋トレの重量と回数、ランニングの距離と時間を残す</small></span></button>`,o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
-  return top("道具")+`<div style="margin-top:14px">${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}${fit}</div><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。66日が終わったあとは、そのまま続けるか、新しいプランを作るかを選べます。</p>`;
+  const fit=`<button class="opt" data-act="fit" data-v="hub">${ic("gym")}<span><b>筋トレ・ランニングの記録</b><small>記録する、過去の記録を見る</small></span></button>`,o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
+  return top("道具")+`<div style="margin-top:14px">${fit}${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。66日が終わったあとは、そのまま続けるか、新しいプランを作るかを選べます。</p>`;
 }
 const VIEW={home,plan,record,tools};
 function render(){
@@ -834,7 +834,7 @@ function fits(){ // 「記録」の画面
 }
 function fitHub(d=today()){ // その日の運動
   const L=S.fit.filter(f=>f.d===d).sort(byDay),b=(k,t,c)=>`<button class="${c}" data-act="fit" data-v="${k}" data-d="${d}">${t}</button>`,g=L.length&&L[L.length-1].k==="gym";
-  open(`<h1 style="font-size:22px">${jd(d)}の運動</h1>${L.length?`<div style="margin-top:8px">${L.map(fitRow).join("")}</div>`:`<p style="margin-top:8px">まだ記録がありません。</p>`}<div class="acts">${b("gym",g?"次の種目を記録する":"筋トレを記録する","cta")}${b("run","ランニングを記録する","btn")}${x}</div>`);
+  open(`<h1 style="font-size:22px">${jd(d)}の運動</h1>${L.length?`<div style="margin-top:8px">${L.map(fitRow).join("")}</div>`:`<p style="margin-top:8px">まだ記録がありません。</p>`}<div class="acts">${b("gym",g?"次の種目を記録する":"筋トレを記録する","cta")}${b("run","ランニングを記録する","btn")}${S.fit.length?`<button class="btn" data-act="fhist">過去の記録を見る</button>`:""}${x}</div>`);
 }
 function fitForm(k,o={}){
   const old=S.fit.find(f=>f.id===o.id);if(old)k=old.k;
@@ -1103,6 +1103,7 @@ const ACT={
   day(v){UI.d=+v===rawDay()?null:+v;render();},cal(v){UI.v="home";UI.d=+v===rawDay()?null:+v;go();document.querySelector(".week").scrollIntoView();},
   tick(v){const d=UI.d??cur();setDone(v,d,!isDone(d,v));},
   wk(v){UI.wk=+v;render();},hab(v){UI.hab=v;UI.cw=null;const s=document.querySelector(".pick")?.scrollLeft;render();if(s)document.querySelector(".pick").scrollLeft=s;},
+  fhist(){close();Object.assign(UI,{v:"record",d:null,wk:null});go();[...document.querySelectorAll("main h2")].find(h=>h.textContent.startsWith("運動の記録"))?.scrollIntoView();},
   fit(v,b){v==="hub"?fitHub():fitForm(v,{d:b.dataset.d,n:b.dataset.n});},fedit(v){fitForm("",{id:v});},fk(v){UI.fk=v;UI.fa=false;render();},fa(){UI.fa=!UI.fa;render();},
   edit:editor,add:()=>editor(null),tmin(v){stopTool?.();timer(+v);},
   go(v,b){const id=b.dataset.id,m=+b.dataset.m;v==="sos"?sos():v==="timer"?timer(m,id):v==="breath"?breath(m,id):diary(id);}
