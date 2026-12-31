@@ -506,9 +506,9 @@ function freeze(){ // 過ぎた日の内容を固定する（あとでプラン�
 }
 function points(){let p=0;for(let d=0,n=span();d<n;d++)if(S.log[d])p+=ratio(d)*100;return Math.round(p);}
 const rankOf=p=>RANKS.findLastIndex?RANKS.findLastIndex(r=>p>=r[1]):RANKS.reduce((a,r,i)=>p>=r[1]?i:a,0);
-function streak(){
+function streak(){ // 1つでも達成した日が続いた日数。今日がまだ0個でも途切れない
   let best=0,run=0,now=0;const c=cur();
-  for(let d=0;d<=c;d++){if(!tasks(d).length)continue;if(ratio(d)===1){run++;best=Math.max(best,run);}else if(d<c||rawDay()>=span())run=0;now=run;}
+  for(let d=0;d<=c;d++){if(!tasks(d).length)continue;if(ratio(d)>0){run++;best=Math.max(best,run);}else if(d<c||rawDay()>=span())run=0;now=run;}
   return {now,best};
 }
 const fullDays=()=>{let n=0;for(let d=0;d<=cur();d++)if(tasks(d).length&&ratio(d)===1)n++;return n;};
@@ -615,7 +615,7 @@ function onboard(){
   if(k==="conf") return head+`<h1>このプランを7日間続けられる自信は？</h1><p class="mute" style="margin-top:8px">正直な数字で大丈夫です。3以下なら、習慣を4個までにして軽く始めます。</p><div class="clock n" id="cfn">${q.x.conf}</div><input type="range" id="q-conf" min="1" max="10" value="${q.x.conf}" aria-label="自信の度合い"><div class="row sp mute"><span>自信がない</span><span>とても自信がある</span></div>`+foot("次へ",true);
   if(k==="heard") return heard(q,bk);
   if(k==="type"){const T=TYPES[typeOf(q)],W=WAY[q.x.way];return `<div class="row">${bk}<p class="sys">[SYSTEM] あなたのタイプ</p></div><div class="sigil">${ic(T[1])}</div><section class="hud" style="text-align:center"><h1>${T[0]}</h1><p style="margin-top:8px">${T[2]}</p></section><section class="hud"><p class="or"><b>強み</b></p><p>${T[3]}</p><p class="or" style="margin-top:12px"><b>気をつけること</b></p><p>${T[4]}</p><p class="or" style="margin-top:12px"><b>${W[0]}</b></p><p>${W[1]}</p></section><p class="mute" style="margin-top:12px">選んだ回答から分けたもので、性格の検査ではありません。</p>`+foot("次へ",true);}
-  if(k==="vow") return `<div class="row">${bk}<p class="sys">[SYSTEM] 自分との約束</p></div><h1 style="margin:6px 0 18px">まず何日、続けますか？</h1>${vowPick(q.vow)}${q.signed?`<div class="signed"><b>署名しました</b><br>${esc(q.name.trim()||"プレイヤー")}　${jd(today())}</div>${foot("プランを見る",true)}`:`<div class="foot"><div>${HOLD}<button class="skip" data-act="novow">約束を決めずに進む</button></div></div>`}`;
+  if(k==="vow") return `<div class="row">${bk}<p class="sys">[SYSTEM] 自分との約束</p></div><h1 style="margin:6px 0 18px">まず何日、続けますか？</h1><p class="mute" style="margin:-8px 0 14px">タスクを1つでも達成した日を、1日と数えます。</p>${vowPick(q.vow)}${q.signed?`<div class="signed"><b>署名しました</b><br>${esc(q.name.trim()||"プレイヤー")}　${jd(today())}</div>${foot("プランを見る",true)}`:`<div class="foot"><div>${HOLD}<button class="skip" data-act="novow">約束を決めずに進む</button></div></div>`}`;
   if(k==="focus") return head+`<h1>力を入れたい分野は？</h1><p class="mute" style="margin:8px 0 18px">3つまで選べます。選んだ分野には、くわしい質問と10週間のコースがつきます（精神力・心の余裕・自制心）。</p>`+FOCUS.map(f=>opt("focus",f[0],q.focus.includes(f[0]),f[3],f[1],f[2])).join("")+foot("次へ",q.focus.length>0);
   if(k==="block") return head+`<h1 style="margin-bottom:18px">いちばん妨げになっていることは？</h1>`+BLOCK.map(f=>opt("block",f[0],q.block===f[0],f[3],f[1])).join("")+foot("次へ",!!q.block);
   if(COURSE[k]) return head+`<p class="or"><b>${COURSE[k][0]}</b></p><h1 style="margin-bottom:18px">${ASK[k][0]}</h1>`+ASK[k][1].map(f=>opt("trig",k+":"+f[0],q.tr[k]===f[0],CAT[f[2]].i,f[1])).join("")+(k==="self"?`<h2>今、流されてしまう日はどのくらい？</h2>${seg("freq",FREQ,q.freq,1)}<h2>進め方</h2>${opt("pace","step",q.pace==="step","plan","守る日を少しずつ増やす","今の日数から始めて、第10週で毎日にします")}${opt("pace","all",q.pace==="all","block","初日から毎日守る","最初から週7日を目標にします")}<label class="f">やめたい理由（書かなくてもよい）<textarea id="q-why" maxlength="300" style="min-height:90px" placeholder="例：寝不足をなくしたい。大切な人との時間を増やしたい。">${esc(q.why)}</textarea></label><p class="mute">衝動が来たときの画面に表示します。</p>`:"")+foot("次へ",!!q.tr[k]&&(k!=="self"||!!q.freq));
@@ -752,13 +752,13 @@ const x=`<button class="btn" data-act="close">閉じる</button>`;
 function setDone(id,d,on){
   const l=S.log[d]=S.log[d]||{done:{}},was=ratio(d);if(on)l.done[id]=1;else delete l.done[id];
   const r=rankOf(points()),up=r>S.best;S.best=Math.max(S.best,r);save();
-  const all=was<1&&ratio(d)===1,vow=all&&S.ans.vow&&d===rawDay()&&streak().now===S.ans.vow.n;
+  const all=was<1&&ratio(d)===1,vow=on&&!was&&S.ans.vow&&d===rawDay()&&streak().now===S.ans.vow.n;
   if(on)buzz(up?[40,60,40,60,120]:all?[30,60,60]:20);play(!on?"off":up||vow?"up":all?"day":"done");
   if(UI.v!=="home"||UI.draft)return render();
   render();
   if(on){[...document.querySelectorAll(".task")].find(t=>t.dataset.t===id)?.classList.add("pop");
     if(up){open(`<div style="text-align:center"><p class="sys">[SYSTEM] ランクアップ</p><div class="ring" style="max-width:260px;aspect-ratio:1">${hero(r)}</div><h1>${RANKS[r][0]}</h1><p style="margin-top:8px">合計 ${points().toLocaleString()} pt に到達しました。</p></div><div class="acts"><button class="cta" data-act="close">続ける</button></div>`);}
-    else if(was<1&&ratio(d)===1&&S.ans.vow&&d===rawDay()&&streak().now===S.ans.vow.n){open(`<div style="text-align:center"><p class="sys">[SYSTEM] 約束を達成</p><div class="ring" style="max-width:240px;aspect-ratio:1">${hero(r)}</div><h1>${S.ans.vow.n}日連続</h1><p style="margin-top:8px">自分との約束を守りました。</p></div><div class="acts"><button class="cta" data-act="vow">次の約束を決める</button>${x}</div>`);}
+    else if(vow){open(`<div style="text-align:center"><p class="sys">[SYSTEM] 約束を達成</p><div class="ring" style="max-width:240px;aspect-ratio:1">${hero(r)}</div><h1>${S.ans.vow.n}日連続</h1><p style="margin-top:8px">自分との約束を守りました。</p></div><div class="acts"><button class="cta" data-act="vow">次の約束を決める</button>${x}</div>`);}
     else if(was<1&&ratio(d)===1){$("#ring")?.classList.add("flash");toast(`${d+1}日目を達成。+100 pt`);}
   }
 }
@@ -1051,11 +1051,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!
 /* ───────── 連続の約束 ───────── */
 function vowBar(){
   const v=S.ans.vow;if(!v)return "";const k=streak(),ok=k.best>=v.n;
-  return `<button class="vow" data-act="vow"><span class="row sp"><b>約束：${v.n}日連続</b><span class="${ok?"or":"mute"}">${ok?"達成。次を決める":`いま${k.now}日、あと${v.n-k.now}日`}</span></span><span class="meter"><i style="width:${ok?100:k.now/v.n*100}%"></i></span></button>`;
+  return `<button class="vow" data-act="vow"><span class="row sp"><b>約束：${v.n}日連続</b><span class="${ok?"or":"mute"}">${ok?"達成。次を決める":`いま${k.now}日連続、あと${v.n-k.now}日`}</span></span><span class="meter"><i style="width:${ok?100:k.now/v.n*100}%"></i></span><span class="mute" style="display:block;margin-top:8px">タスクを1つでも達成した日を数えます</span></button>`;
 }
 function vowEdit(){
   const best=streak().best;let n=S.ans.vow&&best<S.ans.vow.n?S.ans.vow.n:VOW.find(v=>v>best)||66;
-  const draw=()=>{open(`<h1 style="font-size:22px">連続の約束</h1><p class="mute" style="margin:8px 0 14px">その日のタスクをすべて達成すると1日と数えます。途切れても、また1日目から数え直せば大丈夫です。</p>${vowPick(n)}<div class="acts" id="vok">${HOLD}${S.ans.vow?`<button class="btn" id="vno">約束をやめる</button>`:""}${x}</div>`);
+  const draw=()=>{open(`<h1 style="font-size:22px">連続の約束</h1><p class="mute" style="margin:8px 0 14px">タスクを1つでも達成した日を、1日と数えます。途切れても、また1日目から数え直せば大丈夫です。</p>${vowPick(n)}<div class="acts" id="vok">${HOLD}${S.ans.vow?`<button class="btn" id="vno">約束をやめる</button>`:""}${x}</div>`);
     dlg.querySelectorAll("[data-act=vown]").forEach(b=>b.onclick=()=>{n=+b.dataset.v;draw();});
     if($("#vno"))$("#vno").onclick=()=>{S.ans.vow=null;save();close();render();};};
   draw();onSign=()=>{S.ans.vow={n,at:today()};save();close();render();toast(n+"日連続を約束しました");};
