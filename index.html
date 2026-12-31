@@ -172,6 +172,9 @@ a{color:var(--hot)}
 .ex{display:block;width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#6b2a0c,#1b0a04 78%)}.ex path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ex .g{stroke:#7a4327;stroke-width:3.5}.ex .b{stroke:#a07c66;stroke-width:7}.ex .t{stroke:#f4e6d4;stroke-width:13}.ex .m{stroke:#f4e6d4;stroke-width:7.5}.ex .h{fill:#f4e6d4}.ex .q{stroke:var(--org);stroke-width:3.5}.ex .w{fill:var(--org)}.ex .i{fill:#230b00}
 .exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.exb{display:block;background:var(--panel);border:1px solid #3f2012;text-align:center;font-size:14px;font-weight:600;line-height:1.35}.exb>span:last-of-type{display:grid;place-content:center;min-height:46px;padding:4px 2px;word-break:keep-all;overflow-wrap:anywhere}.exb[aria-pressed=true]{outline:2px solid var(--org)}.exn{display:grid!important;place-items:center;color:var(--org)}.exn .ic{width:44px;height:44px}
 .exh{display:flex;gap:14px;align-items:center;margin:14px 0}.exh>.ex{width:96px;flex:none}.exh>div,.exh>.f{flex:1;min-width:0;margin:0}.exi{width:52px;flex:none}
+.ln{width:100%;height:auto;display:block;margin:4px 0 12px}.ln text{font-size:13px;fill:var(--mute)}.ln .gr{stroke:#4a2515;fill:none}.ln .li{fill:none;stroke:var(--org);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ln .ar{fill:#ff6d1f1f}.ln circle{fill:var(--org);stroke:#1d0c05;stroke-width:2}.ln .se{fill:var(--cream)}.ln rect{fill:transparent;cursor:pointer}
+.cc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.cc>div{background:var(--deep);border:1px solid var(--line);padding:10px 12px}.cc>div>*{display:block}.cc ol{margin:6px 0 0;padding-left:20px}
+.cr{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:6px;align-items:center;padding:9px 0;border-top:1px solid #4a2515;font-size:14px;overflow-wrap:anywhere}.cr>:not(:first-child){text-align:right}.ch{border:0;padding:4px 0}
 /* 小窓 */
 dialog{width:min(520px,calc(100vw - 24px));max-height:88vh;overflow:auto;margin:auto;padding:20px;border:1px solid var(--org);background:#1d0c05;color:var(--cream);box-shadow:0 0 60px #ff6d1f44}
 dialog:focus{outline:0}
@@ -726,7 +729,7 @@ function urges(){
   return `<h2>衝動の記録</h2><section class="hud"><div class="stats"><div><span class="n">${ok.length}</span>乗り切った</div><div><span class="n">${clear}</span>守れた日</div><div><span class="n">${ok.length?(ok.reduce((a,u)=>a+u.b-u.a,0)/ok.length).toFixed(1):"–"}</span>弱まった強さ</div></div>${U.length?`<h3 style="margin:16px 0 6px">きっかけ</h3>${bar(cnt,mx)}<h3 style="margin:16px 0 6px">時間帯</h3>${bar(T,tm)}<p class="mute" style="margin-top:12px">いちばん多いのは「${cnt[0][0]}」と「${[...T].sort((a,b)=>b[1]-a[1])[0][0]}」です。そこを先に変えると効果的です。</p>`:`<p style="margin-top:12px">「衝動が来たとき」を使うと、きっかけと時間帯の傾向が出ます。</p>`}<p class="mute" style="margin-top:8px">守れた日は、「流されてしまった」の記録がない日を数えています。</p></section>`;
 }
 function tools(){
-  const fit=`<button class="opt" data-act="fit" data-v="hub">${ic("gym")}<span><b>筋トレ・ランニングの記録</b><small>記録する、過去の記録を見る</small></span></button>`,o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
+  const fit=`<button class="opt" data-act="fit" data-v="hub">${ic("gym")}<span><b>筋トレ・ランニングの記録</b><small>記録する、過去の記録とグラフを見る</small></span></button>`,o=[["sos","衝動が来たとき","10分やり過ごして、きっかけを記録する","wave"],["timer","集中タイマー","時間を決めて1つのことに取り組む","clock"],["breath","深呼吸ガイド","4秒吸って、4秒止めて、6秒で吐く","breath"],["pen","今日の日記","今日できたことを短く残す","pen"]];
   return top("道具")+`<div style="margin-top:14px">${fit}${o.map(x=>`<button class="opt" data-act="go" data-v="${x[0]}" data-m="${x[0]==="timer"?25:5}">${ic(x[3])}<span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join("")}</div><h2>なぜ66日？</h2><p>習慣が身につくまでの日数を調べたロンドン大学の研究（2010年）で、中央値が66日だったためです。ただし個人差は18日から254日と大きく、1日抜けても身につき方への影響は小さいと報告されています。できない日があっても、翌日に戻れば大丈夫です。66日が終わったあとは、そのまま続けるか、新しいプランを作るかを選べます。</p>`;
 }
 const VIEW={home,plan,record,tools};
@@ -823,18 +826,43 @@ const setsText=f=>{const g=[];for(const[w,c]of f.s){const l=g[g.length-1];if(l&&
 const fitText=f=>f.k==="gym"?setsText(f):[f.km&&f.km+"km",f.sec&&span2(f.sec),f.cal&&f.cal.toLocaleString()+"kcal"].filter(Boolean).join("、");
 const fitRow=f=>`<button class="hab" data-act="fedit" data-v="${esc(f.id)}"><span class="row">${f.k==="gym"&&EX[f.n]?`<span class="exi">${exSvg(f.n)}</span>`:`<span class="or">${ic(f.k==="gym"?"gym":f.n==="ウォーキング"?"walk":"run")}</span>`}<span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(f.n)}</b><br>${fitText(f)}${f.k==="run"&&pace(f)?`<br><span class="mute">${pace(f)}</span>`:""}${f.m?`<br><span class="mute">${esc(f.m)}</span>`:""}</span><span class="or" style="font-size:14px;font-weight:600">直す</span></span></button>`;
 const topOf=f=>{const w=Math.max(...f.s.map(z=>z[0]));return w?[w,"kg"]:[Math.max(...f.s.map(z=>z[1])),f.u];}; // いちばん重い重量。自重なら最高の回数
+const signed=(d,f)=>d?(d>0?"＋":"−")+f(Math.abs(d)):"同じ";
+/* 種目ごとの線グラフと比較。同じ日の同じ種目は1つにまとめる。項目：[id, 名前, 値, 表示, 小さいほどよい] */
+function fitDays(k,E){
+  const D={};for(const f of E){const o=D[f.d]=D[f.d]||{d:f.d,k,n:f.n,u:f.u,s:[],km:0,sec:0,cal:0};if(k==="gym"){o.u=f.u;o.L=(o.L||[]).concat(f);}else{o.km+=f.km;o.sec+=f.sec;o.cal+=f.cal;if(f.km&&f.sec){o.pk=(o.pk||0)+f.km;o.ps=(o.ps||0)+f.sec;}}}
+  const A=Object.values(D).sort((a,b)=>a.d<b.d?-1:1),u=A[A.length-1].u;if(k!=="gym")return A.map(o=>({...o,km:+o.km.toFixed(2)}));
+  return A.map(o=>({...o,u,s:o.L.filter(f=>f.u===u).flatMap(f=>f.s)})).filter(o=>o.s.length); // 回数と秒数が混ざるときは、最近の単位だけを比べる
+}
+function fitItems(k,A){
+  const kg=v=>(+v.toFixed(1)).toLocaleString()+"kg",u=A[A.length-1].u,c=v=>Math.round(v).toLocaleString()+u,mx=(o,i)=>Math.max(...o.s.map(z=>z[i])),n=A[0].n,W=k==="gym"&&A.some(o=>mx(o,0));
+  const I=k==="gym"?(W?[["w","重量",o=>mx(o,0),kg],["v","総重量",o=>u==="秒"?0:o.s.reduce((a,z)=>a+z[0]*z[1],0),kg],["r","合計"+u.replace("回","回数").replace("秒","秒数"),o=>o.s.reduce((a,z)=>a+z[1],0),c]]:[["m","最高"+(u==="秒"?"秒数":"回数"),o=>mx(o,1),c],["r","合計"+(u==="秒"?"秒数":"回数"),o=>o.s.reduce((a,z)=>a+z[1],0),c]])
+   :[["km","距離",o=>o.km,v=>+v.toFixed(2)+"km"],["t","時間",o=>o.sec,span2],n==="自転車"?["p","速さ",o=>o.pk?o.pk/o.ps*3600:0,v=>"時速"+v.toFixed(1)+"km"]:["p","ペース",o=>o.pk?o.ps/o.pk/(n==="水泳"?10:1):0,v=>span2(Math.round(v)),1],["cal","カロリー",o=>o.cal,v=>Math.round(v).toLocaleString()+"kcal"]];
+  return I.filter(z=>A.some(o=>z[2](o)));
+}
+function line(P,it,sel){ // P:[日付,値]。選んだ日は白い丸、最新は大きい丸。押すとその日と比べる
+  const X0=12,X1=308,Y0=30,Y1=138,V=P.map(p=>p[1]),lo=Math.min(...V),hi=Math.max(...V),t0=utc(P[0][0]),tw=utc(P[P.length-1][0])-t0||1,x=p=>P.length<2?(X0+X1)/2:X0+8+(utc(p[0])-t0)/tw*(X1-X0-16),y=v=>{const q=hi===lo?.5:(v-lo)/(hi-lo);return Y1-8-(it[4]?1-q:q)*(Y1-Y0-16);},C=P.map(p=>[x(p),y(p[1])]),last=C.length-1,si=P.findIndex(p=>p[0]===sel);
+  const top=it[4]?lo:hi,bot=it[4]?hi:lo,md=d=>{const[a,b,c]=d.split("-").map(Number);return (P[0][0].slice(0,4)!==P[last][0].slice(0,4)?a+"/":"")+b+"/"+c;};
+  return `<svg class="ln" viewBox="0 0 320 172" role="img" aria-label="${it[1]}の移り変わり。${P.slice(-14).map(p=>jd(p[0])+" "+it[3](p[1])).join("、")}"><path class="gr" d="M${X0} ${y(top)}H${X1}${hi!==lo?`M${X0} ${y(bot)}H${X1}`:""}"/><text x="${X0}" y="${y(top)-8}">${it[3](top)}</text>${hi!==lo?`<text x="${X0}" y="${y(bot)+17}">${it[3](bot)}</text>`:""}${last?`<path class="ar" d="M${C.map(c=>c.map(z=>z.toFixed(1)).join(" ")).join("L")}V${Y1+2}H${C[0][0].toFixed(1)}Z"/><path class="li" d="M${C.map(c=>c.map(z=>z.toFixed(1)).join(" ")).join("L")}"/>`:""}${C.map((c,i)=>i===last||P.length<=40||i===si?`<circle class="${i===si&&i!==last?"se":""}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${i===last||i===si?6:3.5}"/>`:"").join("")}<text x="${X0}" y="168">${md(P[0][0])}</text>${last?`<text x="${X1}" y="168" text-anchor="end">${md(P[last][0])}</text>`:""}${C.slice(0,-1).map((c,i)=>{const a=i?(C[i-1][0]+c[0])/2:0,b=(c[0]+C[i+1][0])/2;return `<rect data-act="fc" data-v="${P[i][0]}" x="${a.toFixed(1)}" y="0" width="${(b-a).toFixed(1)}" height="150"/>`;}).join("")}</svg>`;
+}
+function fitCmp(k,n,N,E){
+  const A=fitDays(k,E),I=fitItems(k,A),it=I.find(z=>z[0]===UI.fm)||I[0],now=A[A.length-1],old=A.slice(0,-1),c=old.find(o=>o.d===UI.fc)||old[old.length-1],pd=UI.fp||"0",cut=pd==="0"?"":addD(today(),-pd),val=A.filter(o=>it[2](o)),W=val.filter(o=>o.d>=cut),best=val.reduce((a,o)=>(it[4]?it[2](o)<it[2](a):it[2](o)>it[2](a))?o:a);
+  const col=(o,t)=>`<div><span class="mute">${t}</span><b>${jd(o.d)}</b>${k==="gym"?`<ol>${o.s.map(z=>`<li>${z[0]?z[0]+"kg × ":""}${z[1]}${o.u}</li>`).join("")}</ol>`:""}</div>`;
+  const row=z=>{const a=z[2](c),b=z[2](now),d=b-a,good=z[4]?d<0:d>0;return `<div class="cr"><span>${z[1]}</span><span class="mute">${a?z[3](a):"なし"}</span><b>${b?z[3](b):"なし"}</b><span class="${good?"or":"mute"}">${!a||!b?"":z[0]==="p"&&z[4]?Math.round(d)?span2(Math.round(Math.abs(d)))+(d<0?"速い":"遅い"):"同じ":signed(+d.toFixed(2),z[0]==="p"?v=>v.toFixed(1)+"km":z[3])}</span></div>`;};
+  return `<div class="exh">${k==="gym"?exSvg(n):""}<label class="f">種目<select id="f-ex">${N.map(z=>`<option ${z===n?"selected":""}>${esc(z)}</option>`).join("")}</select></label></div>
+  ${I.length>1?seg("fm",I.map(z=>[z[0],z[1]]),it[0],I.length>3):""}${W.length?line(W.map(o=>[o.d,it[2](o)]),it,c?.d):`<p style="margin:12px 0">この期間の記録はありません。</p>`}${it[4]?`<p class="mute" style="margin-bottom:12px">上にあるほど速いペースです。${n==="水泳"?"100m":"1km"}あたりの時間です。</p>`:""}${seg("fp",[["30","1か月"],["90","3か月"],["365","1年"],["0","すべて"]],pd)}
+  <p>自己最高は<b class="or">${it[3](it[2](best))}</b>（${jd(best.d)}）</p>
+  ${c?`<h3 style="margin:18px 0 0">過去の記録と比べる</h3><p class="mute">グラフの点を押しても、比べる日を選べます。</p><label class="f">比べる日<select id="f-cd">${[...old].reverse().map((o,i)=>`<option value="${o.d}" ${o===c?"selected":""}>${o.d.slice(0,4)!==today().slice(0,4)?o.d.slice(0,4)+"年":""}${jd(o.d)}${i?"":"（前回）"}</option>`).join("")}</select></label>${k==="gym"?`<div class="cc">${col(c,"過去")}${col(now,"最新")}</div>`:""}<div class="cr ch mute"><span></span><span>${jd(c.d)}</span><span>${jd(now.d)}</span><span>差</span></div>${I.map(row).join("")}`:`<p class="mute" style="margin-top:8px">もう1日記録すると、線でつながり、前の記録と比べられます。</p>`}`;
+}
 function fits(){ // 「記録」の画面
   const k=UI.fk||(S.fit.length?[...S.fit].sort(byDay).pop().k:"gym"),L=S.fit.filter(f=>f.k===k).sort(byDay),wk=L.filter(f=>f.d>addD(today(),-7)&&f.d<=today()),sum=g=>wk.reduce((a,f)=>a+g(f),0),days=new Set(wk.map(f=>f.d)).size;
   const st=k==="gym"?[[days+"日","運動した日"],[sum(f=>f.s.length),"セット"],[Math.round(sum(f=>f.u==="回"?f.s.reduce((a,z)=>a+z[0]*z[1],0):0)).toLocaleString()+"<small>kg</small>","総重量"]]:[[+sum(f=>f.km).toFixed(1)+"<small>km</small>","距離"],[Math.round(sum(f=>f.sec)/60)+"<small>分</small>","時間"],[sum(f=>f.cal).toLocaleString()+"<small>kcal</small>","カロリー"]];
-  const N=[...new Set([...L].reverse().map(f=>f.n))],n=N.includes(UI.fx)?UI.fx:N[0],E=L.filter(f=>f.n===n).slice(-14);let g="";
-  if(n){let V,u,t;if(k==="gym"){const W=E.some(f=>topOf(f)[1]==="kg");V=E.map(f=>W?Math.max(...f.s.map(z=>z[0])):topOf(f)[0]);u=W?"kg":E[E.length-1].u;t=W?"いちばん重い重量":u==="秒"?"いちばん長い秒数":"1セットの最高回数";}else{const D=E.some(f=>f.km);V=E.map(f=>D?f.km:Math.round(f.sec/60));u=D?"km":"分";t=D?"距離":"時間";}
-    const mx=Math.max(1,...V),b=V[V.length-1],a=V[0];g=`<div class="exh">${k==="gym"?exSvg(n):""}<label class="f">種目<select id="f-ex">${N.map(z=>`<option ${z===n?"selected":""}>${esc(z)}</option>`).join("")}</select></label></div><div class="row sp"><b>${t}</b><span class="mute">新しい14回まで</span></div><div class="bars" role="img" aria-label="${t} ${V.map(z=>z+u).join("、")}">${[...Array(14-V.length).fill(0),...V].map(z=>`<i style="height:${z/mx*100}%"></i>`).join("")}</div><p style="margin-top:-8px">${V.length>1?`${a}${u}から<b class="or">${b}${u}</b>になりました。最高は${mx}${u}です。`:`最初の記録は${b}${u}です。次に記録すると、変化が出ます。`}</p>`;}
+  const N=[...new Set([...L].reverse().map(f=>f.n))],n=N.includes(UI.fx)?UI.fx:N[0],g=n?fitCmp(k,n,N,L.filter(f=>f.n===n)):"";
   const R=[...L].reverse(),M=UI.fa?R:R.slice(0,8);let last="";
   return `<h2>運動の記録 <small>この7日</small></h2>${seg("fk",[["gym","筋トレ"],["run","ランニング"]],k)}<div class="stats">${st.map(z=>`<div><span class="n">${z[0]}</span>${z[1]}</div>`).join("")}</div><section class="hud" style="margin-top:12px">${g||`<p>${k==="gym"?"種目・重量・回数":"距離・時間・カロリー"}を「道具」で記録すると、ここに変化が出ます。</p>`}</section>${M.map(f=>{const h=f.d===last?"":`<p class="or" style="margin-top:16px"><b>${jd(f.d)}</b></p>`;last=f.d;return h+fitRow(f);}).join("")}${R.length>8?`<button class="btn" style="width:100%" data-act="fa">${UI.fa?"新しい8件だけ表示する":`すべて表示する（${R.length}件）`}</button>`:""}`;
 }
 function fitHub(d=today()){ // その日の運動
   const L=S.fit.filter(f=>f.d===d).sort(byDay),b=(k,t,c)=>`<button class="${c}" data-act="fit" data-v="${k}" data-d="${d}">${t}</button>`,g=L.length&&L[L.length-1].k==="gym";
-  open(`<h1 style="font-size:22px">${jd(d)}の運動</h1>${L.length?`<div style="margin-top:8px">${L.map(fitRow).join("")}</div>`:`<p style="margin-top:8px">まだ記録がありません。</p>`}<div class="acts">${b("gym",g?"次の種目を記録する":"筋トレを記録する","cta")}${b("run","ランニングを記録する","btn")}${S.fit.length?`<button class="btn" data-act="fhist">過去の記録を見る</button>`:""}${x}</div>`);
+  open(`<h1 style="font-size:22px">${jd(d)}の運動</h1>${L.length?`<div style="margin-top:8px">${L.map(fitRow).join("")}</div>`:`<p style="margin-top:8px">まだ記録がありません。</p>`}<div class="acts">${b("gym",g?"次の種目を記録する":"筋トレを記録する","cta")}${b("run","ランニングを記録する","btn")}${S.fit.length?`<button class="btn" data-act="fhist">過去の記録とグラフを見る</button>`:""}${x}</div>`);
 }
 function fitForm(k,o={}){
   const old=S.fit.find(f=>f.id===o.id);if(old)k=old.k;
@@ -878,7 +906,7 @@ function fitForm(k,o={}){
     const v=i=>read($("#f-"+i))||0,f=cleanFit({id:old?.id||"f"+Date.now(),at:old?.at||Date.now(),d:z.d,k,n:z.n,m:z.m.trim(),u:z.u,s:gym?[...dlg.querySelectorAll(".fs")].map(e=>[...e.querySelectorAll("input:not(.hp)")].map(i=>read(i)||0)):null,...(gym?{}:{km:v("km"),cal:v("cal"),sec:v("h")*3600+v("mi")*60+v("se")})});
     if(!f)return bad(gym?(z.u==="秒"?"秒数":"回数")+"を入れてください":"距離か時間を入れてください");
     const same=S.fit.filter(a=>a.k===k&&a.n===f.n&&a.id!==f.id),val=a=>gym?topOf(a):[a.km,"km"],[n,u]=val(f),rival=same.map(val).filter(a=>a[1]===u&&a[0]).map(a=>a[0]),best=!old&&rival.length&&n>Math.max(...rival);
-    const t=tick&&$("#f-t")?task():null;S.fit=[...S.fit.filter(a=>a.id!==f.id),f].sort(byDay).slice(-2000);UI.fk=k;UI.fx=f.n;close();
+    const t=tick&&$("#f-t")?task():null;S.fit=[...S.fit.filter(a=>a.id!==f.id),f].sort(byDay).slice(-2000);UI.fk=k;UI.fx=f.n;UI.fc=null;close();
     if(t)setDone(t.h,t.d,true);else{save();render();play(best?"day":"done");}
     if(gym&&!old&&!dlg.open)fitHub(f.d);toast(best?`${f.n}の自己最高 ${n}${u}`:old?"変更を保存しました":"記録しました");};
   draw();
@@ -1104,13 +1132,13 @@ const ACT={
   tick(v){const d=UI.d??cur();setDone(v,d,!isDone(d,v));},
   wk(v){UI.wk=+v;render();},hab(v){UI.hab=v;UI.cw=null;const s=document.querySelector(".pick")?.scrollLeft;render();if(s)document.querySelector(".pick").scrollLeft=s;},
   fhist(){close();Object.assign(UI,{v:"record",d:null,wk:null});go();[...document.querySelectorAll("main h2")].find(h=>h.textContent.startsWith("運動の記録"))?.scrollIntoView();},
-  fit(v,b){v==="hub"?fitHub():fitForm(v,{d:b.dataset.d,n:b.dataset.n});},fedit(v){fitForm("",{id:v});},fk(v){UI.fk=v;UI.fa=false;render();},fa(){UI.fa=!UI.fa;render();},
+  fit(v,b){v==="hub"?fitHub():fitForm(v,{d:b.dataset.d,n:b.dataset.n});},fedit(v){fitForm("",{id:v});},fk(v){UI.fk=v;UI.fa=false;UI.fc=null;render();},fm(v){UI.fm=v;render();},fp(v){UI.fp=v;render();},fc(v){UI.fc=v;render();},fa(){UI.fa=!UI.fa;render();},
   edit:editor,add:()=>editor(null),tmin(v){stopTool?.();timer(+v);},
   go(v,b){const id=b.dataset.id,m=+b.dataset.m;v==="sos"?sos():v==="timer"?timer(m,id):v==="breath"?breath(m,id):diary(id);}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)ACT[b.dataset.act](b.dataset.v,b);});
 document.addEventListener("input",e=>{if(e.target.id==="cw"){UI.cw=+e.target.value;const y=e.target,sec=y.closest("section"),q=UI.draft,k=S;if(q)S=planPreview(q);const z=S.habits.find(a=>a.id===UI.hab)||S.habits[0],t=document.createElement("div");t.innerHTML=chart(z,q?0:Math.floor(cur()/7));sec.querySelector("svg.chart").replaceWith(t.querySelector("svg"));y.previousSibling.textContent=t.querySelector("label").firstChild.textContent;sec.querySelector("p.mute").textContent=t.querySelector("p.mute").textContent;S=k;}else keepInputs();});
-document.addEventListener("change",e=>{if(e.target.id==="f-ex"){UI.fx=e.target.value;render();}});
+document.addEventListener("change",e=>{if(e.target.id==="f-ex"){UI.fx=e.target.value;UI.fc=null;render();}if(e.target.id==="f-cd"){UI.fc=e.target.value;render();}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="q-name"&&!e.isComposing)ACT.next();});
 let seen=today();
 const dayCheck=()=>{if(S?.start&&seen!==today()){seen=today();backup();freeze();UI.d=null;if(!typing()&&!dlg.open)render();}};
